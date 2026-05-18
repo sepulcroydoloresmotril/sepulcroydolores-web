@@ -1,9 +1,46 @@
 ---
-const {title, class: astro_class = ''}  = Astro.props
+interface Props {
+	eyebrow?: string;
+	class?: string;
+	align?: 'left' | 'center' | 'right';
+	inverted?: boolean;
+}
+
+const { eyebrow, class: astroClass = '', align = 'center', inverted = false } = Astro.props;
+
+const containerAlign =
+	align === 'center'
+		? 'items-center text-center'
+		: align === 'right'
+		? 'items-end text-right'
+		: 'items-start text-left';
+
+const titleColor = inverted
+	? 'text-brand-pearl'
+	: 'text-brand-black dark:text-brand-pearl';
 ---
 
-<h2
-	class={`text-2xl font-bold sm:text-5xl text-center text-brand-red font-roman py-12 ${astro_class} uppercase`}
->
-	<slot/>
-</h2>
+<header class={`section-header flex flex-col gap-4 mb-16 ${containerAlign} ${astroClass}`}>
+	{
+		eyebrow && (
+			<div
+				class={`flex items-center gap-4 ${align === 'center' ? 'justify-center' : align === 'right' ? 'justify-end' : 'justify-start'}`}
+			>
+				{align === 'center' && (
+					<span class="block h-px w-10 bg-brand-gold/50 flex-shrink-0" />
+				)}
+				<span class="font-lato text-[0.65rem] uppercase tracking-cofrade text-brand-gold">
+					{eyebrow}
+				</span>
+				{align === 'center' && (
+					<span class="block h-px w-10 bg-brand-gold/50 flex-shrink-0" />
+				)}
+			</div>
+		)
+	}
+	<h2
+		class={`font-garamond text-4xl sm:text-5xl lg:text-6xl leading-[1.08] max-w-2xl ${titleColor}`}
+	>
+		<slot />
+	</h2>
+</header>

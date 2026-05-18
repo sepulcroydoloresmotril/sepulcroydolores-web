@@ -1,24 +1,23 @@
 ---
 import SectionTitle from "../SectionTitle.astro";
 import Speaker from "../Speaker.astro";
-import SPEAKERS from "../../constants/speakers.js"
+import SPEAKERS from "../../constants/speakers.js";
 ---
 
-<section id="speakers" class="max-w-7xl mx-5 xl:mx-auto my-24 mt-12 xl:px-6 [1025px]:px-0">
-    <SectionTitle>Ponentes</SectionTitle>
-    <p
-        class="max-w-xl mx-auto text-xl text-brand-black/70 dark:text-brand-pearl/80 text-center [text-wrap:pretty] mt-0"
-    >
-        Personas relevantes y profesionales en la religiosidad popular, el arte
-        y la historia
-    </p>
-    <div
-        class="grid grid-cols-1 my-16 sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-8"
-    >
-        {
-            SPEAKERS.map((speaker, id) => (
-                <Speaker key={`spk-${id}`} {...speaker} id={id} />
-            ))
-        }
-    </div>
+<section id="speakers" class="py-32 bg-brand-black">
+	<div class="max-w-7xl mx-auto px-6 sm:px-10 lg:px-16">
+		<SectionTitle eyebrow="Ponentes" inverted>
+			Los conferenciantes
+		</SectionTitle>
+
+		<p
+			class="text-center font-lato text-xs text-brand-pearl/40 uppercase tracking-cofrade mb-16 -mt-10"
+		>
+			Expertos en religiosidad popular, arte e historia
+		</p>
+
+		<div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+			{SPEAKERS.map((speaker, id) => <Speaker key={`spk-${id}`} {...speaker} id={id} />)}
+		</div>
+	</div>
 </section>

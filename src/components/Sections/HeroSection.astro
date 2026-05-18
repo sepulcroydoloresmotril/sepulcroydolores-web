@@ -1,39 +1,137 @@
 ---
 import Logo from "../Logo.astro";
-import Slider from "../Slider.astro";
 ---
 
 <section
 	id="hero"
-	class="relative z-10 h-screen flex flex-col justify-center items-center gap-1 lg:gap-1"
+	class="relative h-screen flex flex-col justify-end items-center pb-20 overflow-hidden"
 >
-
-	<!-- <Slider /> -->
+	<!-- Background image -->
 	<picture>
 		<source srcset="/img/slider/slider1.webp" type="image/webp" />
 		<img
 			src="/img/slider/slider1.webp"
 			alt="Fotografía antigua de Nuestro Padre Jesús en su Santo Sepulcro"
-			class="absolute inset-0 w-full h-full object-cover object-left-top opacity-35 -z-10"
+			class="absolute inset-0 w-full h-full object-cover object-left-top"
 		/>
 	</picture>
-	<Logo class="logo-dark hidden w-36 md:w-40 lg:w-48 lg:mt-12" isDark />
-	<Logo class="logo-light w-36 md:w-40 lg:w-48 lg:mt-12" />
-	<div class="max-w-7xl mx-auto">
+
+	<!-- Gradient layers -->
+	<div
+		class="absolute inset-0 bg-gradient-to-t from-brand-black via-brand-black/55 to-brand-black/10"
+	></div>
+	<div
+		class="absolute inset-0 bg-gradient-to-r from-brand-black/25 via-transparent to-transparent"
+	></div>
+
+	<!-- Grain texture -->
+	<div class="hero-grain absolute inset-0 pointer-events-none select-none" aria-hidden="true">
+	</div>
+
+	<!-- Content -->
+	<div class="relative z-10 max-w-5xl mx-auto px-6 text-center">
+		<div class="hero-logo mb-10">
+			<Logo class="logo-dark hidden w-20 md:w-24 mx-auto" isDark />
+			<Logo class="logo-light w-20 md:w-24 mx-auto" />
+		</div>
+
+		<div class="hero-eyebrow flex items-center justify-center gap-4 mb-6">
+			<span class="h-px w-14 bg-brand-gold/60 flex-shrink-0"></span>
+			<span class="font-lato text-[0.625rem] uppercase tracking-cofrade text-brand-gold/90">
+				LXXV Aniversario
+			</span>
+			<span class="h-px w-14 bg-brand-gold/60 flex-shrink-0"></span>
+		</div>
+
 		<h1
-			class="mx-auto my-0 mb-2 px-6 sm:px-20 text-3xl sm:text-4xl lg:text-5xl font-bold text-brand-red text-center font-garamond uppercase"
+			class="hero-title font-garamond text-6xl sm:text-7xl lg:text-8xl xl:text-[7rem] text-brand-pearl leading-[0.95] mb-8"
 		>
-			Ciclo de Conferencias
+			Ciclo de<br />
+			<em class="not-italic text-brand-red">Conferencias</em>
 		</h1>
-		<span
-			class="px-2 text-md sm:text-l md-text-2xl mx-w-[30] lg:max-w-[60ch] text-pretty mx-auto text-center text-brand-black dark:text-brand-pearl font-lato block"
+
+		<p
+			class="hero-subtitle font-lato text-xs sm:text-sm text-brand-pearl/55 uppercase tracking-widest max-w-[44ch] mx-auto leading-8"
 		>
-			LXXV Aniversario de la hechura de Nuestro Padre Jesús en su Santo Sepulcro
-		</span>
+			Cofradía del Santo Sepulcro<br />
+			y Nuestra Señora de los Dolores &mdash; Motril
+		</p>
+	</div>
+
+	<!-- Scroll indicator -->
+	<div
+		class="scroll-hint absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2"
+		aria-hidden="true"
+	>
+		<span class="font-lato text-[0.55rem] uppercase tracking-cofrade text-brand-pearl/35"
+			>Desplazar</span
+		>
+		<div class="scroll-line w-px h-12 bg-gradient-to-b from-brand-pearl/35 to-transparent"></div>
 	</div>
 </section>
 
 <style>
+	.hero-grain {
+		background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.4'/%3E%3C/svg%3E");
+		background-size: 180px 180px;
+		mix-blend-mode: overlay;
+		opacity: 0.04;
+	}
+
+	.hero-logo {
+		animation: fade-up 1s ease forwards;
+		opacity: 0;
+	}
+	.hero-eyebrow {
+		animation: fade-up 0.9s ease 0.2s forwards;
+		opacity: 0;
+	}
+	.hero-title {
+		animation: fade-up 1s ease 0.38s forwards;
+		opacity: 0;
+	}
+	.hero-subtitle {
+		animation: fade-up 0.9s ease 0.56s forwards;
+		opacity: 0;
+	}
+	.scroll-hint {
+		animation: fade-in 1s ease 1.3s forwards;
+		opacity: 0;
+	}
+	.scroll-line {
+		animation: scroll-pulse 2.4s ease-in-out 2s infinite;
+	}
+
+	@keyframes fade-up {
+		from {
+			opacity: 0;
+			transform: translateY(22px);
+		}
+		to {
+			opacity: 1;
+			transform: translateY(0);
+		}
+	}
+	@keyframes fade-in {
+		from {
+			opacity: 0;
+		}
+		to {
+			opacity: 1;
+		}
+	}
+	@keyframes scroll-pulse {
+		0%,
+		100% {
+			opacity: 0.35;
+			transform: scaleY(1);
+		}
+		50% {
+			opacity: 0.7;
+			transform: scaleY(1.2);
+		}
+	}
+
 	:global(html.dark) .logo-dark {
 		display: block;
 	}

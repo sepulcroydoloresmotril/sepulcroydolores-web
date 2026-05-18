@@ -1,52 +1,90 @@
 ---
 import SectionTitle from "../SectionTitle.astro";
-import IconInstagram from "../icons/IconInstagram.astro";
-import IconFacebook from "../icons/IconFacebook.astro";
-import IconCalendar from "../icons/IconCalendar.astro";
-import IconEmail from "../icons/IconEmail.astro";
-import IconClock from "../icons/IconClock.astro";
 import IconMap from "../icons/IconMap.astro";
 import Link from "../Link.astro";
 import IconWeb from "../icons/IconWeb.astro";
 
 const PUBLIC_MOTRIL_PLACE_URL = "http://www.motril.es/index.php?id=652";
-const PUBLIC_MOTRIL_MAPS_URL = "https://www.google.com/maps/place//data=!4m2!3m1!1s0xd7190963bb7c125:0xce098db06093a660?sa=X&ved=2ahUKEwifnZDuneCDAxUXRaQEHbyBDssQ4kB6BAgFEAA";
-const GOOGLE_MAPS_EMBED_URL = "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3197.0922319055967!2d-3.524018323732191!3d36.744357170844694!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xd7190963bb7c125%3A0xce098db06093a660!2sCentro%20de%20Arte%20Jos%C3%A9%20Hern%C3%A1ndez%20Quero!5e0!3m2!1ses!2ses!4v1705340530872!5m2!1ses!2ses";
+const PUBLIC_MOTRIL_MAPS_URL =
+	"https://www.google.com/maps/place//data=!4m2!3m1!1s0xd7190963bb7c125:0xce098db06093a660?sa=X&ved=2ahUKEwifnZDuneCDAxUXRaQEHbyBDssQ4kB6BAgFEAA";
+const GOOGLE_MAPS_EMBED_URL =
+	"https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3197.0922319055967!2d-3.524018323732191!3d36.744357170844694!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xd7190963bb7c125%3A0xce098db06093a660!2sCentro%20de%20Arte%20Jos%C3%A9%20Hern%C3%A1ndez%20Quero!5e0!3m2!1ses!2ses!4v1705340530872!5m2!1ses!2ses";
 ---
 
-<section id="Location" class="max-w-7xl mx-auto my-24 px-6 [1025px]:px-0">
-	<SectionTitle>Localización</SectionTitle>
-	<div class="grid grid-cols-1 sm:grid-cols-2 gap-10 ">
-		<iframe
-            class="w-full h-full "
-			src={GOOGLE_MAPS_EMBED_URL}
-			
-			style="border:0;"
-			allowfullscreen=""
-			loading="lazy"
-			referrerpolicy="no-referrer-when-downgrade"
-        />
-        <div class="py-1">
-            <h3
-                class="text-5xl font-bold text-left"
-            >Centro de Arte José Hernández Quero</h3>
-            <span
-                class=" text-3xl font-thin text-left block text-brand-black/60 dark:text-brand-pearl/70"
-            >Palacio Ruiz de Castro</span>
-            <p class="mt-10 mb-7">
-                El Centro de Arte José Hernández Quero, Palacio Ruíz de Castro en la Ciudad de Motril es una de las grandes apuestas por mantener el patrimonio cultural local y por dar a conocer la obra de uno de los artistas granadinos más destacados de la segunda mitad del siglo XX.
-            </p>
-            <div class="text-brand-black dark:text-brand-pearl w-full flex flex-col gap-3 pb-4 items-end">
-                <span class="flex flex-row gap-3 font-semibold items-stretch">
-                    <Link class="text-xl text-brand-black/70 hover:text-brand-red dark:text-brand-pearl/80" target="_blank" href={PUBLIC_MOTRIL_PLACE_URL}>Página web</Link>
-                    <IconWeb size="32" />                
-                </span>
-                <span class="flex flex-row gap-3 items-stretch font-semibold">
-                    <Link class="text-xl text-brand-black/70 hover:text-brand-red dark:text-brand-pearl/80" target="_blank" href={PUBLIC_MOTRIL_MAPS_URL}>Calle Ruiz, 2 - 18600 Motril, Granada</Link>
-                    <IconMap size="32" />                
-                </span>
+<section id="location" class="py-32 bg-brand-black">
+	<div class="max-w-7xl mx-auto px-6 sm:px-10 lg:px-16">
+		<SectionTitle eyebrow="Dónde" inverted>Localización</SectionTitle>
 
-            </div>
-        </div>
+		<div
+			class="grid grid-cols-1 lg:grid-cols-[1fr_400px] xl:grid-cols-[1fr_460px] overflow-hidden border border-brand-pearl/10"
+		>
+			<!-- Map -->
+			<div class="relative overflow-hidden min-h-72 lg:min-h-[480px]">
+				<iframe
+					class="absolute inset-0 h-full w-full"
+					src={GOOGLE_MAPS_EMBED_URL}
+					style="border:0; filter: grayscale(50%) brightness(0.75);"
+					allowfullscreen=""
+					loading="lazy"
+					referrerpolicy="no-referrer-when-downgrade"
+				></iframe>
+				<!-- Blend edge toward info panel on desktop -->
+				<div
+					class="absolute inset-y-0 right-0 w-16 bg-gradient-to-r from-transparent to-brand-black hidden lg:block"
+				></div>
+			</div>
+
+			<!-- Info panel -->
+			<div
+				class="flex flex-col justify-center gap-7 p-8 sm:p-10 lg:p-12 bg-brand-black border-t lg:border-t-0 lg:border-l border-brand-pearl/10"
+			>
+				<div class="w-8 h-px bg-brand-gold/55"></div>
+
+				<div>
+					<h3 class="font-garamond text-3xl text-brand-pearl leading-tight mb-2">
+						Centro de Arte<br />José Hernández Quero
+					</h3>
+					<span class="font-garamond text-base italic text-brand-gold">
+						Palacio Ruiz de Castro
+					</span>
+				</div>
+
+				<p class="font-lato text-sm leading-7 text-brand-pearl/50 max-w-[38ch]">
+					Uno de los grandes centros de arte de la comarca, ubicado en el histórico Palacio Ruíz de
+					Castro en el corazón de Motril.
+				</p>
+
+				<div class="flex flex-col gap-4 pt-6 border-t border-brand-pearl/10">
+					<Link
+						class="group flex items-center gap-3 text-brand-pearl/50 hover:text-brand-gold transition-colors duration-200"
+						target="_blank"
+						href={PUBLIC_MOTRIL_PLACE_URL}
+					>
+						<IconWeb size="14" class="flex-shrink-0 opacity-60 group-hover:opacity-100 transition-opacity" />
+						<span class="font-lato text-sm group-hover:underline underline-offset-4"
+							>Página web oficial</span
+						>
+					</Link>
+					<Link
+						class="group flex items-center gap-3 text-brand-pearl/50 hover:text-brand-gold transition-colors duration-200"
+						target="_blank"
+						href={PUBLIC_MOTRIL_MAPS_URL}
+					>
+						<IconMap size="14" class="flex-shrink-0 opacity-60 group-hover:opacity-100 transition-opacity" />
+						<span class="font-lato text-sm group-hover:underline underline-offset-4"
+							>Calle Ruiz, 2 — 18600 Motril, Granada</span
+						>
+					</Link>
+				</div>
+
+				<!-- Decorative city name watermark -->
+				<div
+					class="font-garamond text-6xl text-brand-pearl/[0.05] select-none pointer-events-none leading-none pt-2"
+					aria-hidden="true"
+				>
+					Motril
+				</div>
+			</div>
+		</div>
 	</div>
 </section>
