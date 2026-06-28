@@ -1,6 +1,7 @@
 ---
 import Header from '../components/Header.astro'
 import Footer from '../components/Footer.astro'
+import SpeedInsights from '@vercel/speed-insights/astro'
 
 import '@fontsource-variable/eb-garamond'
 import '@fontsource/lato'
@@ -72,6 +73,7 @@ const url = PUBLIC_SITE_URL + (pathname.startsWith('/') ? pathname : '/' + pathn
 		{header && <Header />}
 		<slot />
 		{footer && <Footer />}
+		<SpeedInsights />
 	</body>
 </html>
 
