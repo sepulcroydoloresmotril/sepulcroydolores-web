@@ -1,13 +1,228 @@
 ---
 import Layout from '../layouts/Layout.astro';
+
+const PUBLIC_GOOGLE_FORM_URL = import.meta.env.PUBLIC_GOOGLE_FORM_URL;
+
+const registrationUrl = PUBLIC_GOOGLE_FORM_URL || '/formulario';
 ---
 
-<Layout 
-	title="Cofradía del Santo Sepulcro y Ntra. Sra. de los Dolores - Motril"
-	description='Astro is a fresh but familiar approach to building websites. Astro combines decades of proven performance best practices with the DX improvements of the component-oriented era. Use your favorite JavaScript framework and automatically ship the bare-minimum amount of JavaScript—by default.'
-	keywords=''
+<Layout
+	title="Cofradía del Santo Sepulcro y Nuestra Señora de los Dolores"
+	description="Web oficial de la Cofradía del Santo Sepulcro y Nuestra Señora de los Dolores: historia, patrimonio, actividad y contacto en Motril."
+	keywords="Cofradía Santo Sepulcro Nuestra Señora Dolores Motril, hermandad, Semana Santa, Cristo Yacente, patrimonio, CIF G18252254"
+	image="/img/slider/slider2.webp"
+	header
+	footer
 >
-	<main class="mx-auto max-w-3xl px-4 text-lg leading-7 text-brand-black dark:text-brand-pearl">
-		<h1 class="mb-6 text-center text-5xl font-bold text-brand-red">Under construction</h1>
+	<main>
+		<section id="inicio" class="relative isolate flex min-h-[min(850px,100vh)] items-center overflow-hidden bg-brand-black text-brand-pearl">
+			<picture>
+				<source srcset="/img/slider/slider2.webp" type="image/webp" />
+				<img
+					src="/img/slider/slider2.webp"
+					alt="El Santo Sepulcro durante su estación de penitencia por las calles de Motril"
+					class="absolute inset-0 -z-20 h-full w-full object-cover object-center"
+				/>
+			</picture>
+			<div class="absolute inset-0 -z-10 bg-gradient-to-b from-brand-black/80 via-brand-black/75 to-brand-black"></div>
+			<div class="absolute inset-0 -z-10 bg-brand-red/10 mix-blend-screen"></div>
+
+			<div class="mx-auto w-full max-w-6xl px-6 pb-16 pt-32 sm:px-10 lg:px-12 lg:pb-24">
+				<div class="max-w-6xl">
+					<p class="mb-5 font-lato text-xs font-bold uppercase tracking-[0.24em] text-brand-pearl sm:text-sm">
+						Sitio web oficial · Motril
+					</p>
+					<h1 class="hero-title max-w-6xl font-garamond tracking-tight text-brand-pearl">
+						<span class="block lg:whitespace-nowrap">Cofradía del Santo Sepulcro y</span>
+						<span class="block lg:whitespace-nowrap">Nuestra Señora de los Dolores</span>
+					</h1>
+					<p class="mt-7 max-w-2xl font-lato text-lg leading-8 text-brand-pearl/85 sm:text-xl">
+						Memoria viva, patrimonio y fe compartida en torno al Santo Entierro de Motril.
+					</p>
+					<div class="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+						<a
+							href="#historia"
+							class="inline-flex items-center justify-center rounded-full bg-brand-red px-6 py-3 font-lato text-sm font-bold uppercase tracking-[0.12em] text-brand-pearl transition hover:bg-brand-red/90 hover:shadow-lg hover:shadow-brand-red/20 focus:outline-none focus:ring-2 focus:ring-brand-pearl focus:ring-offset-2 focus:ring-offset-brand-black"
+						>
+							Conoce nuestra historia
+						</a>
+						<a
+							href={registrationUrl}
+							target={registrationUrl.startsWith('http') ? '_blank' : undefined}
+							rel={registrationUrl.startsWith('http') ? 'noopener' : undefined}
+							class="inline-flex items-center justify-center rounded-full border border-brand-pearl/60 bg-brand-black/20 px-6 py-3 font-lato text-sm font-bold uppercase tracking-[0.12em] text-brand-pearl backdrop-blur-sm transition hover:border-brand-gold hover:text-brand-gold focus:outline-none focus:ring-2 focus:ring-brand-gold focus:ring-offset-2 focus:ring-offset-brand-black"
+						>
+							Inscripción 2026
+						</a>
+					</div>
+				</div>
+
+				<div class="mt-16 flex flex-wrap gap-x-8 gap-y-3 border-t border-brand-pearl/20 pt-5 font-lato text-xs uppercase tracking-[0.18em] text-brand-pearl/70 sm:mt-24">
+					<span>Hermandad sacramental</span>
+					<span class="text-brand-gold">·</span>
+					<span>Patrimonio de Motril</span>
+					<span class="text-brand-gold">·</span>
+					<span>Viernes Santo</span>
+				</div>
+			</div>
+
+			<a href="#historia" aria-label="Descubrir la historia de la cofradía" class="absolute bottom-7 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-2 font-lato text-[0.65rem] uppercase tracking-[0.2em] text-brand-pearl/70 transition hover:text-brand-gold sm:flex">
+				<span>Descubrir</span>
+				<span aria-hidden="true" class="h-8 w-px bg-brand-gold"></span>
+			</a>
+		</section>
+
+		<section id="historia" class="bg-brand-pearl px-6 py-20 text-brand-black transition-colors dark:bg-brand-black dark:text-brand-pearl sm:px-10 sm:py-28 lg:px-12">
+			<div class="mx-auto grid max-w-6xl gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
+				<div>
+					<p class="font-lato text-xs font-bold uppercase tracking-[0.28em] text-brand-gold">Memoria histórica</p>
+					<h2 class="mt-4 max-w-xl font-garamond text-4xl font-semibold leading-tight sm:text-6xl">Una historia que forma parte de Motril</h2>
+					<p class="mt-6 max-w-xl font-lato text-base leading-8 text-brand-black/70 dark:text-brand-pearl/70 sm:text-lg">
+						La devoción al Santo Entierro hunde sus raíces en las manifestaciones religiosas de la Iglesia Mayor de la Encarnación y atraviesa siglos de historia, transformación y reconstrucción.
+					</p>
+				</div>
+
+				<ol class="space-y-8 border-l border-brand-gold/50 pl-6 sm:pl-8">
+					<li class="relative">
+						<span class="timeline-marker absolute top-0.5 h-3 w-3 rounded-full border-2 border-brand-gold bg-brand-pearl dark:bg-brand-black"></span>
+						<p class="font-lato text-xs font-bold uppercase tracking-[0.2em] text-brand-gold">Desde el siglo XVII</p>
+						<h3 class="mt-2 font-garamond text-2xl font-semibold">El origen del Santo Entierro</h3>
+						<p class="mt-2 font-lato text-sm leading-7 text-brand-black/65 dark:text-brand-pearl/65">La procesión se consolida como una celebración de ciudad vinculada al rito del Descendimiento y a la memoria de la Pasión.</p>
+					</li>
+					<li class="relative">
+						<span class="timeline-marker absolute top-0.5 h-3 w-3 rounded-full border-2 border-brand-gold bg-brand-pearl dark:bg-brand-black"></span>
+						<p class="font-lato text-xs font-bold uppercase tracking-[0.2em] text-brand-gold">1616 · 1816</p>
+						<h3 class="mt-2 font-garamond text-2xl font-semibold">Tradición y respaldo de la ciudad</h3>
+						<p class="mt-2 font-lato text-sm leading-7 text-brand-black/65 dark:text-brand-pearl/65">Los registros recogen la ordenación de las procesiones y el apoyo municipal a la celebración del Santo Entierro.</p>
+					</li>
+					<li class="relative">
+						<span class="timeline-marker absolute top-0.5 h-3 w-3 rounded-full border-2 border-brand-gold bg-brand-pearl dark:bg-brand-black"></span>
+						<p class="font-lato text-xs font-bold uppercase tracking-[0.2em] text-brand-gold">1938 · Posguerra</p>
+						<h3 class="mt-2 font-garamond text-2xl font-semibold">Pérdida, reconstrucción y continuidad</h3>
+						<p class="mt-2 font-lato text-sm leading-7 text-brand-black/65 dark:text-brand-pearl/65">Tras la destrucción de la Iglesia de la Encarnación y de buena parte del patrimonio, la cofradía recuperó su identidad con nuevos titulares y enseres.</p>
+					</li>
+					<li class="relative">
+						<span class="timeline-marker absolute top-0.5 h-3 w-3 rounded-full border-2 border-brand-gold bg-brand-pearl dark:bg-brand-black"></span>
+						<p class="font-lato text-xs font-bold uppercase tracking-[0.2em] text-brand-gold">2023 · 75 aniversario</p>
+						<h3 class="mt-2 font-garamond text-2xl font-semibold">Una hermandad con futuro</h3>
+						<p class="mt-2 font-lato text-sm leading-7 text-brand-black/65 dark:text-brand-pearl/65">La celebración del aniversario puso en valor una institución que sigue cuidando su patrimonio, formando a sus miembros e integrando a las nuevas generaciones.</p>
+					</li>
+				</ol>
+			</div>
+		</section>
+
+		<section id="patrimonio" class="bg-white px-6 py-20 text-brand-black transition-colors dark:bg-[#211f1f] dark:text-brand-pearl sm:px-10 sm:py-28 lg:px-12">
+			<div class="mx-auto grid max-w-6xl items-center gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:gap-20">
+				<div class="order-2 lg:order-1">
+					<p class="font-lato text-xs font-bold uppercase tracking-[0.28em] text-brand-red">Patrimonio e imaginería</p>
+					<h2 class="mt-4 font-garamond text-4xl font-semibold leading-tight sm:text-6xl">El arte que custodia nuestra memoria</h2>
+					<p class="mt-6 font-lato text-base leading-8 text-brand-black/70 dark:text-brand-pearl/70 sm:text-lg">
+						Después de la pérdida del patrimonio original, la cofradía emprendió una renovación artística que dio lugar a los titulares que hoy acompañan su estación de penitencia.
+					</p>
+
+					<div class="mt-10 grid gap-5 sm:grid-cols-2">
+						<article class="border-t-2 border-brand-red pt-4">
+							<p class="font-lato text-xs font-bold uppercase tracking-[0.18em] text-brand-red">1947 · Escuela granadina</p>
+							<h3 class="mt-2 font-garamond text-2xl font-semibold">Santísimo Cristo Yacente</h3>
+							<p class="mt-2 font-lato text-sm leading-6 text-brand-black/65 dark:text-brand-pearl/65">Obra de Domingo Sánchez Mesa, de serena expresividad y tradición neobarroca.</p>
+						</article>
+						<article class="border-t-2 border-brand-red pt-4">
+							<p class="font-lato text-xs font-bold uppercase tracking-[0.18em] text-brand-red">1951 · Escuela sevillana</p>
+							<h3 class="mt-2 font-garamond text-2xl font-semibold">Nuestra Señora de los Dolores</h3>
+							<p class="mt-2 font-lato text-sm leading-6 text-brand-black/65 dark:text-brand-pearl/65">Imagen de Antonio Illanes Rodríguez, expresión contenida de la Dolorosa motrileña.</p>
+						</article>
+					</div>
+				</div>
+
+				<figure class="group relative order-1 overflow-hidden rounded-[2rem] bg-brand-black lg:order-2">
+					<img
+						src="/img/slider/slider1.webp"
+						alt="Fotografía del Santísimo Cristo Yacente de la Cofradía"
+						loading="lazy"
+						class="aspect-[4/5] w-full object-cover object-left grayscale transition duration-700 group-hover:scale-105"
+					/>
+					<figcaption class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-brand-black/90 to-transparent px-6 pb-6 pt-16 font-lato text-xs uppercase tracking-[0.16em] text-brand-pearl/80">Patrimonio vivo · Santo Sepulcro</figcaption>
+				</figure>
+			</div>
+		</section>
+
+		<section id="identidad-sacramental" class="bg-brand-red px-6 py-20 text-brand-pearl sm:px-10 sm:py-28 lg:px-12">
+			<div class="mx-auto max-w-6xl">
+				<div class="max-w-2xl">
+					<p class="font-lato text-xs font-bold uppercase tracking-[0.28em] text-brand-gold">Nuestra identidad</p>
+					<h2 class="mt-4 font-garamond text-4xl font-semibold leading-tight sm:text-6xl">Una hermandad con vocación de servicio</h2>
+					<p class="mt-6 font-lato text-base leading-8 text-brand-pearl/80 sm:text-lg">La cofradía une la solemnidad del Santo Sepulcro con el culto sacramental, el compromiso con Motril y el cuidado de una tradición que se comparte entre generaciones.</p>
+				</div>
+
+				<div class="mt-12 grid gap-5 md:grid-cols-3">
+					<article class="rounded-3xl border border-brand-pearl/20 bg-brand-black/20 p-6 sm:p-8">
+						<p class="font-garamond text-4xl text-brand-gold">01</p>
+						<h3 class="mt-8 font-garamond text-3xl font-semibold">Sacramental</h3>
+						<p class="mt-3 font-lato text-sm leading-7 text-brand-pearl/75">Culto eucarístico, participación en el Corpus Christi y formación cristiana como parte de la vida de la hermandad.</p>
+					</article>
+					<article class="rounded-3xl border border-brand-pearl/20 bg-brand-black/20 p-6 sm:p-8">
+						<p class="font-garamond text-4xl text-brand-gold">02</p>
+						<h3 class="mt-8 font-garamond text-3xl font-semibold">Patrimonio de Motril</h3>
+						<p class="mt-3 font-lato text-sm leading-7 text-brand-pearl/75">Una presencia histórica ligada a la Iglesia Mayor, a la Semana Santa y a la memoria colectiva de la ciudad.</p>
+					</article>
+					<article class="rounded-3xl border border-brand-pearl/20 bg-brand-black/20 p-6 sm:p-8">
+						<p class="font-garamond text-4xl text-brand-gold">03</p>
+						<h3 class="mt-8 font-garamond text-3xl font-semibold">Comunidad activa</h3>
+						<p class="mt-3 font-lato text-sm leading-7 text-brand-pearl/75">Trabajo social, formación, juventud y participación en la vida cofrade y cultural de Motril.</p>
+					</article>
+				</div>
+			</div>
+		</section>
+
+		<section id="actualidad" class="bg-brand-pearl px-6 py-20 text-brand-black transition-colors dark:bg-brand-black dark:text-brand-pearl sm:px-10 sm:py-28 lg:px-12">
+			<div class="mx-auto grid max-w-6xl items-end gap-12 lg:grid-cols-[1fr_0.85fr] lg:gap-20">
+				<div>
+					<p class="font-lato text-xs font-bold uppercase tracking-[0.28em] text-brand-gold">La cofradía hoy</p>
+					<h2 class="mt-4 font-garamond text-4xl font-semibold leading-tight sm:text-6xl">Seguimos construyendo comunidad</h2>
+					<p class="mt-6 max-w-2xl font-lato text-base leading-8 text-brand-black/70 dark:text-brand-pearl/70 sm:text-lg">
+						La web se encuentra en crecimiento, pero la actividad de la cofradía continúa. Puedes consultar los formularios, las actividades y nuestros canales oficiales desde la página de enlaces.
+					</p>
+				</div>
+
+				<div class="rounded-[2rem] border border-brand-black/10 bg-brand-black/5 p-6 dark:border-brand-pearl/15 dark:bg-brand-pearl/5 sm:p-8">
+					<p class="font-lato text-xs font-bold uppercase tracking-[0.2em] text-brand-gold">Accesos oficiales</p>
+					<div class="mt-6 space-y-3">
+						<a href={registrationUrl} target={registrationUrl.startsWith('http') ? '_blank' : undefined} rel={registrationUrl.startsWith('http') ? 'noopener' : undefined} class="flex items-center justify-between rounded-2xl bg-brand-red px-5 py-4 font-lato text-sm font-bold text-brand-pearl transition hover:bg-brand-red/90 focus:outline-none focus:ring-2 focus:ring-brand-gold">
+							<span>Formulario de inscripción 2026</span>
+							<span aria-hidden="true" class="text-xl">↗</span>
+						</a>
+						<a href="/links" class="flex items-center justify-between rounded-2xl border border-brand-black/20 px-5 py-4 font-lato text-sm font-bold text-brand-black transition hover:border-brand-red hover:text-brand-red focus:outline-none focus:ring-2 focus:ring-brand-red dark:border-brand-pearl/25 dark:text-brand-pearl dark:hover:border-brand-gold dark:hover:text-brand-gold dark:focus:ring-brand-gold">
+							<span>Todos los enlaces y actividades</span>
+							<span aria-hidden="true" class="text-xl">→</span>
+						</a>
+						<a href="/eventos/ciclo-conferencias" class="flex items-center justify-between rounded-2xl border border-brand-black/20 px-5 py-4 font-lato text-sm font-bold text-brand-black transition hover:border-brand-red hover:text-brand-red focus:outline-none focus:ring-2 focus:ring-brand-red dark:border-brand-pearl/25 dark:text-brand-pearl dark:hover:border-brand-gold dark:hover:text-brand-gold dark:focus:ring-brand-gold">
+							<span>Ciclo de conferencias</span>
+							<span aria-hidden="true" class="text-xl">→</span>
+						</a>
+					</div>
+				</div>
+			</div>
+		</section>
+
 	</main>
 </Layout>
+
+<style>
+	section {
+		scroll-margin-top: 6rem;
+	}
+
+	.hero-title {
+		font-size: clamp(2.2rem, 3.6vw, 3.25rem);
+	}
+
+	.timeline-marker {
+		left: calc(-1.5rem - 0.375rem - 0.5px);
+	}
+
+	@media (min-width: 640px) {
+		.timeline-marker {
+			left: calc(-2rem - 0.375rem - 0.5px);
+		}
+	}
+</style>
