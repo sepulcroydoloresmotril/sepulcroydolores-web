@@ -5,12 +5,18 @@ import IconEmail from "./icons/IconEmail.astro";
 import IconFacebook from "./icons/IconFacebook.astro";
 import IconInstagram from "./icons/IconInstagram.astro";
 
-const {
-	PUBLIC_SITE_URL,
-	PUBLIC_FACEBOOK_URL,
-	PUBLIC_INSTAGRAM_URL,
-	PUBLIC_EMAIL,
-} = import.meta.env;
+import { organization, addressOneLine } from "../constants/organization";
+
+const env = import.meta.env;
+const PUBLIC_SITE_URL = env.PUBLIC_SITE_URL || organization.siteUrl;
+const PUBLIC_FACEBOOK_URL =
+	env.PUBLIC_FACEBOOK_URL ||
+	"https://www.facebook.com/CofradiaSepulcroyDoloresMotril";
+const PUBLIC_INSTAGRAM_URL =
+	env.PUBLIC_INSTAGRAM_URL ||
+	"https://www.instagram.com/cofradiasepulcroydoloresmotril";
+
+const year = new Date().getFullYear();
 ---
 
 <footer class="bg-brand-black/5 text-brand-black dark:bg-brand-black/30 dark:text-brand-pearl">
@@ -25,7 +31,7 @@ const {
 					<picture>
 						<source srcset={'/img/escudo_blanco_nombre.webp'} type="image/webp" />
 						<img
-							class={`max-w-full aspect-square h-auto w-28`}
+							class="footer-escudo max-w-full aspect-square h-auto w-28"
 							srcset={'/img/escudo_blanco_nombre.webp'}
 							src={'/img/escudo_blanco_nombre.png'}
 							alt="Ciclo de Conferencias - Cofradía del Santo Sepulcro y Ntra. Sra. de los Dolores (Motril)"
@@ -49,18 +55,22 @@ const {
 					</>
 				</Link>
 					
-				<Link href={`mailto:${PUBLIC_EMAIL}`} class="text-brand-black hover:text-brand-red dark:text-brand-pearl duration-300 flex flex-row sm:flex-row-reverse gap-x-2">
+				<Link href={`mailto:${organization.email}`} class="text-brand-black hover:text-brand-red dark:text-brand-pearl duration-300 flex flex-row sm:flex-row-reverse gap-x-2">
 					<>	
 						<IconEmail size="24" title="Email" class="group-hover:text-brand-red"/>
-						<span>{PUBLIC_EMAIL}</span>
+						<span>{organization.email}</span>
 					</>
 				</Link>
 			</div>
 		</div>
 		<hr class="my-4 mt-6 border-brand-black/20 dark:border-brand-pearl/40 sm:mx-auto lg:my-4 lg:mt-4" />
+		<p class="font-mono text-[0.7rem] leading-relaxed text-brand-black/60 dark:text-brand-pearl/60">
+			{organization.legalName} · CIF {organization.cif} · {addressOneLine} · Entidad religiosa sin ánimo de lucro
+		</p>
+		<hr class="my-4 border-brand-black/20 dark:border-brand-pearl/40 sm:mx-auto" />
 		<div class="sm:flex sm:items-center sm:justify-between">
 			<span class="text-sm text-brand-black/70 dark:text-brand-pearl/70 sm:text-center">
-				© 2025 Cofradía del Santo Sepulcro y Nuestra Señora de los Dolores
+				© {year} Cofradía del Santo Sepulcro y Nuestra Señora de los Dolores
 			</span>
 			<span class="text-sm text-brand-black/70 dark:text-brand-pearl/70 sm:text-center">
 				Motril - Granada
@@ -68,3 +78,15 @@ const {
 		</div>
 	</div>
 </footer>
+
+<style>
+	/* El escudo con nombre es una silueta blanca: en modo claro se invierte
+	   para que sea legible sobre el fondo pearl. */
+	.footer-escudo {
+		filter: invert(1);
+	}
+
+	:global(html.dark) .footer-escudo {
+		filter: none;
+	}
+</style>
