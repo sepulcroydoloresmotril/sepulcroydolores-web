@@ -1,70 +1,90 @@
 ---
 import Link from "./Link.astro";
-import Logo from "./Logo.astro";
 import IconEmail from "./icons/IconEmail.astro";
 import IconFacebook from "./icons/IconFacebook.astro";
 import IconInstagram from "./icons/IconInstagram.astro";
 
-const {
-	PUBLIC_SITE_URL,
-	PUBLIC_FACEBOOK_URL,
-	PUBLIC_INSTAGRAM_URL,
-	PUBLIC_EMAIL,
-} = import.meta.env;
+const legalName = "Cofradía del Santo Sepulcro y Nuestra Señora de los Dolores";
+const contactEmail = "admin@sepulcroydoloresmotril.es";
+const runtimeEnv = (globalThis as unknown as { process?: { env?: Record<string, string | undefined> } }).process?.env ?? {};
+const siteUrl = runtimeEnv.PUBLIC_SITE_URL || "https://sepulcroydoloresmotril.es";
+const publicFacebookUrl = runtimeEnv.PUBLIC_FACEBOOK_URL || "#";
+const publicInstagramUrl = runtimeEnv.PUBLIC_INSTAGRAM_URL || "#";
 ---
 
-<footer class="bg-brand-black/5 text-brand-black dark:bg-brand-black/30 dark:text-brand-pearl">
-	<div class="mx-auto w-full max-w-screen-xl p-4 px-6 py-6 lg:py-4">
-		<div class="sm:flex sm:justify-between items-center">
-			<div class="mb-6 flex flex-col md:mb-0">
-				<a
-					href={PUBLIC_SITE_URL}
-					class="mt-2 flex items-center justify-center"
-				>
-					
-					<picture>
-						<source srcset={'/img/escudo_blanco_nombre.webp'} type="image/webp" />
-						<img
-							class={`max-w-full aspect-square h-auto w-28`}
-							srcset={'/img/escudo_blanco_nombre.webp'}
-							src={'/img/escudo_blanco_nombre.png'}
-							alt="Ciclo de Conferencias - Cofradía del Santo Sepulcro y Ntra. Sra. de los Dolores (Motril)"
-						/>
-					</picture>
-				</a>
-			</div>
-			
-			<div id="rrss" class="text-[0.75rem] sm:text-lg mt-6 sm:mt-0 flex flex-col justify-center items-center sm:items-end gap-y-2">
-				<Link href={PUBLIC_FACEBOOK_URL} class="text-brand-black hover:text-brand-red dark:text-brand-pearl duration-300 flex flex-row sm:flex-row-reverse gap-x-2">
-					<>
-						<IconFacebook size="24" title="Facebook"/>
-						<span>CofradiaSepulcroyDoloresMotril</span>
-					</>
-				</Link>
-					
-				<Link href={PUBLIC_INSTAGRAM_URL} class="text-brand-black hover:text-brand-red dark:text-brand-pearl duration-300 flex flex-row sm:flex-row-reverse gap-x-2">
-					<>
-						<IconInstagram size="24" title="Instagram"/>
-						<span>@cofradiasepulcroydoloresmotril</span>
-					</>
-				</Link>
-					
-				<Link href={`mailto:${PUBLIC_EMAIL}`} class="text-brand-black hover:text-brand-red dark:text-brand-pearl duration-300 flex flex-row sm:flex-row-reverse gap-x-2">
-					<>	
-						<IconEmail size="24" title="Email" class="group-hover:text-brand-red"/>
-						<span>{PUBLIC_EMAIL}</span>
-					</>
-				</Link>
-			</div>
-		</div>
-		<hr class="my-4 mt-6 border-brand-black/20 dark:border-brand-pearl/40 sm:mx-auto lg:my-4 lg:mt-4" />
-		<div class="sm:flex sm:items-center sm:justify-between">
-			<span class="text-sm text-brand-black/70 dark:text-brand-pearl/70 sm:text-center">
-				© 2025 Cofradía del Santo Sepulcro y Nuestra Señora de los Dolores
-			</span>
-			<span class="text-sm text-brand-black/70 dark:text-brand-pearl/70 sm:text-center">
-				Motril - Granada
-			</span>
-		</div>
-	</div>
+<footer class="site-footer">
+    <div class="footer-shell">
+        <div class="footer-main">
+            <div class="footer-brand">
+                <a href={siteUrl} aria-label="Inicio de la Cofradía">
+                    <img
+                        src="/img/escudo_blanco_nombre.webp"
+                        alt={legalName}
+                        width="330"
+                        height="330"
+                        loading="lazy"
+                    />
+                </a>
+                <p>Memoria, patrimonio y vida sacramental en Motril.</p>
+            </div>
+
+            <div class="footer-details">
+                <p class="footer-kicker">Información institucional</p>
+                <dl>
+                    <div><dt>Nombre legal</dt><dd>{legalName}</dd></div>
+                    <div><dt>NIF / CIF</dt><dd>G18252254</dd></div>
+                    <div><dt>Domicilio</dt><dd>Calle Comedias 14 · Motril, Granada</dd></div>
+                </dl>
+            </div>
+
+            <div class="footer-contact">
+                <p class="footer-kicker">Contacto oficial</p>
+                <a class="footer-email" href={`mailto:${contactEmail}`}>
+                    <IconEmail size="21" title="Correo electrónico" />
+                    <span>{contactEmail}</span>
+                </a>
+                <div class="footer-socials">
+                    <Link href={publicFacebookUrl} aria-label="Facebook">
+                        <IconFacebook size="21" title="Facebook" />
+                    </Link>
+                    <Link href={publicInstagramUrl} aria-label="Instagram">
+                        <IconInstagram size="21" title="Instagram" />
+                    </Link>
+                    <a href="/links">Todos los enlaces <span aria-hidden="true">↗</span></a>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <span>© 2026 {legalName}</span>
+            <span class="footer-verification">Entidad verificada por Goodstack — ID registrado 027197</span>
+            <span>Motril · Granada</span>
+        </div>
+    </div>
 </footer>
+
+<style>
+    .site-footer { background: #191919; color: #f4f2ef; }
+    .footer-shell { max-width: 1360px; margin: 0 auto; padding: 72px clamp(24px, 5vw, 76px) 24px; }
+    .footer-main { display: grid; grid-template-columns: 1.05fr 1.25fr 0.7fr; gap: clamp(36px, 7vw, 112px); align-items: start; }
+    .footer-brand img { display: block; width: min(240px, 100%); height: auto; object-fit: contain; object-position: left center; }
+    .footer-brand p { max-width: 220px; margin: 18px 0 0; color: rgba(244, 242, 239, 0.6); font-family: 'Lato', sans-serif; font-size: 0.75rem; line-height: 1.6; }
+    .footer-kicker { margin: 9px 0 25px; color: #b49a54; font-family: 'Lato', sans-serif; font-size: 0.62rem; font-weight: 700; letter-spacing: 0.19em; text-transform: uppercase; }
+    .footer-details dl { margin: 0; }
+    .footer-details dl > div { display: grid; grid-template-columns: 105px 1fr; gap: 18px; padding: 12px 0; border-top: 1px solid rgba(244, 242, 239, 0.17); }
+    .footer-details dl > div:last-child { border-bottom: 1px solid rgba(244, 242, 239, 0.17); }
+    .footer-details dt { color: rgba(244, 242, 239, 0.46); font-family: 'Lato', sans-serif; font-size: 0.64rem; letter-spacing: 0.08em; text-transform: uppercase; }
+    .footer-details dd { margin: 0; color: rgba(244, 242, 239, 0.88); font-family: 'Lato', sans-serif; font-size: 0.8rem; line-height: 1.45; }
+    .footer-email { display: inline-flex; align-items: center; gap: 10px; color: #f4f2ef; font-family: 'Lato', sans-serif; font-size: 0.8rem; text-decoration: none; transition: color 180ms ease; }
+    .footer-email:hover, .footer-email:focus-visible { color: #b49a54; }
+    .footer-email svg { color: #b49a54; }
+    .footer-socials { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; margin-top: 32px; }
+    .footer-socials a { color: rgba(244, 242, 239, 0.72); text-decoration: none; transition: color 180ms ease; }
+    .footer-socials a:hover, .footer-socials a:focus-visible { color: #b49a54; }
+    .footer-socials > a:last-child { font-family: 'Lato', sans-serif; font-size: 0.63rem; letter-spacing: 0.12em; text-transform: uppercase; }
+    .footer-socials > a:last-child span { color: #b49a54; font-size: 1rem; letter-spacing: 0; }
+    .footer-bottom { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 30px; margin-top: 72px; padding-top: 18px; border-top: 1px solid rgba(244, 242, 239, 0.22); color: rgba(244, 242, 239, 0.48); font-family: 'Lato', sans-serif; font-size: 0.61rem; letter-spacing: 0.08em; text-transform: uppercase; }
+    .footer-verification { color: rgba(180, 154, 84, 0.88); }
+    @media (max-width: 820px) { .footer-main { grid-template-columns: 1fr 1fr; } .footer-brand { grid-column: 1 / -1; } .footer-brand img { width: 260px; } }
+    @media (max-width: 520px) { .footer-main { grid-template-columns: 1fr; gap: 42px; } .footer-details dl > div { grid-template-columns: 90px 1fr; } .footer-bottom { margin-top: 50px; } }
+</style>

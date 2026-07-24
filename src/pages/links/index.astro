@@ -5,18 +5,17 @@ import IconInstagram from "../../components/icons/IconInstagram.astro";
 import IconYoutube from "../../components/icons/IconYoutube.astro";
 import IconEmail from "../../components/icons/IconEmail.astro";
 
-const {
-    PUBLIC_FACEBOOK_URL,
-    PUBLIC_INSTAGRAM_URL,
-    PUBLIC_EMAIL,
-    PUBLIC_GOOGLE_FORM_URL,
-} = import.meta.env;
+const runtimeEnv = (globalThis as unknown as { process?: { env?: Record<string, string | undefined> } }).process?.env ?? {};
+const publicFacebookUrl = runtimeEnv.PUBLIC_FACEBOOK_URL || "#";
+const publicInstagramUrl = runtimeEnv.PUBLIC_INSTAGRAM_URL || "#";
+const publicGoogleFormUrl = runtimeEnv.PUBLIC_GOOGLE_FORM_URL || "https://forms.gle/QCCk892dLgmVCNKr5";
+const contactEmail = "admin@sepulcroydoloresmotril.es";
 
 const links = [
    
     {
         title: "Formulario de inscripción 2026",
-        href: PUBLIC_GOOGLE_FORM_URL,
+        href: publicGoogleFormUrl,
         img: "/img/escudo_light.webp",
         external: true,
         description: "Inscripción para nuevos hermanos y actualización de hermanos para el año 2026.",
@@ -35,13 +34,13 @@ const links = [
 const rrss = [
     {
         title: "Facebook",
-        href: PUBLIC_FACEBOOK_URL,
+        href: publicFacebookUrl,
         icon: IconFacebook,
         external: true,
     },
     {
         title: "Instagram",
-        href: PUBLIC_INSTAGRAM_URL,
+        href: publicInstagramUrl,
         icon: IconInstagram,
         external: true,
     },
@@ -53,7 +52,7 @@ const rrss = [
     // },
     {
         title: "Email",
-        href: `mailto:${PUBLIC_EMAIL}`,
+        href: `mailto:${contactEmail}`,
         icon: IconEmail,
         external: true,
     },
@@ -71,7 +70,7 @@ const rrss = [
 	image=""
     header
 >
-    <main class="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:px-8 lg:py-1 mt-32">
+    <main id="main-content" class="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:px-8 lg:py-1 mt-32">
         <h1 class="text-4xl font-bold tracking-tight text-brand-red font-garamond uppercase sm:text-4xl text-center">Enlaces</h1>
         <ul class=" mt-8 grid grid-cols-1 gap-4 sm:gap-6 lg:grid-cols-2">
             {links.map((link) => {

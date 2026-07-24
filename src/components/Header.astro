@@ -1,36 +1,72 @@
 ---
 import Logo from "./Logo.astro";
-const {spacetop = false} = Astro.props
+const {spacetop = false, compact = false} = Astro.props
 ---
 
-<header id="header-nav" class="fixed top-0 w-full px-6 py-2 sm:py-1 z-50 h-fit">
+<header id="header-nav" class:list={["fixed top-0 w-full px-6 py-2 sm:py-1 z-50 h-fit", compact && "header-landing"]}>
 	<div class="max-w-7xl mx-auto flex items-center gap-4">
 		<a href="/" class="flex items-center justify-start gap-1 sm:gap-1">
-			<Logo class="logo-dark hidden w-16 h-16 sm:w-24 sm:h-auto object-cover" isDark />
-			<Logo class="logo-light w-16 h-16 sm:w-24 sm:h-auto object-cover" />
-			<span
-				class="container w-[40ch] font-garamond uppercase text-[0.75rem] sm:text-base md:text-lg text-brand-black dark:text-brand-pearl leading-1">
-				Cofradía del Santo Sepulcro y Nuestra Señora de los Dolores
+			<Logo class:list={["logo-dark hidden object-cover", compact ? "header-landing-logo" : "w-16 h-16 sm:w-24 sm:h-auto"]} isDark />
+			<Logo class:list={["logo-light object-cover", compact ? "header-landing-logo" : "w-16 h-16 sm:w-24 sm:h-auto"]} />
+			<span class:list={["container font-garamond uppercase text-brand-black dark:text-brand-pearl leading-1", compact ? "header-compact-name" : "w-[40ch] text-[0.75rem] sm:text-base md:text-lg"]}>
+				{compact ? <><span>Cofradía del Santo Sepulcro</span><span>y Nuestra Señora de los Dolores · Motril</span></> : "Cofradía del Santo Sepulcro y Nuestra Señora de los Dolores"}
 			</span>
 		</a>
 
-		<button
-			id="theme-toggle"
-			type="button"
-			class="ml-auto rounded-full border border-brand-black/30 px-4 py-2 text-sm uppercase tracking-wide text-brand-black hover:border-brand-black/60 dark:border-brand-pearl/40 dark:text-brand-pearl dark:hover:border-brand-pearl/70"
-			aria-pressed="false"
-		>
-			Dark
-		</button>
+		<div class="header-controls ml-auto flex items-center gap-3">
+			<nav class="header-menu hidden items-center gap-4 font-lato text-[0.65rem] uppercase tracking-[0.14em] text-brand-black dark:text-brand-pearl sm:flex" aria-label="Navegación principal">
+				<a href="/#historia" class="transition-opacity hover:opacity-60">Historia</a>
+				<a href="/links" class="transition-opacity hover:opacity-60">Enlaces <span class="text-brand-gold">↗</span></a>
+			</nav>
+			<button
+				id="theme-toggle"
+				type="button"
+				class="rounded-full border border-brand-black/30 px-4 py-2 font-lato text-[0.65rem] uppercase tracking-[0.12em] text-brand-black hover:border-brand-black/60 dark:border-brand-pearl/40 dark:text-brand-pearl dark:hover:border-brand-pearl/70"
+				aria-pressed="false"
+				aria-label="Cambiar entre modo oscuro y claro"
+			>
+				Dark
+			</button>
+		</div>
 	</div>
 </header>
 {spacetop ? <div class="mt-[100px]"/> : null}
 
 <style>
 	#header-nav {
+		transition: background 180ms ease, color 180ms ease, box-shadow 180ms ease;
 		animation: blur linear both;
 		animation-timeline: scroll();
 		animation-range: 0 300px;
+	}
+
+	#header-nav.header-landing {
+		padding: 0;
+		animation: none;
+	}
+
+	#header-nav.header-landing > div {
+		max-width: none;
+		padding: 5px clamp(24px, 5vw, 76px);
+		border-right: 0;
+		border-bottom: 1px solid rgba(244, 242, 239, 0.2);
+		border-left: 0;
+		border-radius: 0;
+		background: transparent;
+		backdrop-filter: none;
+		transition: background 180ms ease, backdrop-filter 180ms ease, box-shadow 180ms ease;
+	}
+
+	#header-nav.header-landing.is-scrolled > div {
+		background: rgba(25, 25, 25, 0.6);
+		backdrop-filter: blur(12px);
+		box-shadow: 0 5px 30px -16px rgba(0, 0, 0, 0.7);
+	}
+
+	:global(html:not(.dark)) #header-nav.header-landing.is-scrolled > div {
+		border-bottom-color: rgba(25, 25, 25, 0.16);
+		background: rgba(244, 242, 239, 0.72);
+		box-shadow: 0 5px 30px -16px rgba(25, 25, 25, 0.45);
 	}
 
 	@keyframes blur {
@@ -66,6 +102,61 @@ const {spacetop = false} = Astro.props
 	:global(html.dark) .logo-light {
 		display: none;
 	}
+
+	.header-compact-name {
+		display: flex;
+		flex-direction: column;
+		gap: 2px;
+		width: auto;
+		font-family: 'Lato', sans-serif;
+		font-size: 0.68rem;
+		font-weight: 700;
+		letter-spacing: 0.08em;
+		line-height: 1.35;
+	}
+
+	.header-compact-name span:last-child {
+		color: inherit;
+		font-size: 0.64rem;
+		font-weight: 400;
+		letter-spacing: 0.06em;
+	}
+
+	.header-landing-logo {
+		width: 3.5rem;
+		height: 3.5rem;
+	}
+
+	@media (min-width: 641px) {
+		.header-landing-logo {
+			width: 4rem;
+			height: 4rem;
+		}
+	}
+
+	@media (max-width: 640px) {
+		#header-nav {
+			padding-right: 16px;
+			padding-left: 16px;
+		}
+		#header-nav.header-landing {
+			padding: 0;
+		}
+		.header-compact-name {
+			font-size: 0.55rem;
+			letter-spacing: 0.05em;
+		}
+		.header-compact-name span:last-child {
+			font-size: 0.52rem;
+		}
+		.header-controls {
+			gap: 8px;
+		}
+		#theme-toggle {
+			padding: 8px 10px;
+			font-size: 0.56rem;
+		}
+	}
 </style>
 
 <script is:inline>
@@ -79,12 +170,20 @@ const {spacetop = false} = Astro.props
 		if (button) {
 			const isDark = theme === "dark";
 			button.setAttribute("aria-pressed", String(isDark));
+			button.setAttribute("aria-label", isDark ? "Cambiar a modo claro" : "Cambiar a modo oscuro");
 			button.textContent = isDark ? "Light" : "Dark";
 		}
 	};
 
 	const stored = localStorage.getItem(storageKey);
 	applyTheme(stored || "dark");
+
+	const header = document.getElementById("header-nav");
+	if (header?.classList.contains("header-landing")) {
+		const syncHeader = () => header.classList.toggle("is-scrolled", window.scrollY > 12);
+		syncHeader();
+		window.addEventListener("scroll", syncHeader, { passive: true });
+	}
 
 	if (button) {
 		button.addEventListener("click", () => {
