@@ -1,13 +1,774 @@
 ---
-import Layout from '../layouts/Layout.astro';
+import Layout from '../layouts/Layout.astro'
+import Logo from '../components/Logo.astro'
+import IconEmail from '../components/icons/IconEmail.astro'
+import IconFacebook from '../components/icons/IconFacebook.astro'
+import IconInstagram from '../components/icons/IconInstagram.astro'
+import {
+	organization,
+	addressOneLine,
+	mission,
+	milestones,
+	titulares,
+} from '../constants/organization'
+
+const env = import.meta.env
+
+const facebookUrl =
+	env.PUBLIC_FACEBOOK_URL ||
+	'https://www.facebook.com/CofradiaSepulcroyDoloresMotril'
+const instagramUrl =
+	env.PUBLIC_INSTAGRAM_URL ||
+	'https://www.instagram.com/cofradiasepulcroydoloresmotril'
+const email = organization.email
+const formUrl =
+	env.PUBLIC_GOOGLE_FORM_URL || 'https://forms.gle/QCCk892dLgmVCNKr5'
+
+const jsonLd = {
+	'@context': 'https://schema.org',
+	'@type': 'Organization',
+	additionalType: 'https://schema.org/NGO',
+	name: organization.shortName,
+	legalName: organization.legalName,
+	description: organization.nature,
+	taxID: organization.cif,
+	vatID: organization.cif,
+	foundingDate: organization.foundedYear,
+	url: organization.siteUrl,
+	email: `mailto:${email}`,
+	logo: `${organization.siteUrl}/img/escudo.png`,
+	image: `${organization.siteUrl}/img/escudo.png`,
+	address: {
+		'@type': 'PostalAddress',
+		streetAddress: organization.address.street,
+		postalCode: organization.address.postalCode,
+		addressLocality: organization.address.city,
+		addressRegion: organization.address.province,
+		addressCountry: 'ES',
+	},
+	sameAs: [facebookUrl, instagramUrl],
+}
 ---
 
-<Layout 
-	title="Cofradía del Santo Sepulcro y Ntra. Sra. de los Dolores - Motril"
-	description='Astro is a fresh but familiar approach to building websites. Astro combines decades of proven performance best practices with the DX improvements of the component-oriented era. Use your favorite JavaScript framework and automatically ship the bare-minimum amount of JavaScript—by default.'
-	keywords=''
+<Layout
+	title="Cofradía del Santo Sepulcro y Nuestra Señora de los Dolores · Motril"
+	description={`Web oficial de la ${organization.legalName} de Motril (Granada): hermandad sacramental y cofradía oficial de la ciudad. Historia, titulares, Viernes Santo, inscripción de hermanos y contacto.`}
+	keywords="Cofradía Santo Sepulcro Motril, Nuestra Señora de los Dolores, hermandad sacramental, Semana Santa Motril, Viernes Santo, Santo Entierro, Cristo Yacente, Sánchez Mesa, Antonio Illanes, Granada"
+	path="/"
+	image=""
+	header
+	footer
 >
-	<main class="mx-auto max-w-3xl px-4 text-lg leading-7 text-brand-black dark:text-brand-pearl">
-		<h1 class="mb-6 text-center text-5xl font-bold text-brand-red">Under construction</h1>
+	<script type="application/ld+json" is:inline set:html={JSON.stringify(jsonLd)} />
+
+	<!-- overflow-x-clip (y no overflow-hidden) para no romper position: sticky -->
+	<main class="relative overflow-x-clip">
+		<span class="layer rules" aria-hidden="true"></span>
+		<span class="layer grain" aria-hidden="true"></span>
+
+		<!-- ============ HERO ============ -->
+		<section class="relative isolate flex min-h-[100svh] items-end">
+			<picture>
+				<source srcset="/img/slider/slider1.webp" type="image/webp" />
+				<img
+					src="/img/slider/slider1.jpg"
+					alt="Nuestro Padre Jesús en su Santo Sepulcro en la procesión del Viernes Santo de Motril"
+					class="hero-photo absolute inset-0 -z-10 h-full w-full object-cover object-[60%_20%]"
+					fetchpriority="high"
+				/>
+			</picture>
+			<span class="layer vignette -z-10" aria-hidden="true"></span>
+
+			<Logo
+				class="escudo-mark logo-light absolute -right-28 -bottom-16 -z-10 w-[24rem] sm:-right-40 sm:w-[38rem] lg:-right-56 lg:w-[52rem]"
+			/>
+			<Logo
+				isDark
+				class="escudo-mark logo-dark absolute -right-28 -bottom-16 -z-10 hidden w-[24rem] sm:-right-40 sm:w-[38rem] lg:-right-56 lg:w-[52rem]"
+			/>
+
+			<div class="mx-auto w-full max-w-7xl px-6 pb-20 pt-40 sm:px-8 lg:pb-28">
+				<div class="grid grid-cols-12 gap-x-6">
+					<p
+						class="col-span-12 mb-6 flex flex-wrap items-center gap-x-3 gap-y-2 font-mono text-[0.65rem] uppercase tracking-cofrade text-brand-red dark:text-brand-redSoft sm:col-start-2 sm:col-span-11 sm:text-xs"
+					>
+						<span class="h-px w-10 bg-brand-red dark:bg-brand-redSoft"></span>
+						Cofradía oficial de la ciudad de Motril
+					</p>
+
+					<h1
+						class="col-span-12 font-garamond uppercase leading-[0.84] text-[clamp(3.25rem,9vw,7.5rem)] sm:col-start-2 sm:col-span-11"
+					>
+						Santo<br />
+						<span class="pl-[0.12em] text-brand-red dark:text-brand-redSoft"
+							>Sepulcro</span
+						><br />
+						<span class="block pt-4 text-[0.3em] tracking-[0.05em] sm:pl-[0.35em]"
+							>y Nuestra Señora<br class="sm:hidden" /> de los Dolores</span
+						>
+					</h1>
+
+					<p
+						class="col-span-12 mt-10 max-w-[46ch] font-lato text-[1.0625rem] leading-relaxed text-brand-black/80 dark:text-brand-pearl/80 sm:col-start-4 sm:col-span-8 lg:col-start-6 lg:col-span-6"
+					>
+						Cinco siglos de culto, patrimonio y servicio en Motril. Cada Viernes
+						Santo, la ciudad entera se detiene ante el Santo Entierro.
+					</p>
+
+					<div
+						class="col-span-12 mt-10 flex flex-wrap items-center gap-x-8 gap-y-4 sm:col-start-4 sm:col-span-9 lg:col-start-6"
+					>
+						<a
+							href="#hermanos"
+							class="group inline-flex items-center gap-3 border-b border-brand-red pb-1 font-mono text-xs uppercase tracking-cofrade text-brand-red transition-colors hover:text-brand-black dark:border-brand-redSoft dark:text-brand-redSoft dark:hover:text-brand-pearl"
+						>
+							Hazte hermano
+							<span
+								class="h-px w-6 bg-brand-red transition-all group-hover:w-10 dark:bg-brand-redSoft"
+							></span>
+						</a>
+						<a
+							href="#historia"
+							class="font-mono text-xs uppercase tracking-cofrade text-brand-black/60 transition-colors hover:text-brand-black dark:text-brand-pearl/60 dark:hover:text-brand-pearl"
+						>
+							Nuestra historia
+						</a>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<!-- ============ QUIÉNES SOMOS ============ -->
+		<section
+			id="cofradia"
+			class="relative mx-auto max-w-7xl px-6 py-20 sm:px-8 lg:py-28"
+		>
+			<div class="grid grid-cols-12 gap-x-6">
+				<div class="col-span-12 self-stretch lg:col-span-4">
+					<h2
+						class="font-garamond text-[clamp(2rem,4vw,3.25rem)] uppercase leading-[0.95] lg:sticky lg:top-32"
+					>
+						Quiénes<br /><span class="text-brand-red dark:text-brand-redSoft"
+							>somos</span
+						>
+					</h2>
+				</div>
+
+				<div class="col-span-12 mt-10 lg:col-start-6 lg:col-span-7 lg:mt-0">
+					<p
+						class="font-garamond text-[clamp(1.4rem,2.2vw,1.9rem)] leading-snug text-brand-black dark:text-brand-pearl"
+					>
+						Somos una hermandad sacramental erigida canónicamente en la
+						Archidiócesis de Granada y la cofradía oficial de Motril: la
+						corporación a la que el Ayuntamiento acompaña en pleno, bajo mazas,
+						cada Viernes Santo.
+					</p>
+
+					<dl class="mt-12">
+						{
+							mission.map((item, index) => (
+								<div
+									class={`border-t border-brand-black/15 py-7 dark:border-brand-pearl/15 ${index % 2 === 1 ? 'sm:pl-12' : ''}`}
+								>
+									<dt
+										class={`font-mono uppercase tracking-cofrade text-brand-red dark:text-brand-redSoft ${index === 0 ? 'text-xs sm:text-sm' : 'text-[0.65rem] sm:text-xs'}`}
+									>
+										{item.title}
+									</dt>
+									<dd
+										class={`mt-3 max-w-[62ch] font-lato leading-relaxed text-brand-black/75 dark:text-brand-pearl/75 ${index === 0 ? 'text-[1.15rem]' : 'text-[1.0625rem]'}`}
+									>
+										{item.text}
+									</dd>
+								</div>
+							))
+						}
+					</dl>
+				</div>
+			</div>
+		</section>
+
+		<!-- ============ TITULARES ============ -->
+		<section
+			id="titulares"
+			class="relative border-t border-brand-black/15 bg-brand-black/[0.03] dark:border-brand-pearl/15 dark:bg-brand-pearl/[0.02]"
+		>
+			<div class="mx-auto max-w-7xl px-6 py-20 sm:px-8 lg:py-28">
+				<p
+					class="font-mono text-[0.65rem] uppercase tracking-cofrade text-brand-red dark:text-brand-redSoft"
+				>
+					Nuestros titulares
+				</p>
+
+				<div class="mt-10 grid grid-cols-12 gap-x-6 gap-y-16">
+					<!-- Cristo Yacente: retrato pequeño (la única fotografía de la
+					     imagen que conservamos en el sitio) + texto a su derecha -->
+					<article class="col-span-12 grid grid-cols-12 items-start gap-x-6 gap-y-8">
+						<figure class="col-span-12 max-w-[22rem] sm:col-span-5 lg:col-span-4">
+							<img
+								src={titulares[0].image}
+								alt={titulares[0].alt}
+								width="350"
+								height="525"
+								loading="lazy"
+								class="titular-photo w-full"
+							/>
+							<figcaption
+								class="mt-3 font-mono text-[0.6rem] uppercase tracking-cofrade text-brand-black/40 dark:text-brand-pearl/35"
+							>
+								Detalle del rostro
+							</figcaption>
+						</figure>
+
+						<div class="col-span-12 sm:col-span-7 lg:col-span-6 lg:col-start-6">
+							<h3
+								class="font-garamond text-[clamp(1.6rem,3.4vw,2.75rem)] uppercase leading-[0.98]"
+							>
+								{titulares[0].name}
+							</h3>
+							<p
+								class="mt-4 font-mono text-[0.65rem] uppercase tracking-cofrade text-brand-red dark:text-brand-redSoft"
+							>
+								{titulares[0].author} · {titulares[0].year}
+							</p>
+							<p
+								class="mt-6 max-w-[50ch] font-lato text-[1.0625rem] leading-relaxed text-brand-black/75 dark:text-brand-pearl/75"
+							>
+								{titulares[0].text}
+							</p>
+							<p
+								class="mt-6 font-mono text-[0.6rem] uppercase tracking-cofrade text-brand-black/40 dark:text-brand-pearl/35"
+							>
+								{titulares[0].school}
+							</p>
+						</div>
+					</article>
+
+					<!-- Dolorosa: bloque tipográfico, sin fotografía -->
+					<article
+						class="col-span-12 border-t border-brand-gold/40 pt-10 sm:col-span-10 sm:col-start-3 lg:col-span-7 lg:col-start-6"
+					>
+						<h3
+							class="font-garamond text-[clamp(1.6rem,3.4vw,2.75rem)] uppercase leading-[0.98]"
+						>
+							{titulares[1].name}
+						</h3>
+						<p
+							class="mt-4 font-mono text-[0.65rem] uppercase tracking-cofrade text-brand-red dark:text-brand-redSoft"
+						>
+							{titulares[1].author} · {titulares[1].year}
+						</p>
+						<p
+							class="mt-6 max-w-[50ch] font-lato text-[1.0625rem] leading-relaxed text-brand-black/75 dark:text-brand-pearl/75"
+						>
+							{titulares[1].text}
+						</p>
+						<p
+							class="mt-6 font-mono text-[0.6rem] uppercase tracking-cofrade text-brand-black/40 dark:text-brand-pearl/35"
+						>
+							{titulares[1].school}
+						</p>
+					</article>
+				</div>
+			</div>
+
+			<!-- Banda a sangre: la urna del Yacente en la calle -->
+			<figure class="relative mt-4">
+				<picture>
+					<source srcset="/img/slider/slider2.webp" type="image/webp" />
+					<img
+						src="/img/slider/slider2.jpg"
+						alt="La urna del Santísimo Cristo Yacente por las calles de Motril durante la procesión del Santo Entierro"
+						loading="lazy"
+						class="banda-photo h-[42vh] w-full object-cover object-center lg:h-[52vh]"
+					/>
+				</picture>
+				<figcaption
+					class="mx-auto max-w-7xl px-6 pt-4 font-mono text-[0.6rem] uppercase tracking-cofrade text-brand-black/45 dark:text-brand-pearl/40 sm:px-8"
+				>
+					Procesión del Santo Entierro · Viernes Santo · Motril
+				</figcaption>
+			</figure>
+		</section>
+
+		<!-- ============ HISTORIA ============ -->
+		<section id="historia" class="relative py-20 lg:py-28">
+			<div class="mx-auto max-w-7xl px-6 sm:px-8">
+				<div class="grid grid-cols-12 items-end gap-x-6 gap-y-4">
+					<h2
+						class="col-span-12 font-garamond text-[clamp(2rem,4vw,3.25rem)] uppercase leading-[0.95] lg:col-span-4"
+					>
+						Cinco<br />siglos
+					</h2>
+					<p
+						class="col-span-12 max-w-[42ch] font-lato text-[0.95rem] leading-relaxed text-brand-black/65 dark:text-brand-pearl/65 lg:col-start-7 lg:col-span-4"
+					>
+						De las primeras procesiones del Santo Entierro ordenadas por el
+						Ayuntamiento al legado que hoy custodiamos.
+					</p>
+
+					<div
+						class="col-span-12 flex items-center gap-3 lg:col-start-11 lg:col-span-2 lg:justify-end"
+					>
+						<button
+							type="button"
+							data-timeline-prev
+							aria-label="Hito anterior"
+							class="flex h-11 w-11 items-center justify-center rounded-full border border-brand-black/25 font-mono text-lg text-brand-black/70 transition-colors hover:border-brand-red hover:text-brand-red disabled:opacity-30 dark:border-brand-pearl/30 dark:text-brand-pearl/70 dark:hover:border-brand-redSoft dark:hover:text-brand-redSoft"
+						>
+							←
+						</button>
+						<button
+							type="button"
+							data-timeline-next
+							aria-label="Hito siguiente"
+							class="flex h-11 w-11 items-center justify-center rounded-full border border-brand-black/25 font-mono text-lg text-brand-black/70 transition-colors hover:border-brand-red hover:text-brand-red disabled:opacity-30 dark:border-brand-pearl/30 dark:text-brand-pearl/70 dark:hover:border-brand-redSoft dark:hover:text-brand-redSoft"
+						>
+							→
+						</button>
+					</div>
+				</div>
+			</div>
+
+			<!-- Carril horizontal: los años se revelan al desplazarse -->
+			<div class="timeline-wrap relative mt-12">
+				<ol
+					class="timeline flex snap-x snap-mandatory scroll-pl-6 gap-8 overflow-x-auto px-6 pb-8 sm:gap-12 sm:scroll-pl-8 sm:px-8 lg:gap-16"
+					tabindex="0"
+					aria-label="Hitos históricos de la cofradía"
+				>
+					{
+						milestones.map((item) => (
+							<li
+								class="timeline-item w-[72vw] shrink-0 snap-start border-t border-brand-gold/40 pt-6 sm:w-[24rem] lg:w-[22rem]"
+							>
+								<p
+									class="font-garamond text-[clamp(3.5rem,7vw,6rem)] leading-[0.8] text-brand-red dark:text-brand-redSoft"
+								>
+									{item.year}
+								</p>
+								<p class="mt-5 max-w-[30ch] font-lato text-[1.0625rem] leading-relaxed text-brand-black/75 dark:text-brand-pearl/75">
+									{item.text}
+								</p>
+							</li>
+						))
+					}
+					<li class="w-6 shrink-0 sm:w-8" aria-hidden="true"></li>
+				</ol>
+				<span class="timeline-fade" aria-hidden="true"></span>
+			</div>
+
+			<div class="mx-auto max-w-7xl px-6 sm:px-8">
+				<div
+					class="h-[2px] w-full max-w-md bg-brand-black/12 dark:bg-brand-pearl/15"
+				>
+					<span
+						data-timeline-progress
+						class="block h-full w-1/4 bg-brand-red transition-[width] duration-200 dark:bg-brand-redSoft"
+					></span>
+				</div>
+				<p
+					class="mt-3 font-mono text-[0.6rem] uppercase tracking-cofrade text-brand-black/40 dark:text-brand-pearl/35"
+				>
+					1616 — hoy · arrastra o usa las flechas
+				</p>
+			</div>
+
+			<script is:inline>
+				{
+					const rail = document.querySelector('.timeline')
+					const prev = document.querySelector('[data-timeline-prev]')
+					const next = document.querySelector('[data-timeline-next]')
+					const progress = document.querySelector('[data-timeline-progress]')
+
+					if (rail && prev && next && progress) {
+						const step = () => {
+							const item = rail.querySelector('.timeline-item')
+							const gap = parseFloat(getComputedStyle(rail).columnGap) || 32
+							return (item ? item.getBoundingClientRect().width : 320) + gap
+						}
+
+						const sync = () => {
+							const max = rail.scrollWidth - rail.clientWidth
+							const ratio = max > 0 ? rail.scrollLeft / max : 1
+							progress.style.width = `${Math.max(12, ratio * 100)}%`
+							prev.disabled = rail.scrollLeft <= 2
+							next.disabled = rail.scrollLeft >= max - 2
+						}
+
+						prev.addEventListener('click', () =>
+							rail.scrollBy({ left: -step(), behavior: 'smooth' })
+						)
+						next.addEventListener('click', () =>
+							rail.scrollBy({ left: step(), behavior: 'smooth' })
+						)
+						rail.addEventListener('scroll', sync, { passive: true })
+						window.addEventListener('resize', sync)
+						sync()
+					}
+				}
+			</script>
+		</section>
+
+		<!-- ============ HERMANOS Y ENLACES ============ -->
+		<section
+			id="hermanos"
+			class="relative border-t border-brand-black/15 dark:border-brand-pearl/15"
+		>
+			<div class="mx-auto max-w-7xl px-6 py-20 sm:px-8 lg:py-28">
+				<div class="grid grid-cols-12 gap-6">
+					<a
+						href={formUrl}
+						target="_blank"
+						rel="noopener"
+						class="group col-span-12 flex flex-col border border-brand-black/15 bg-brand-pearl/60 p-8 transition-colors hover:border-brand-red hover:bg-brand-red/[0.07] dark:border-brand-pearl/20 dark:bg-brand-black/40 sm:p-10 lg:col-span-7"
+					>
+						<span
+							class="font-mono text-[0.6rem] uppercase tracking-cofrade text-brand-red dark:text-brand-redSoft"
+							>Hermanos · 2026</span
+						>
+						<h2
+							class="mt-5 font-garamond text-[clamp(1.75rem,3.2vw,2.75rem)] uppercase leading-[0.95]"
+						>
+							Hazte<br />hermano
+						</h2>
+						<p
+							class="mt-5 max-w-[44ch] font-lato text-[1.0625rem] leading-relaxed text-brand-black/70 dark:text-brand-pearl/70"
+						>
+							Alta de nuevos hermanos y actualización de datos de los hermanos ya
+							inscritos para el año 2026.
+						</p>
+						<span
+							class="mt-auto inline-flex items-center gap-3 pt-10 font-mono text-xs uppercase tracking-cofrade text-brand-red dark:text-brand-redSoft"
+						>
+							Abrir formulario
+							<span
+								class="h-px w-8 bg-brand-red transition-all group-hover:w-14 dark:bg-brand-redSoft"
+							></span>
+						</span>
+					</a>
+
+					<div class="col-span-12 flex flex-col gap-6 lg:col-start-9 lg:col-span-4">
+						<a
+							href="/links"
+							class="group border border-brand-black/15 p-6 transition-colors hover:border-brand-red dark:border-brand-pearl/20"
+						>
+							<h3 class="font-garamond text-2xl uppercase leading-tight">
+								Actividades y enlaces
+							</h3>
+							<p
+								class="mt-3 font-lato text-sm leading-relaxed text-brand-black/65 dark:text-brand-pearl/65"
+							>
+								Formularios, cultos, ciclos de conferencias y recursos de la
+								cofradía.
+							</p>
+							<span
+								class="mt-5 block h-px w-8 bg-brand-red transition-all group-hover:w-14 dark:bg-brand-redSoft"
+							></span>
+						</a>
+
+						<div class="border border-brand-black/15 p-6 dark:border-brand-pearl/20">
+							<h3 class="font-garamond text-2xl uppercase leading-tight">
+								Síguenos
+							</h3>
+							<ul class="mt-5 space-y-4">
+								<li>
+									<a
+										href={facebookUrl}
+										target="_blank"
+										rel="noopener"
+										class="flex items-center gap-3 font-mono text-[0.78rem] text-brand-black/75 transition-colors hover:text-brand-red dark:text-brand-pearl/75 dark:hover:text-brand-redSoft"
+									>
+										<IconFacebook size="20" title="Facebook" />
+										<span class="truncate">CofradiaSepulcroyDoloresMotril</span>
+									</a>
+								</li>
+								<li>
+									<a
+										href={instagramUrl}
+										target="_blank"
+										rel="noopener"
+										class="flex items-center gap-3 font-mono text-[0.78rem] text-brand-black/75 transition-colors hover:text-brand-red dark:text-brand-pearl/75 dark:hover:text-brand-redSoft"
+									>
+										<IconInstagram size="20" title="Instagram" />
+										<span class="truncate">@cofradiasepulcroydoloresmotril</span>
+									</a>
+								</li>
+								<li>
+									<a
+										href={`mailto:${email}`}
+										class="flex items-center gap-3 font-mono text-[0.78rem] text-brand-black/75 transition-colors hover:text-brand-red dark:text-brand-pearl/75 dark:hover:text-brand-redSoft"
+									>
+										<IconEmail size="20" title="Correo electrónico" />
+										<span class="truncate">{email}</span>
+									</a>
+								</li>
+							</ul>
+						</div>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<!-- ============ CONTACTO ============ -->
+		<section
+			id="contacto"
+			class="relative border-t border-brand-black/15 bg-brand-black/[0.03] dark:border-brand-pearl/15 dark:bg-brand-pearl/[0.02]"
+		>
+			<div class="mx-auto max-w-7xl px-6 py-20 sm:px-8 lg:py-24">
+				<div class="grid grid-cols-12 gap-x-6 gap-y-12">
+					<div class="col-span-12 lg:col-span-5">
+						<p
+							class="font-mono text-[0.65rem] uppercase tracking-cofrade text-brand-red dark:text-brand-redSoft"
+						>
+							Contacto
+						</p>
+						<h2
+							class="mt-5 font-garamond text-[clamp(2rem,4vw,3.25rem)] uppercase leading-[0.95]"
+						>
+							Casa de<br />hermandad
+						</h2>
+					</div>
+
+					<address class="col-span-12 not-italic lg:col-start-7 lg:col-span-6">
+						<p
+							class="border-l-2 border-brand-red pl-6 font-garamond text-[clamp(1.4rem,2.4vw,2rem)] leading-tight dark:border-brand-redSoft"
+						>
+							{organization.address.street}<br />
+							{organization.address.postalCode} {organization.address.city} ({
+								organization.address.province
+							})
+						</p>
+						<p class="mt-8 font-mono text-sm">
+							<a
+								href={`mailto:${email}`}
+								class="underline decoration-brand-red decoration-1 underline-offset-4 transition-colors hover:text-brand-red dark:hover:text-brand-redSoft"
+								>{email}</a
+							>
+						</p>
+						<p
+							class="mt-6 max-w-[52ch] font-lato text-sm leading-relaxed text-brand-black/65 dark:text-brand-pearl/65"
+						>
+							Sede canónica: {organization.canonicalSeat}.
+						</p>
+					</address>
+				</div>
+			</div>
+		</section>
+
+		<!-- ============ DATOS DE LA ENTIDAD (discreto) ============ -->
+		<section
+			id="datos"
+			class="relative border-t border-brand-black/15 dark:border-brand-pearl/15"
+		>
+			<div class="mx-auto max-w-7xl px-6 py-10 sm:px-8">
+				<dl
+					class="grid grid-cols-2 gap-x-6 gap-y-5 font-mono text-[0.7rem] leading-relaxed text-brand-black/55 dark:text-brand-pearl/50 sm:grid-cols-4"
+				>
+					<div>
+						<dt class="uppercase tracking-cofrade text-[0.6rem] text-brand-black/40 dark:text-brand-pearl/35">
+							Entidad
+						</dt>
+						<dd class="mt-2">{organization.legalName}</dd>
+					</div>
+					<div>
+						<dt class="uppercase tracking-cofrade text-[0.6rem] text-brand-black/40 dark:text-brand-pearl/35">
+							Naturaleza
+						</dt>
+						<dd class="mt-2">
+							Entidad religiosa sin ánimo de lucro · Archidiócesis de Granada
+						</dd>
+					</div>
+					<div>
+						<dt class="uppercase tracking-cofrade text-[0.6rem] text-brand-black/40 dark:text-brand-pearl/35">
+							CIF
+						</dt>
+						<dd class="mt-2">{organization.cif}</dd>
+					</div>
+					<div>
+						<dt class="uppercase tracking-cofrade text-[0.6rem] text-brand-black/40 dark:text-brand-pearl/35">
+							Domicilio
+						</dt>
+						<dd class="mt-2">{addressOneLine}</dd>
+					</div>
+				</dl>
+				<p
+					class="mt-8 font-mono text-[0.65rem] leading-relaxed text-brand-black/45 dark:text-brand-pearl/40"
+				>
+					{organization.verification}. Estamos renovando esta web: mientras
+					finalizan los trabajos, nuestros formularios, actividades y redes
+					sociales oficiales están disponibles en <a
+						href="/links"
+						class="underline decoration-brand-red/60 underline-offset-4 hover:text-brand-red dark:hover:text-brand-redSoft"
+						>sepulcroydoloresmotril.es/links</a
+					>.
+				</p>
+			</div>
+		</section>
 	</main>
 </Layout>
+
+<style>
+	.layer {
+		position: absolute;
+		inset: 0;
+		pointer-events: none;
+	}
+
+	/* Retícula de filetes en oro, muy tenue: da estructura sin color plano */
+	.rules {
+		background-image: repeating-linear-gradient(
+			90deg,
+			transparent 0 79px,
+			rgba(139, 117, 58, 0.16) 79px 80px
+		);
+		opacity: 0.55;
+	}
+
+	/* Grano de papel */
+	.grain {
+		background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E");
+		opacity: 0.055;
+		mix-blend-mode: multiply;
+	}
+
+	:global(html.dark) .grain {
+		opacity: 0.05;
+		mix-blend-mode: screen;
+	}
+
+	.vignette {
+		background:
+			radial-gradient(
+				120% 90% at 25% 0%,
+				rgba(244, 242, 239, 0) 35%,
+				rgba(244, 242, 239, 0.75) 100%
+			),
+			linear-gradient(
+				to bottom,
+				rgba(244, 242, 239, 0.35) 0%,
+				rgba(244, 242, 239, 0.6) 55%,
+				rgba(244, 242, 239, 0.95) 100%
+			);
+	}
+
+	:global(html.dark) .vignette {
+		background:
+			radial-gradient(
+				120% 90% at 25% 0%,
+				rgba(25, 25, 25, 0) 30%,
+				rgba(25, 25, 25, 0.85) 100%
+			),
+			linear-gradient(
+				to bottom,
+				rgba(25, 25, 25, 0.45) 0%,
+				rgba(25, 25, 25, 0.7) 55%,
+				rgba(25, 25, 25, 0.97) 100%
+			);
+	}
+
+	.hero-photo {
+		opacity: 0.28;
+		filter: grayscale(0.35) sepia(0.15) contrast(1.05);
+	}
+
+	:global(html.dark) .hero-photo {
+		opacity: 0.22;
+		filter: grayscale(0.5) contrast(1.1);
+	}
+
+	.titular-photo {
+		filter: grayscale(0.2) sepia(0.06) contrast(1.02);
+	}
+
+	:global(html.dark) .titular-photo {
+		filter: grayscale(0.3) contrast(1.05) brightness(0.94);
+	}
+
+	.banda-photo {
+		filter: grayscale(0.3) contrast(1.03);
+	}
+
+	:global(html.dark) .banda-photo {
+		filter: grayscale(0.45) contrast(1.05) brightness(0.85);
+	}
+
+	/* Scrollbar oculta: la barra de progreso y las flechas son la señal */
+	.timeline {
+		scrollbar-width: none;
+		overscroll-behavior-x: contain;
+		cursor: grab;
+	}
+
+	.timeline::-webkit-scrollbar {
+		display: none;
+	}
+
+	.timeline:active {
+		cursor: grabbing;
+	}
+
+	/* Difuminado en el borde derecho: señal de que el carril continúa */
+	.timeline-fade {
+		position: absolute;
+		inset-block: 0;
+		right: 0;
+		width: clamp(3rem, 8vw, 7rem);
+		pointer-events: none;
+		background: linear-gradient(
+			to right,
+			rgba(244, 242, 239, 0),
+			rgba(244, 242, 239, 0.95)
+		);
+	}
+
+	:global(html.dark) .timeline-fade {
+		background: linear-gradient(
+			to right,
+			rgba(25, 25, 25, 0),
+			rgba(25, 25, 25, 0.95)
+		);
+	}
+
+	/* Reveal de cada hito al entrar en el carril (scroll-driven, sin JS) */
+	@media (prefers-reduced-motion: no-preference) {
+		@supports ((animation-timeline: view()) and (animation-range: entry)) {
+			@keyframes hito-in {
+				from {
+					opacity: 0;
+					transform: translateY(1.5rem);
+				}
+			}
+
+			@keyframes hito-out {
+				to {
+					opacity: 0.15;
+				}
+			}
+
+			.timeline-item {
+				animation:
+					hito-in auto linear backwards,
+					hito-out auto linear forwards;
+				animation-timeline: view(inline);
+				animation-range: entry, exit;
+			}
+		}
+	}
+
+	.escudo-mark {
+		opacity: 0.05;
+	}
+
+	:global(html.dark) .escudo-mark {
+		opacity: 0.06;
+	}
+
+	:global(html.dark) .logo-dark {
+		display: block;
+	}
+
+	:global(html.dark) .logo-light {
+		display: none;
+	}
+</style>

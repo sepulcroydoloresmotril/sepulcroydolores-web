@@ -14,11 +14,15 @@ export default {
 			 	roman: ['"Roman SD"', ...defaultTheme.fontFamily.serif],
 				lato: ['Lato', ...defaultTheme.fontFamily.sans],
 				garamond: ['"EB Garamond"', ...defaultTheme.fontFamily.serif],
+				mono: ['"IBM Plex Mono"', ...defaultTheme.fontFamily.mono],
 			},
 			colors: {
 				brand: {
 					black: '#191919',
 					red: '#991B1E',
+					// Rojo aclarado: mismo acento, con contraste suficiente para
+					// textos pequeños sobre el fondo oscuro.
+					redSoft: '#C9484B',
 					gold: '#8B753A',
 					pearl: '#F4F2EF',
 					white: '#F4F2EF',
