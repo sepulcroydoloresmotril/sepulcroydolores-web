@@ -10,12 +10,8 @@ const googleForm = process.env.PUBLIC_GOOGLE_FORM_URL || 'https://forms.gle/QCCk
 // https://astro.build/config
 export default defineConfig({
   redirects: {
-    '/': {
-      status: 302,
-      destination: '/links'
-    },
     '/formulario': {
-      destination: googleForm ,
+      destination: googleForm,
       status: 302,
     },
   },

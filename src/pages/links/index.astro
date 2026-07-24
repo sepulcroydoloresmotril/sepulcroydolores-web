@@ -2,15 +2,13 @@
 import Layout from "../../layouts/Layout.astro";
 import IconFacebook from "../../components/icons/IconFacebook.astro";
 import IconInstagram from "../../components/icons/IconInstagram.astro";
-import IconYoutube from "../../components/icons/IconYoutube.astro";
 import IconEmail from "../../components/icons/IconEmail.astro";
 
-const {
-    PUBLIC_FACEBOOK_URL,
-    PUBLIC_INSTAGRAM_URL,
-    PUBLIC_EMAIL,
-    PUBLIC_GOOGLE_FORM_URL,
-} = import.meta.env;
+const PUBLIC_FACEBOOK_URL = import.meta.env.PUBLIC_FACEBOOK_URL;
+const PUBLIC_INSTAGRAM_URL = import.meta.env.PUBLIC_INSTAGRAM_URL;
+const PUBLIC_GOOGLE_FORM_URL = import.meta.env.PUBLIC_GOOGLE_FORM_URL;
+
+const email = "admin@sepulcroydoloresmotril.es";
 
 const links = [
    
@@ -53,7 +51,7 @@ const rrss = [
     // },
     {
         title: "Email",
-        href: `mailto:${PUBLIC_EMAIL}`,
+        href: `mailto:${email}`,
         icon: IconEmail,
         external: true,
     },
