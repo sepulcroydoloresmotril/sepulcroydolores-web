@@ -1,6 +1,8 @@
 ---
 import IconFacebook from "./icons/IconFacebook.astro";
 import IconInstagram from "./icons/IconInstagram.astro";
+import IconMap from "./icons/IconMap.astro";
+import IconEmail from "./icons/IconEmail.astro";
 
 const {
 	PUBLIC_SITE_URL,
@@ -13,64 +15,81 @@ const siteUrl = PUBLIC_SITE_URL || "/";
 const email = "admin@sepulcroydoloresmotril.es";
 const facebookUrl = PUBLIC_FACEBOOK_URL || "/links";
 const instagramUrl = PUBLIC_INSTAGRAM_URL || "/links";
+const caption = "font-lato text-[0.65rem] font-bold uppercase tracking-[0.18em] text-brand-gold";
 ---
 
 <footer class="border-t border-brand-gold/25 bg-brand-black text-brand-pearl">
-	<div class="mx-auto w-full max-w-7xl px-6 py-10 lg:px-8 lg:py-12">
-		<div class="flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between">
-			<a href={siteUrl} class="inline-flex w-fit self-center lg:self-auto">
-				<picture class="block w-32 shrink-0 sm:w-36">
-					<source srcset="/img/escudo_blanco_nombre.webp" type="image/webp" />
-					<img
-						src="/img/escudo_blanco_nombre.png"
-						alt="Escudo de la Cofradía del Santo Sepulcro y Nuestra Señora de los Dolores"
-						class="aspect-square w-full object-contain"
-					/>
-				</picture>
-			</a>
+	<div class="mx-auto w-full max-w-7xl px-6 py-12 lg:px-8 lg:py-16">
+		<div class="grid gap-10 lg:grid-cols-[1.2fr_1fr_1fr]">
+			<div class="flex flex-col items-start gap-6">
+				<a href={siteUrl} class="inline-flex items-center gap-3">
+					<picture class="block w-14 shrink-0 sm:w-16">
+						<source srcset="/img/escudo_blanco_nombre.webp" type="image/webp" />
+						<img
+							src="/img/escudo_blanco_nombre.png"
+							alt="Escudo de la Cofradía del Santo Sepulcro y Nuestra Señora de los Dolores"
+							class="aspect-square w-full object-contain"
+						/>
+					</picture>
+					<span class="flex flex-col font-garamond uppercase leading-tight text-brand-pearl">
+						<span class="text-sm tracking-[0.05em]">Cofradía del Santo Sepulcro y</span>
+						<span class="text-sm tracking-[0.05em]">Nuestra Señora de los Dolores</span>
+					</span>
+				</a>
 
-			<nav aria-label="Redes sociales" class="flex flex-wrap gap-3">
-				<a
-					href={facebookUrl}
-					target={PUBLIC_FACEBOOK_URL ? "_blank" : undefined}
-					rel={PUBLIC_FACEBOOK_URL ? "noopener" : undefined}
-					class="inline-flex items-center gap-2 rounded-full border border-brand-pearl/20 px-4 py-2 font-lato text-xs font-bold uppercase tracking-[0.1em] text-brand-pearl transition hover:border-brand-gold hover:text-brand-gold"
-				>
-					<IconFacebook size="18" title="Facebook" />
-					<span>Facebook</span>
-				</a>
-				<a
-					href={instagramUrl}
-					target={PUBLIC_INSTAGRAM_URL ? "_blank" : undefined}
-					rel={PUBLIC_INSTAGRAM_URL ? "noopener" : undefined}
-					class="inline-flex items-center gap-2 rounded-full border border-brand-pearl/20 px-4 py-2 font-lato text-xs font-bold uppercase tracking-[0.1em] text-brand-pearl transition hover:border-brand-gold hover:text-brand-gold"
-				>
-					<IconInstagram size="18" title="Instagram" />
-					<span>Instagram</span>
-				</a>
-			</nav>
+				<nav aria-label="Redes sociales" class="flex flex-wrap gap-3">
+					<a
+						href={facebookUrl}
+						target={PUBLIC_FACEBOOK_URL ? "_blank" : undefined}
+						rel={PUBLIC_FACEBOOK_URL ? "noopener" : undefined}
+						class="inline-flex items-center gap-2 rounded-full border border-brand-pearl/20 px-4 py-2 font-lato text-xs font-bold uppercase tracking-[0.1em] text-brand-pearl transition hover:border-brand-gold hover:text-brand-gold"
+					>
+						<IconFacebook size="18" title="Facebook" />
+						<span>Facebook</span>
+					</a>
+					<a
+						href={instagramUrl}
+						target={PUBLIC_INSTAGRAM_URL ? "_blank" : undefined}
+						rel={PUBLIC_INSTAGRAM_URL ? "noopener" : undefined}
+						class="inline-flex items-center gap-2 rounded-full border border-brand-pearl/20 px-4 py-2 font-lato text-xs font-bold uppercase tracking-[0.1em] text-brand-pearl transition hover:border-brand-gold hover:text-brand-gold"
+					>
+						<IconInstagram size="18" title="Instagram" />
+						<span>Instagram</span>
+					</a>
+				</nav>
+			</div>
+
+			<div>
+				<p class={caption}>Contacto</p>
+				<dl class="mt-4 space-y-3">
+					<div class="flex items-start gap-2.5">
+						<IconMap size="16" class="mt-0.5 shrink-0 text-brand-gold" />
+						<dd class="font-lato text-sm text-brand-pearl/80">Calle Comedias 14 · Motril</dd>
+					</div>
+					<div class="flex items-start gap-2.5">
+						<IconEmail size="15" class="mt-0.5 shrink-0 text-brand-gold" />
+						<dd class="font-lato text-sm text-brand-pearl/80">
+							<a class="break-all transition hover:text-brand-gold" href={`mailto:${email}`}>{email}</a>
+						</dd>
+					</div>
+				</dl>
+			</div>
+
+			<div>
+				<p class={caption}>Datos legales</p>
+				<dl class="mt-4">
+					<div class="flex items-baseline gap-2">
+						<dt class="font-lato text-sm text-brand-pearl/55">CIF</dt>
+						<dd class="font-lato text-sm text-brand-pearl/80">G18252254</dd>
+					</div>
+				</dl>
+				<p class="mt-4 font-lato text-[0.65rem] uppercase leading-relaxed tracking-[0.12em] text-brand-pearl/55">
+					Entidad verificada por Goodstack — ID registrado 027197
+				</p>
+			</div>
 		</div>
 
-		<div class="mt-9 grid gap-5 border-y border-brand-pearl/15 py-6 sm:grid-cols-3">
-			<div>
-				<p class="font-lato text-[0.65rem] font-bold uppercase tracking-[0.18em] text-brand-gold">CIF</p>
-				<p class="mt-2 font-lato text-sm text-brand-pearl/80">G18252254</p>
-			</div>
-			<div>
-				<p class="font-lato text-[0.65rem] font-bold uppercase tracking-[0.18em] text-brand-gold">Domicilio</p>
-				<p class="mt-2 font-lato text-sm text-brand-pearl/80">Calle Comedias 14 · Motril</p>
-			</div>
-			<div>
-				<p class="font-lato text-[0.65rem] font-bold uppercase tracking-[0.18em] text-brand-gold">Correo</p>
-				<a class="mt-2 block break-all font-lato text-sm text-brand-pearl/80 transition hover:text-brand-gold" href={`mailto:${email}`}>{email}</a>
-			</div>
-		</div>
-
-		<p class="mt-5 font-lato text-[0.65rem] uppercase tracking-[0.12em] text-brand-pearl/55">
-			Entidad verificada por Goodstack — ID registrado 027197
-		</p>
-
-		<div class="mt-6 flex flex-col gap-2 font-lato text-[0.65rem] uppercase tracking-[0.14em] text-brand-pearl/45 sm:flex-row sm:items-center sm:justify-between">
+		<div class="mt-10 flex flex-col gap-2 border-t border-brand-pearl/15 pt-6 font-lato text-[0.65rem] uppercase tracking-[0.14em] text-brand-pearl/45 sm:flex-row sm:items-center sm:justify-between">
 			<span>© {currentYear} Cofradía del Santo Sepulcro y Nuestra Señora de los Dolores</span>
 			<span>Motril · Granada</span>
 		</div>
