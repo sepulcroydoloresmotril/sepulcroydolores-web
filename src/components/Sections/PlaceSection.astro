@@ -8,6 +8,10 @@ import IconClock from "../icons/IconClock.astro";
 import IconMap from "../icons/IconMap.astro";
 import Link from "../Link.astro";
 import IconWeb from "../icons/IconWeb.astro";
+import { getTranslations, type Locale } from "../../lib/i18n";
+
+const { locale = "es" as Locale } = Astro.props;
+const translations = getTranslations(locale);
 
 const PUBLIC_MOTRIL_PLACE_URL = "http://www.motril.es/index.php?id=652";
 const PUBLIC_MOTRIL_MAPS_URL = "https://www.google.com/maps/place//data=!4m2!3m1!1s0xd7190963bb7c125:0xce098db06093a660?sa=X&ved=2ahUKEwifnZDuneCDAxUXRaQEHbyBDssQ4kB6BAgFEAA";
@@ -15,7 +19,7 @@ const GOOGLE_MAPS_EMBED_URL = "https://www.google.com/maps/embed?pb=!1m18!1m12!1
 ---
 
 <section id="Location" class="max-w-7xl mx-auto my-24 px-6 [1025px]:px-0">
-	<SectionTitle>Localización</SectionTitle>
+	<SectionTitle>{translations.conferences.location.title}</SectionTitle>
 	<div class="grid grid-cols-1 sm:grid-cols-2 gap-10 ">
 		<iframe
             class="w-full h-full "
@@ -29,20 +33,20 @@ const GOOGLE_MAPS_EMBED_URL = "https://www.google.com/maps/embed?pb=!1m18!1m12!1
         <div class="py-1">
             <h3
                 class="text-5xl font-bold text-left"
-            >Centro de Arte José Hernández Quero</h3>
+            >{translations.conferences.location.venue}</h3>
             <span
                 class=" text-3xl font-thin text-left block text-brand-black/60 dark:text-brand-pearl/70"
-            >Palacio Ruiz de Castro</span>
+            >{translations.conferences.location.venueSubtitle}</span>
             <p class="mt-10 mb-7">
-                El Centro de Arte José Hernández Quero, Palacio Ruíz de Castro en la Ciudad de Motril es una de las grandes apuestas por mantener el patrimonio cultural local y por dar a conocer la obra de uno de los artistas granadinos más destacados de la segunda mitad del siglo XX.
+                {translations.conferences.location.description}
             </p>
             <div class="text-brand-black dark:text-brand-pearl w-full flex flex-col gap-3 pb-4 items-end">
                 <span class="flex flex-row gap-3 font-semibold items-stretch">
-                    <Link class="text-xl text-brand-black/70 hover:text-brand-red dark:text-brand-pearl/80" target="_blank" href={PUBLIC_MOTRIL_PLACE_URL}>Página web</Link>
+                    <Link class="text-xl text-brand-black/70 hover:text-brand-red dark:text-brand-pearl/80" target="_blank" href={PUBLIC_MOTRIL_PLACE_URL}>{translations.conferences.location.website}</Link>
                     <IconWeb size="32" />                
                 </span>
                 <span class="flex flex-row gap-3 items-stretch font-semibold">
-                    <Link class="text-xl text-brand-black/70 hover:text-brand-red dark:text-brand-pearl/80" target="_blank" href={PUBLIC_MOTRIL_MAPS_URL}>Calle Ruiz, 2 - 18600 Motril, Granada</Link>
+                    <Link class="text-xl text-brand-black/70 hover:text-brand-red dark:text-brand-pearl/80" target="_blank" href={PUBLIC_MOTRIL_MAPS_URL}>{translations.conferences.location.address}</Link>
                     <IconMap size="32" />                
                 </span>
 

@@ -1,32 +1,46 @@
 ---
 import Logo from "./Logo.astro";
-const {spacetop = false} = Astro.props
+import { getLocale, getTranslations, localizedPath, type Locale } from "../lib/i18n";
+
+const { spacetop = false, locale: requestedLocale } = Astro.props;
+const locale: Locale = requestedLocale ?? getLocale(Astro.url.pathname);
+const translations = getTranslations(locale);
+const languagePath = localizedPath(Astro.url.pathname, locale === "en" ? "es" : "en");
 ---
 
 <header id="header-nav" class="fixed top-0 z-50 h-fit w-full px-4 py-2 text-brand-pearl transition-all duration-300 sm:px-6 sm:py-1">
 	<div class="mx-auto flex max-w-7xl items-center gap-2 sm:gap-4">
-		<a href="/" class="flex min-w-0 flex-1 items-center justify-start gap-1">
+		<a href={locale === "en" ? "/en" : "/"} class="flex min-w-0 flex-1 items-center justify-start gap-1">
 			<Logo class="logo-dark w-16 h-16 sm:w-24 sm:h-auto object-cover" isDark />
 			<Logo class="logo-light hidden w-16 h-16 sm:w-24 sm:h-auto object-cover" />
 			<span
 				class="header-title flex min-w-0 max-w-[42ch] flex-1 flex-col font-garamond uppercase leading-none text-brand-pearl">
 				<span class="truncate text-[0.56rem] font-medium tracking-[0.05em] min-[430px]:text-[0.65rem] sm:text-base md:text-lg">
-					Cofradía del Santo Sepulcro y
+					{translations.brand.line1}
 				</span>
 				<span class="mt-1 truncate text-[0.56rem] font-medium tracking-[0.05em] min-[430px]:text-[0.65rem] sm:text-base md:text-lg">
-					Nuestra Señora de los Dolores
+					{translations.brand.line2}
 				</span>
 			</span>
 		</a>
 
-		<button
-			id="theme-toggle"
-			type="button"
-			class="ml-auto shrink-0 rounded-full border border-brand-pearl/45 px-3 py-2 text-[0.65rem] uppercase tracking-wide text-brand-pearl transition-colors hover:border-brand-pearl sm:px-4 sm:text-sm"
-			aria-pressed="false"
-		>
-			Dark
-		</button>
+		<div class="ml-auto flex shrink-0 items-center gap-2 sm:gap-3">
+			<nav aria-label={translations.header.language} class="language-switch flex items-center rounded-full border border-brand-pearl/30 p-1 font-lato text-[0.62rem] font-bold uppercase tracking-[0.12em] text-brand-pearl sm:text-xs">
+				<a href={locale === "es" ? "/" : languagePath} class:list={["rounded-full px-2 py-1 transition-colors sm:px-2.5", { "bg-brand-pearl text-brand-black": locale === "es" }]} aria-current={locale === "es" ? "page" : undefined}>ES</a>
+				<a href={locale === "en" ? "/en" : languagePath} class:list={["rounded-full px-2 py-1 transition-colors sm:px-2.5", { "bg-brand-pearl text-brand-black": locale === "en" }]} aria-current={locale === "en" ? "page" : undefined}>EN</a>
+			</nav>
+
+			<button
+				id="theme-toggle"
+				type="button"
+				data-theme-dark={translations.header.theme.dark}
+				data-theme-light={translations.header.theme.light}
+				class="shrink-0 rounded-full border border-brand-pearl/45 px-3 py-2 text-[0.62rem] uppercase tracking-wide text-brand-pearl transition-colors hover:border-brand-pearl sm:px-4 sm:text-sm"
+				aria-pressed="false"
+			>
+				{translations.header.theme.dark}
+			</button>
+		</div>
 	</div>
 </header>
 {spacetop ? <div class="mt-[100px]"/> : null}
@@ -56,12 +70,23 @@ const {spacetop = false} = Astro.props
 	}
 
 	:global(html:not(.dark)) #header-nav.is-scrolled .header-title,
-	:global(html:not(.dark)) #header-nav.is-scrolled #theme-toggle {
+	:global(html:not(.dark)) #header-nav.is-scrolled #theme-toggle,
+	:global(html:not(.dark)) #header-nav.is-scrolled .language-switch {
 		color: #191919;
 	}
 
 	:global(html:not(.dark)) #header-nav.is-scrolled #theme-toggle {
 		border-color: rgba(25, 25, 25, 0.35);
+	}
+
+	:global(html:not(.dark)) #header-nav.is-scrolled .language-switch {
+		border-color: rgba(25, 25, 25, 0.35);
+		background: rgba(25, 25, 25, 0.04);
+	}
+
+	:global(html:not(.dark)) #header-nav.is-scrolled .language-switch a[aria-current="page"] {
+		background: #191919;
+		color: #f4f2ef;
 	}
 </style>
 
@@ -70,6 +95,10 @@ const {spacetop = false} = Astro.props
 	const root = document.documentElement;
 	const button = document.getElementById("theme-toggle");
 	const header = document.getElementById("header-nav");
+	const themeLabels = {
+		dark: button?.dataset.themeDark ?? "",
+		light: button?.dataset.themeLight ?? "",
+	};
 
 	const updateHeader = () => {
 		header?.classList.toggle("is-scrolled", window.scrollY > 24);
@@ -81,7 +110,7 @@ const {spacetop = false} = Astro.props
 		if (button) {
 			const isDark = theme === "dark";
 			button.setAttribute("aria-pressed", String(isDark));
-			button.textContent = isDark ? "Light" : "Dark";
+			button.textContent = isDark ? themeLabels.light : themeLabels.dark;
 		}
 		updateHeader();
 	};

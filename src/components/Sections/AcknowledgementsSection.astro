@@ -1,12 +1,16 @@
 ---
 import SectionTitle from "../SectionTitle.astro";
+import { getTranslations, type Locale } from "../../lib/i18n";
+
+const { locale = "es" as Locale } = Astro.props;
+const translations = getTranslations(locale);
 
 const PUBLIC_MOTRIL_CULTURA_URL = "http://www.motril.es/index.php?id=152";
 const PUBLIC_MOTRIL_AYTO_URL  = "http://www.motril.es";
 ---
 
 <section id="acknowledgements" class="max-w-7xl mx-auto my-24">
-    <SectionTitle>Agradecimientos</SectionTitle>
+    <SectionTitle>{translations.conferences.acknowledgements.title}</SectionTitle>
     <div 
         class="grid grid-cols-1 my-16 sm:grid-cols-2 gap-24 sm:gap-0"
 
@@ -24,12 +28,12 @@ const PUBLIC_MOTRIL_AYTO_URL  = "http://www.motril.es";
                 />
                 <img
                     src="/img/logos/area_cultura_motril.png"
-                    alt="Escudo del Area de Cultura del Ayuntamiento de Motril"
+                    alt={translations.conferences.acknowledgements.cultureAlt}
                     class="h-20 mx-auto w-auto"
                 />
             </picture>
             <span class="text-center font-bold w-48"
-                >Area de cultura del Ayuntamiento de Motril</span
+                >{translations.conferences.acknowledgements.cultureName}</span
             >
         </a>
         <a
@@ -41,12 +45,12 @@ const PUBLIC_MOTRIL_AYTO_URL  = "http://www.motril.es";
                 <source srcset="/img/logos/ayto_motril.webp" type="image/webp" />
                 <img
                     src="/img/logos/ayto_motril.png"
-                    alt="Escudo del Excelentisimo Ayuntamiento de Motril"
+                    alt={translations.conferences.acknowledgements.councilAlt}
                     class="h-20 mx-auto w-auto"
                 />
             </picture>
             <span class="text-center font-bold w-48"
-                >Excelentisimo Ayuntamiento de Motril</span
+                >{translations.conferences.acknowledgements.councilName}</span
             >
         </a>
     </div>

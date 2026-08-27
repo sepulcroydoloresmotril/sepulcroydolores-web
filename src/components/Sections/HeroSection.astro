@@ -1,6 +1,10 @@
 ---
 import Logo from "../Logo.astro";
 import Slider from "../Slider.astro";
+import { getTranslations, type Locale } from "../../lib/i18n";
+
+const { locale = "es" as Locale } = Astro.props;
+const translations = getTranslations(locale);
 ---
 
 <section
@@ -13,7 +17,7 @@ import Slider from "../Slider.astro";
 		<source srcset="/img/slider/slider1.webp" type="image/webp" />
 		<img
 			src="/img/slider/slider1.webp"
-			alt="Fotografía antigua de Nuestro Padre Jesús en su Santo Sepulcro"
+			alt={translations.conferences.hero.imageAlt}
 			class="absolute inset-0 w-full h-full object-cover object-left-top opacity-35 -z-10"
 		/>
 	</picture>
@@ -23,12 +27,12 @@ import Slider from "../Slider.astro";
 		<h1
 			class="mx-auto my-0 mb-2 px-6 sm:px-20 text-3xl sm:text-4xl lg:text-5xl font-bold text-brand-red text-center font-garamond uppercase"
 		>
-			Ciclo de Conferencias
+			{translations.conferences.hero.title}
 		</h1>
 		<span
 			class="px-2 text-md sm:text-l md-text-2xl mx-w-[30] lg:max-w-[60ch] text-pretty mx-auto text-center text-brand-black dark:text-brand-pearl font-lato block"
 		>
-			LXXV Aniversario de la hechura de Nuestro Padre Jesús en su Santo Sepulcro
+			{translations.conferences.hero.subtitle}
 		</span>
 	</div>
 </section>

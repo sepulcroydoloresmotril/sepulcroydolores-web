@@ -1,15 +1,19 @@
 ---
 import CardHorizontal from "../Conference.astro";
 import SectionTitle from "../SectionTitle.astro";
-import CONFERENCES from '../../constants/conferences';
+import { getTranslations, type Locale } from "../../lib/i18n";
+
+const { locale = "es" as Locale } = Astro.props;
+const translations = getTranslations(locale);
+const conferences = translations.conferences.lectures.items;
 
 ---
 
 <section id="conferences" class="max-w-7xl mx-auto my-24 px-0 sm:px-6 [1025px]:px-0">
-    <SectionTitle>Ponencias</SectionTitle>
+    <SectionTitle>{translations.conferences.lectures.title}</SectionTitle>
     <div class="flex flex-col items-center justify-center my-12 gap-y-6">
     {
-        CONFERENCES.map((conference, index: any) => (
+        conferences.map((conference, index: any) => (
             <CardHorizontal
                 key={index}
                 title={conference.title}
@@ -19,6 +23,7 @@ import CONFERENCES from '../../constants/conferences';
                 time={conference.time}
                 author={conference.speaker}
                 author_img={conference.speaker_img}
+                location={translations.conferences.location.venue}
             />
         ))
     }

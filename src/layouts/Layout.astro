@@ -2,6 +2,7 @@
 import Header from '../components/Header.astro'
 import Footer from '../components/Footer.astro'
 import SpeedInsights from '@vercel/speed-insights/astro'
+import { getLocale, type Locale } from '../lib/i18n'
 
 import '@fontsource-variable/eb-garamond'
 import '@fontsource/lato'
@@ -14,21 +15,22 @@ interface Props {
 	path?: string;
 	footer?: boolean;
 	header?: boolean;
+	locale?: Locale;
 }
 
-const { title, description, image, keywords, footer=false, header=false } = Astro.props;
+const { title, description, image, keywords, footer=false, header=false, locale: requestedLocale } = Astro.props;
 const {
-	href, 
 	pathname
 } = Astro.url
 const { PUBLIC_SITE_URL } = import.meta.env
 const url = PUBLIC_SITE_URL + (pathname.startsWith('/') ? pathname : '/' + pathname)
+const locale = requestedLocale ?? getLocale(pathname)
 
 
 ---
 
 <!doctype html>
-<html lang="es" class="dark">
+<html lang={locale} class="dark">
 	<head>
 		<meta charset="UTF-8" />
 		<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
@@ -70,9 +72,9 @@ const url = PUBLIC_SITE_URL + (pathname.startsWith('/') ? pathname : '/' + pathn
 		/>
 	</head>
 	<body class="bg-brand-pearl text-brand-black dark:bg-brand-black dark:text-brand-pearl">
-		{header && <Header />}
+		{header && <Header locale={locale} />}
 		<slot />
-		{footer && <Footer />}
+		{footer && <Footer locale={locale} />}
 		<SpeedInsights />
 	</body>
 </html>

@@ -3,6 +3,11 @@ import Layout from "../../layouts/Layout.astro";
 import IconFacebook from "../../components/icons/IconFacebook.astro";
 import IconInstagram from "../../components/icons/IconInstagram.astro";
 import IconEmail from "../../components/icons/IconEmail.astro";
+import { getLocale, getTranslations, type Locale } from "../../lib/i18n";
+
+const locale: Locale = Astro.props.locale ?? getLocale(Astro.url.pathname);
+const translations = getTranslations(locale);
+const basePath = locale === "en" ? "/en" : "";
 
 const PUBLIC_FACEBOOK_URL = import.meta.env.PUBLIC_FACEBOOK_URL;
 const PUBLIC_INSTAGRAM_URL = import.meta.env.PUBLIC_INSTAGRAM_URL;
@@ -11,21 +16,18 @@ const PUBLIC_GOOGLE_FORM_URL = import.meta.env.PUBLIC_GOOGLE_FORM_URL;
 const email = "admin@sepulcroydoloresmotril.es";
 
 const links = [
-   
     {
-        title: "Formulario de inscripción 2026",
+        ...translations.links.items[0],
         href: PUBLIC_GOOGLE_FORM_URL,
         img: "/img/escudo_light.webp",
         external: true,
-        description: "Inscripción para nuevos hermanos y actualización de hermanos para el año 2026.",
         isNew: true,
     },
     {
-        title: "Ciclo de Conferencias 75 aniversario - 2024",
-        href: "/eventos/ciclo-conferencias",
+        ...translations.links.items[1],
+        href: `${basePath}/eventos/ciclo-conferencias`,
         img: "/img/og-image-conferencias.jpg",
         external: false,
-        description: "Ciclo de Conferencias con motivo del 75 aniversario de la hechura de Nuestro Padre Jesús en su Santo Sepulcro.",
         isNew: false
     }, 
 ];
@@ -62,15 +64,16 @@ const rrss = [
 </script>
 
 <Layout 
-    title="Links - Cofradía del Santo Sepulcro y Nuestra Señora de los Dolores Motril" 
-    description="En esta sección encontrarás enlaces relacionados con la Cofradía del Santo Sepulcro y Nuestra Señora de los Dolores de Motril, incluyendo recursos útiles, sitios web de interés y redes sociales para mantenerte informado sobre nuestras actividades y eventos."
-    keywords="enlaces, links, recursos, redes sociales, información, eventos, actividades, Cofradía del Santo Sepulcro y Nuestra Señora de los Dolores Motril"
+    title={translations.links.meta.title}
+    description={translations.links.meta.description}
+    keywords={translations.links.meta.keywords}
+	locale={locale}
 	path="/links"
 	image=""
     header
 >
     <main class="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:px-8 lg:py-1 mt-32">
-        <h1 class="text-4xl font-bold tracking-tight text-brand-red font-garamond uppercase sm:text-4xl text-center">Enlaces</h1>
+        <h1 class="text-4xl font-bold tracking-tight text-brand-red font-garamond uppercase sm:text-4xl text-center">{translations.links.title}</h1>
         <ul class=" mt-8 grid grid-cols-1 gap-4 sm:gap-6 lg:grid-cols-2">
             {links.map((link) => {
                 return (
@@ -98,7 +101,7 @@ const rrss = [
                                         </h3>
                                         {link.isNew && (
                                             <span class="ml-2 h-fit inline-flex items-center rounded-xl  bg-brand-red/80 px-2 py-1 text-[0.5rem] font-medium text-white">
-                                                NUEVO
+                                                {translations.links.newBadge}
                                             </span>
                                         )}
                                     </div>
