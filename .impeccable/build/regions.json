@@ -1,0 +1,140 @@
+{
+  "allowUncovered": true,
+  "regions": [
+    {
+      "id": "header-shield",
+      "kind": "image",
+      "grid": "A0:A0",
+      "note": "ornate red and black brotherhood coat of arms at the far left of the black header strip"
+    },
+    {
+      "id": "header-wordmark",
+      "kind": "text",
+      "grid": "B0:D0",
+      "note": "two serif ivory lines 'Cofradia del Santo Sepulcro y' / 'Nuestra Senora de los Dolores' and a small letter-spaced 'MOTRIL · GRANADA' beneath"
+    },
+    {
+      "id": "header-nav",
+      "kind": "control",
+      "grid": "G0:I0",
+      "note": "four small letter-spaced uppercase nav links HISTORIA PATRIMONIO LA COFRADIA CONTACTO in ivory"
+    },
+    {
+      "id": "rail-01",
+      "kind": "text",
+      "grid": "A1:A2",
+      "note": "chapter marker on the black left rail: serif numeral 01, thin rule, letter-spaced label HISTORIA"
+    },
+    {
+      "id": "rail-02",
+      "kind": "text",
+      "grid": "A3:A3",
+      "note": "chapter marker on the black left rail: serif numeral 02, thin rule, letter-spaced label PATRIMONIO"
+    },
+    {
+      "id": "rail-03",
+      "kind": "text",
+      "grid": "A4:A5",
+      "note": "chapter marker on the black left rail: serif numeral 03, thin rule, letter-spaced label COMUNIDAD"
+    },
+    {
+      "id": "rail-place",
+      "kind": "text",
+      "grid": "A6:A7",
+      "note": "small letter-spaced uppercase MOTRIL / GRANADA at the foot of the black left rail"
+    },
+    {
+      "id": "hero-red-field",
+      "kind": "chrome",
+      "grid": "B1:I7",
+      "container": true,
+      "note": "the single undivided solid deep red plane that forms the hero ground; code fills it, no ink of its own"
+    },
+    {
+      "id": "hero-display",
+      "kind": "text",
+      "grid": "B1:D4",
+      "note": "ultra-condensed heavy ivory uppercase display headline on two tight lines SANTO / SEPULCRO"
+    },
+    {
+      "id": "hero-subtitle",
+      "kind": "text",
+      "grid": "B4:D5",
+      "note": "classical serif ivory line 'y Nuestra Senora de los Dolores'"
+    },
+    {
+      "id": "hero-lede",
+      "kind": "text",
+      "grid": "B5:C6",
+      "note": "two serif ivory lines of lede copy about memoria viva and the Santo Entierro de Motril"
+    },
+    {
+      "id": "hero-cta-history",
+      "kind": "control",
+      "grid": "B6:D6",
+      "note": "primary text action CONOCE NUESTRA HISTORIA in letter-spaced ivory uppercase with a long thin arrow running to the right"
+    },
+    {
+      "id": "hero-cta-join",
+      "kind": "control",
+      "grid": "B7:C7",
+      "note": "secondary text action INSCRIPCION 2026 in letter-spaced ivory uppercase with a thin rule beneath"
+    },
+    {
+      "id": "hero-portrait",
+      "kind": "image",
+      "grid": "E1:H6",
+      "note": "large black and white photograph of the recumbent carved Christ lying on an embroidered pillow and bier, silver toned, filling the centre of the red plane"
+    },
+    {
+      "id": "hero-caption",
+      "kind": "text",
+      "grid": "E7:F7",
+      "note": "small letter-spaced uppercase caption with a leading rule reading PATRIMONIO VIVO · SANTO SEPULCRO"
+    },
+    {
+      "id": "side-procession",
+      "kind": "image",
+      "grid": "J1:J7",
+      "bleed": true,
+      "note": "tall narrow black and white photograph column of the night procession: the lit ornate bier carried past a stone facade with rows of dark-suited bearers, bleeding off the right edge"
+    },
+    {
+      "id": "side-caption",
+      "kind": "text",
+      "grid": "I7:I7",
+      "note": "two lines of small letter-spaced uppercase ivory text captioning the procession column"
+    },
+    {
+      "id": "history-rule",
+      "kind": "chrome",
+      "grid": "B8:B8",
+      "note": "short thick red rule marking the start of the history section"
+    },
+    {
+      "id": "history-headline",
+      "kind": "text",
+      "grid": "B8:E9",
+      "note": "large classical serif ivory headline on two lines 'Una historia que forma parte de Motril'"
+    },
+    {
+      "id": "history-photo",
+      "kind": "image",
+      "grid": "F8:G9",
+      "bleed": true,
+      "note": "black and white photograph of the stone bell tower of the Iglesia Mayor rising behind palm fronds, bleeding off the bottom edge of the section"
+    },
+    {
+      "id": "history-body",
+      "kind": "text",
+      "grid": "I8:I8",
+      "note": "narrow column of small serif ivory body copy about centuries of faith, art and commitment in the streets of Motril"
+    },
+    {
+      "id": "history-cta",
+      "kind": "control",
+      "grid": "I9:I9",
+      "note": "text action HISTORIA in letter-spaced ivory uppercase with a short arrow"
+    }
+  ]
+}

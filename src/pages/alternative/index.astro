@@ -1,0 +1,17 @@
+---
+import AlternativeLayout from "@/layouts/AlternativeLayout.astro";
+import AlternativeHome from "@/components/alternative/AlternativeHome.astro";
+import { getTranslations } from "../../lib/i18n";
+
+const t = getTranslations("es");
+---
+
+<AlternativeLayout
+	title={t.home.meta.title}
+	description={t.home.meta.description}
+	keywords={t.home.meta.keywords}
+	locale="es"
+	path="/alternative"
+>
+	<AlternativeHome locale="es" />
+</AlternativeLayout>

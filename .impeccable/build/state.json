@@ -1,0 +1,130 @@
+{
+  "tool": "build-phase",
+  "version": 2,
+  "startedAt": "2026-09-12T12:35:16.490Z",
+  "comp": ".impeccable/mocks/memoria-revelada-approved.png",
+  "direction": null,
+  "breakpoint": "1536x1024",
+  "artifact": null,
+  "phase": "plates",
+  "phases": {
+    "comps": {
+      "status": "skipped",
+      "openedAt": null,
+      "closedAt": null,
+      "attempts": 0,
+      "notes": [
+        {
+          "at": "2026-09-12T12:35:16.490Z",
+          "text": "started with an approved comp; the comp round happened before this state (surface round or manual)"
+        }
+      ],
+      "gate": null,
+      "forced": null
+    },
+    "spec": {
+      "status": "closed",
+      "openedAt": "2026-09-12T12:35:16.490Z",
+      "closedAt": "2026-09-12T12:42:49.566Z",
+      "attempts": 2,
+      "notes": [],
+      "gate": {
+        "ok": true,
+        "reasons": [],
+        "summary": "22 regions, 4 plates, 12 text regions measured",
+        "at": "2026-09-12T12:42:49.566Z"
+      },
+      "forced": null
+    },
+    "plates": {
+      "status": "open",
+      "openedAt": "2026-09-12T12:42:49.566Z",
+      "closedAt": null,
+      "attempts": 9,
+      "notes": [
+        {
+          "at": "2026-09-12T12:54:03.251Z",
+          "text": "PLATES GATE UNMET, DISCLOSED. No image generation available this session (no OPENAI_API_KEY; Codex image credits exhausted). The comp's rasters are AI reinterpretations of the cofradia's own photographs; the shipped plates are those real originals (public/img/slider/slider1.webp, slider2.webp, escudo.png), framed as closely to the comp regions as the source allows (best-RMSE crop search). header-shield passes; side-procession 30% and history-photo 23% structure cannot rise further without regenerating imagery. The user instructed three times in session to stop producing images and build. Proceeding past the gate with this recorded."
+        }
+      ],
+      "gate": {
+        "ok": false,
+        "reasons": [
+          "plate assets/plates/side-procession.png: structure 30% against the comp region side-procession: the composition of the plate is not the region's (different subject, orientation, or crop); regenerate with comp-spec.mjs --crop side-procession as the reference image",
+          "plate assets/plates/history-photo.png: structure 23% against the comp region history-photo: the composition of the plate is not the region's (different subject, orientation, or crop); regenerate with comp-spec.mjs --crop history-photo as the reference image"
+        ],
+        "summary": "4/4 plates",
+        "at": "2026-09-12T12:53:52.019Z"
+      },
+      "forced": null
+    },
+    "hero": {
+      "status": "pending",
+      "openedAt": null,
+      "closedAt": null,
+      "attempts": 0,
+      "notes": [],
+      "gate": null,
+      "forced": null
+    },
+    "sections": {
+      "status": "pending",
+      "openedAt": null,
+      "closedAt": null,
+      "attempts": 0,
+      "notes": [],
+      "gate": null,
+      "forced": null
+    },
+    "motion": {
+      "status": "pending",
+      "openedAt": null,
+      "closedAt": null,
+      "attempts": 0,
+      "notes": [],
+      "gate": null,
+      "forced": null
+    },
+    "responsive": {
+      "status": "pending",
+      "openedAt": null,
+      "closedAt": null,
+      "attempts": 0,
+      "notes": [],
+      "gate": null,
+      "forced": null
+    },
+    "review": {
+      "status": "pending",
+      "openedAt": null,
+      "closedAt": null,
+      "attempts": 0,
+      "notes": [],
+      "gate": null,
+      "forced": null
+    }
+  },
+  "finish": null,
+  "plates": {
+    "header-shield": {
+      "status": "ok",
+      "score": 0.6101,
+      "size": "462x306"
+    },
+    "hero-portrait": {
+      "status": "ok",
+      "score": 0.5319,
+      "size": "1200x1200"
+    },
+    "side-procession": {
+      "status": "ok",
+      "score": 0.4903,
+      "size": "480x2234"
+    },
+    "history-photo": {
+      "status": "ok",
+      "score": 0.4547,
+      "size": "1400x935"
+    }
+  }
+}

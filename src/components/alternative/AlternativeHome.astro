@@ -1,0 +1,367 @@
+---
+import { getTranslations, localizedPath, type Locale } from "../../lib/i18n";
+
+interface Props {
+	locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = getTranslations(locale);
+const es = locale === "es";
+
+const { PUBLIC_FACEBOOK_URL, PUBLIC_INSTAGRAM_URL } = import.meta.env;
+const facebookUrl = PUBLIC_FACEBOOK_URL || localizedPath("/links", locale);
+const instagramUrl = PUBLIC_INSTAGRAM_URL || localizedPath("/links", locale);
+const email = "admin@sepulcroydoloresmotril.es";
+const additionalEmail = "cofradiasepulcroydoloresmotril@gmail.com";
+const currentYear = new Date().getFullYear();
+
+const chapters = [
+	{ id: "historia", label: es ? "Historia" : "History" },
+	{ id: "patrimonio", label: es ? "Patrimonio" : "Heritage" },
+	{ id: "comunidad", label: es ? "Comunidad" : "Community" },
+];
+
+const nav = [
+	{ id: "historia", label: es ? "Historia" : "History" },
+	{ id: "patrimonio", label: es ? "Patrimonio" : "Heritage" },
+	{ id: "cofradia", label: es ? "La cofradía" : "The brotherhood" },
+	{ id: "contacto", label: es ? "Contacto" : "Contact" },
+];
+
+const displayLines = ["Santo", "Sepulcro"];
+const heritageCaption = es
+	? "Patrimonio vivo · Santo Sepulcro"
+	: "Living heritage · Santo Sepulcro";
+const processionCaption = es
+	? ["Estación de penitencia", "Viernes Santo · Motril"]
+	: ["Penitential procession", "Good Friday · Motril"];
+const missionLabel = es ? "Nuestra misión" : "Our mission";
+const identityLabel = es ? "Nuestra identidad" : "Our identity";
+const otherLocale: Locale = es ? "en" : "es";
+const otherLocalePath = localizedPath(es ? "/alternative" : "/en/alternative", otherLocale);
+---
+
+<nav class="rail" aria-label={es ? "Capítulos" : "Chapters"}>
+	{
+		chapters.map((chapter, index) => (
+			<a class="rail__item" href={`#${chapter.id}`} aria-current={index === 0 ? "true" : "false"}>
+				<span class="rail__num">{String(index + 1).padStart(2, "0")}</span>
+				<span class="rail__rule" />
+				<span class="rail__label">{chapter.label}</span>
+			</a>
+		))
+	}
+	<p class="rail__foot">Motril<br />Granada</p>
+</nav>
+
+<div class="shell">
+	<header class="masthead">
+		<a class="masthead__brand" href={localizedPath("/alternative", locale)}>
+			<img
+				class="masthead__shield"
+				src="/img/escudo.png"
+				alt={t.footer.shieldAlt}
+				width="600"
+				height="600"
+			/>
+			<span class="masthead__name">
+				<span>{t.brand.line1}</span>
+				<span>{t.brand.line2}</span>
+				<span class="masthead__place">Motril · Granada</span>
+			</span>
+		</a>
+		<nav class="masthead__nav" aria-label={es ? "Secciones" : "Sections"}>
+			{
+				nav.map((item) => (
+					<a class="masthead__link label" href={`#${item.id}`}>
+						{item.label}
+					</a>
+				))
+			}
+			<a class="masthead__lang" href={otherLocalePath} hreflang={otherLocale}>
+				{otherLocale.toUpperCase()}
+			</a>
+		</nav>
+	</header>
+
+	<main>
+		<div class="hero-stage">
+			<p class="introcue label" aria-hidden="true">
+				<span class="introcue__rule"></span>
+				<span>{es ? "Desliza" : "Scroll"}</span>
+			</p>
+
+		<section class="hero" aria-labelledby="rev-title">
+			<div class="hero__plane">
+				<div class="hero__copy">
+					<h1 class="hero__display" id="rev-title">
+						{
+							displayLines.map((line, index) => (
+								<span>
+									<i style={`--d:${index * 110}ms`}>{line}</i>
+								</span>
+							))
+						}
+					</h1>
+					<p class="hero__subtitle lift" style="--d:240ms">y {t.brand.line2}</p>
+					<p class="hero__lede lift" style="--d:330ms">{t.home.hero.description}</p>
+					<div class="hero__actions">
+						<a class="arrowlink lift" style="--d:420ms" href="#historia">
+							<span>{t.home.hero.historyCta}</span>
+							<span class="arrowlink__track" aria-hidden="true"></span>
+							<span class="arrowlink__head" aria-hidden="true"></span>
+						</a>
+						<a class="underlink lift" style="--d:490ms" href="/formulario">
+							{t.home.hero.membershipCta}
+						</a>
+					</div>
+				</div>
+
+				<figure class="hero__figure">
+					<div class="hero__frame dev">
+						<img
+							src="/img/slider/slider1.webp"
+							alt={t.home.heritage.imageAlt}
+							width="2048"
+							height="1135"
+							fetchpriority="high"
+						/>
+					</div>
+					<figcaption class="hero__caption label label--onred lift" style="--d:560ms">
+						{heritageCaption}
+					</figcaption>
+				</figure>
+			</div>
+
+			<div class="hero__column dev">
+				<img
+					src="/assets/plates/side-procession.png"
+					alt={t.home.hero.imageAlt}
+					width="480"
+					height="2234"
+				/>
+				<p class="hero__columncaption label label--quiet">
+					{processionCaption[0]}<br />{processionCaption[1]}
+				</p>
+			</div>
+		</section>
+		</div>
+
+		<section class="band" id="historia" aria-labelledby="rev-historia">
+			<div class="history__top">
+				<div>
+					<span class="tick sweep" aria-hidden="true"></span>
+					<h2 class="serifhead lift" id="rev-historia">{t.home.history.title}</h2>
+				</div>
+				<div class="history__aside">
+					<p class="bodytext lift" style="--d:120ms">{t.home.history.description}</p>
+					<a class="arrowlink lift" style="--d:200ms" href="#patrimonio">
+						<span>{chapters[1].label}</span>
+						<span class="arrowlink__track" aria-hidden="true"></span>
+						<span class="arrowlink__head" aria-hidden="true"></span>
+					</a>
+				</div>
+			</div>
+
+			<div class="history__photo dev" style="margin-top:clamp(2.5rem,6vh,4.5rem)">
+				<img
+					src="/assets/plates/history-photo.png"
+					alt={es
+						? "Iglesia Mayor de la Encarnación de Motril durante la estación de penitencia"
+						: "Iglesia Mayor de la Encarnación in Motril during the penitential procession"}
+					width="1400"
+					height="935"
+					loading="lazy"
+				/>
+			</div>
+
+			<ol class="timeline">
+				{
+					t.home.history.milestones.map((milestone) => (
+						<li class="timeline__row lift">
+							<p class="timeline__period">{milestone.period}</p>
+							<h3 class="timeline__title">{milestone.title}</h3>
+							<p class="timeline__text">{milestone.description}</p>
+						</li>
+					))
+				}
+			</ol>
+		</section>
+
+		<section class="band band--red" id="patrimonio" aria-labelledby="rev-patrimonio">
+			<div class="heritage">
+				<figure class="heritage__frame dev">
+					<img
+						src="/img/cristo_yacente_cara.jpg"
+						alt={t.home.heritage.imageAlt}
+						width="350"
+						height="525"
+						loading="lazy"
+					/>
+				</figure>
+				<div>
+					<span class="tick sweep" aria-hidden="true"></span>
+					<h2 class="serifhead lift" id="rev-patrimonio">{t.home.heritage.title}</h2>
+					<p class="bodytext lift" style="--d:120ms; margin-top:clamp(1.25rem,2.5vh,2rem)">
+						{t.home.heritage.description}
+					</p>
+					<div class="works">
+						{
+							t.home.heritage.works.map((work, index) => (
+								<article class="work lift" style={`--d:${180 + index * 90}ms`}>
+									<h3 class="work__title">{work.title}</h3>
+									<p class="work__period">{work.period}</p>
+									<p class="work__text">{work.description}</p>
+								</article>
+							))
+						}
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<section class="band band--raised" id="cofradia" aria-labelledby="rev-identidad">
+			<span class="tick sweep" aria-hidden="true"></span>
+			<h2 class="serifhead serifhead--wide lift" id="rev-identidad">{t.home.identity.title}</h2>
+			<p class="bodytext lift" style="--d:120ms; margin-top:clamp(1.25rem,2.5vh,2rem)">
+				{t.home.identity.description}
+			</p>
+			<div class="identity">
+				{
+					t.home.identity.cards.map((card, index) => (
+						<article class="identity__cell lift" style={`--d:${index * 110}ms`}>
+							<h3 class="identity__title">{card.title}</h3>
+							<p class="identity__text">{card.description}</p>
+						</article>
+					))
+				}
+			</div>
+		</section>
+
+		<section class="band" id="mision" aria-labelledby="rev-mision">
+			<div class="mission">
+				<div>
+					<span class="tick sweep" aria-hidden="true"></span>
+					<h2 class="serifhead lift" id="rev-mision">{t.home.mission.title}</h2>
+					<p class="bodytext lift" style="--d:120ms; margin-top:clamp(1.25rem,2.5vh,2rem)">
+						{t.home.mission.description}
+					</p>
+				</div>
+				<div class="mission__list">
+					{
+						t.home.mission.cards.map((card, index) => (
+							<details class="mission__item lift" style={`--d:${index * 70}ms`} open={index === 0}>
+								<summary class="mission__summary">
+									<span class="mission__n">{String(index + 1).padStart(2, "0")}</span>
+									<span class="mission__title">{card.title}</span>
+									<span class="mission__sign" aria-hidden="true" />
+								</summary>
+								<p class="mission__body">{card.description}</p>
+							</details>
+						))
+					}
+				</div>
+			</div>
+		</section>
+
+		<section class="band band--red" id="comunidad" aria-labelledby="rev-hoy">
+			<div class="today">
+				<div>
+					<span class="tick sweep" aria-hidden="true"></span>
+					<h2 class="serifhead lift" id="rev-hoy">{t.home.today.title}</h2>
+				</div>
+				<p class="bodytext lift" style="--d:120ms">{t.home.today.description}</p>
+			</div>
+			<div class="accesses">
+				<a class="access lift" href="/formulario">
+					<span>{t.home.today.membership}</span>
+					<span class="access__mark" aria-hidden="true"></span>
+				</a>
+				<a class="access lift" style="--d:90ms" href={localizedPath("/links", locale)}>
+					<span>{t.home.today.links}</span>
+					<span class="access__mark" aria-hidden="true"></span>
+				</a>
+				<a class="access lift" style="--d:180ms" href={localizedPath("/eventos/ciclo-conferencias", locale)}>
+					<span>{t.home.today.conferences}</span>
+					<span class="access__mark" aria-hidden="true"></span>
+				</a>
+			</div>
+		</section>
+	</main>
+
+	<footer class="band band--raised" id="contacto">
+		<div class="contact">
+			<div>
+				<img
+					class="contact__shield"
+					src="/img/escudo.png"
+					alt={t.footer.shieldAlt}
+					width="600"
+					height="600"
+					loading="lazy"
+				/>
+				<p class="bodytext">{t.footer.tagline}</p>
+				<div class="socials">
+					<a
+						class="social"
+						href={facebookUrl}
+						target={PUBLIC_FACEBOOK_URL ? "_blank" : undefined}
+						rel={PUBLIC_FACEBOOK_URL ? "noopener" : undefined}>Facebook</a
+					>
+					<a
+						class="social"
+						href={instagramUrl}
+						target={PUBLIC_INSTAGRAM_URL ? "_blank" : undefined}
+						rel={PUBLIC_INSTAGRAM_URL ? "noopener" : undefined}>Instagram</a
+					>
+				</div>
+			</div>
+
+			<div>
+				<p class="label label--quiet">{t.footer.contact}</p>
+				<dl>
+					<div>
+						<dt>{t.footer.domicile}</dt>
+						<dd><address>Calle Comedias, 14, Motril, Granada, España</address></dd>
+					</div>
+					<div>
+						<dt>{t.footer.officialEmail}</dt>
+						<dd><a href={`mailto:${email}`}>{email}</a></dd>
+					</div>
+					<div>
+						<dt>{t.footer.additionalEmail}</dt>
+						<dd><a href={`mailto:${additionalEmail}`}>{additionalEmail}</a></dd>
+					</div>
+				</dl>
+			</div>
+
+			<div>
+				<p class="label label--quiet">{t.footer.entity}</p>
+				<dl>
+					<div>
+						<dt>{t.footer.registeredName}</dt>
+						<dd>{t.brand.full} Motril</dd>
+					</div>
+					<div>
+						<dt>{t.footer.entityType}</dt>
+						<dd>{t.footer.entityTypeValue}</dd>
+					</div>
+					<div>
+						<dt>CIF</dt>
+						<dd>G18252254</dd>
+					</div>
+					<div>
+						<dt>{t.footer.officialSite}</dt>
+						<dd><a href="https://sepulcroydoloresmotril.es">sepulcroydoloresmotril.es</a></dd>
+					</div>
+				</dl>
+			</div>
+		</div>
+
+		<div class="colophon label label--quiet">
+			<span>© {currentYear} {t.brand.full}</span>
+			<span>{t.footer.verified}</span>
+		</div>
+	</footer>
+</div>

@@ -1,0 +1,249 @@
+{
+  "title": "Tres miradas para una misma cofradía",
+  "question": "Elige la dirección visual de /alternative. Todas conservan el contenido y la paleta. Abre cada imagen para compararla a tamaño completo; en Detalles encontrarás composición y movimiento.",
+  "options": [
+    {
+      "id": "archivo-vivo",
+      "label": "Archivo vivo",
+      "kicker": "01 · La memoria en primer plano",
+      "lineage": "Estatutos y publicaciones históricas de la cofradía, reinterpretados como una edición contemporánea.",
+      "thesis": "Una portada blanca monumental donde el patrimonio aparece entre tipografía negra y grandes gestos rojos.",
+      "palette": [
+        "#191919",
+        "#F4F2EF",
+        "#991B1E",
+        "#B8BABD",
+        "#8B753A"
+      ],
+      "materials": [
+        "blanco editorial",
+        "fotografía de archivo",
+        "rojo institucional"
+      ],
+      "viewport": "Cabecera compacta; título monumental a la izquierda, fotografía histórica cruzando la página y un bloque rojo con la inscripción. Historia visible al pie.",
+      "risk": "Es la más tipográfica: la elección de la fuente y el tamaño de las imágenes decidirán su carácter.",
+      "raised": [
+        {
+          "from": "Revelado fotográfico",
+          "raise": "Cada fotografía entra como una aparición continua, con contenido legible desde el inicio."
+        },
+        {
+          "from": "Cuaderno dibujado",
+          "raise": "La cronología se entiende de una mirada, con capítulos y fechas claros."
+        },
+        {
+          "from": "Estampa por capas",
+          "raise": "Una sola composición fuerte ordena cada sección."
+        },
+        {
+          "from": "Asistente secuencial",
+          "raise": "El siguiente paso permanece visible sin bloquear la exploración."
+        },
+        {
+          "from": "Circuito luminoso",
+          "raise": "El movimiento recorre un trazado continuo y medido."
+        },
+        {
+          "from": "Atlas textil",
+          "raise": "Cada imagen conserva su contexto y su relación con la memoria de Motril."
+        }
+      ],
+      "comp": ".impeccable/mocks/decision/archivo-vivo.webp"
+    },
+    {
+      "id": "cine-procesional",
+      "label": "Cine procesional",
+      "kicker": "IMPECCABLE’S PICK",
+      "lineage": "Fotografía documental y secuencia cinematográfica de la estación de penitencia.",
+      "thesis": "La procesión ocupa la pantalla; el nombre de la cofradía se convierte en una presencia monumental.",
+      "palette": [
+        "#191919",
+        "#F4F2EF",
+        "#991B1E",
+        "#B8BABD",
+        "#8B753A"
+      ],
+      "materials": [
+        "negro profundo",
+        "fotografía nocturna",
+        "destellos de plata"
+      ],
+      "viewport": "Fotografía real a gran escala sobre negro, título blanco superpuesto en dos líneas, navegación ligera e inscripción roja. Inicio de historia en blanco al pie.",
+      "risk": "La fórmula cinematográfica es conocida; el recorte fotográfico y las transiciones deben darle una voz propia.",
+      "case": "La opción más inmersiva y emocional. La imagen acompaña el scroll con profundidad suave; los capítulos cambian de negro a blanco.",
+      "comp": ".impeccable/mocks/decision/cine-procesional.webp"
+    },
+    {
+      "id": "revelado",
+      "label": "Memoria revelada",
+      "kicker": "03 · La opción más experimental",
+      "verdict": "competitive",
+      "lineage": "Laboratorio fotográfico y copias de plata, trasladados al archivo real de la cofradía.",
+      "thesis": "La historia aparece como una fotografía que se revela: negro, plata y luz roja.",
+      "palette": [
+        "#191919",
+        "#F4F2EF",
+        "#991B1E",
+        "#B8BABD",
+        "#8B753A"
+      ],
+      "materials": [
+        "negro fotográfico",
+        "plata",
+        "campo rojo oscuro"
+      ],
+      "viewport": "Gran campo rojo con una fotografía de archivo horizontal, índice lateral de capítulos y tipografía blanca condensada. La siguiente sección contrasta con blanco limpio.",
+      "case": "Gana en identificación con la memoria fotográfica; necesita una navegación muy clara para conservar la lectura institucional.",
+      "risk": "El revelado debe ser breve y opcional: la información nunca puede depender de esperar una animación.",
+      "comp": ".impeccable/mocks/decision/memoria-revelada.webp",
+      "hero": "https://impeccable.style/worlds/cards/signals-instruments-darkroom-safelight-bay-hero.webp",
+      "board": "https://impeccable.style/worlds/cards/signals-instruments-darkroom-safelight-bay.webp"
+    },
+    {
+      "id": "zine",
+      "label": "Cuaderno dibujado",
+      "lineage": "Fanzine explicativo",
+      "thesis": "Historia en viñetas ilustradas.",
+      "palette": [
+        "#191919",
+        "#F4F2EF",
+        "#991B1E",
+        "#B8BABD",
+        "#8B753A"
+      ],
+      "materials": [
+        "blanco",
+        "tinta negra",
+        "anotaciones rojas"
+      ],
+      "viewport": "Viñetas y explicaciones dibujadas.",
+      "risk": "El tono didáctico resta solemnidad y diluye el protagonismo del patrimonio.",
+      "kept": "Claridad de capítulos y cronología.",
+      "verdict": "declined",
+      "case": "El tono didáctico resta solemnidad y diluye el protagonismo del patrimonio."
+    },
+    {
+      "id": "woodblock",
+      "label": "Estampa por capas",
+      "lineage": "Impresión xilográfica",
+      "thesis": "El patrimonio se compone por capas de color.",
+      "palette": [
+        "#191919",
+        "#F4F2EF",
+        "#991B1E",
+        "#B8BABD",
+        "#8B753A"
+      ],
+      "materials": [
+        "blanco",
+        "rojo",
+        "tinta negra"
+      ],
+      "viewport": "Estampa central e índice de capas.",
+      "risk": "La ilustración desplaza las fotografías reales y dificulta la lectura de contenido extenso.",
+      "kept": "Jerarquía de una composición dominante.",
+      "verdict": "declined",
+      "case": "La ilustración desplaza las fotografías reales y dificulta la lectura de contenido extenso."
+    },
+    {
+      "id": "wizard",
+      "label": "Recorrido secuencial",
+      "lineage": "Asistente de instalación",
+      "thesis": "Capítulos con avance paso a paso.",
+      "palette": [
+        "#191919",
+        "#F4F2EF",
+        "#991B1E",
+        "#B8BABD",
+        "#8B753A"
+      ],
+      "materials": [
+        "blanco",
+        "plata",
+        "rojo"
+      ],
+      "viewport": "Ventana de avance entre capítulos.",
+      "risk": "La navegación forzada impide consultar libremente la home y no pertenece a su mundo cultural.",
+      "kept": "Orientación clara del siguiente paso.",
+      "verdict": "declined",
+      "case": "La navegación forzada impide consultar libremente la home y no pertenece a su mundo cultural."
+    },
+    {
+      "id": "neon",
+      "label": "Trazo luminoso",
+      "lineage": "Fabricación de rótulos luminosos",
+      "thesis": "Un trazo de luz guía la visita.",
+      "palette": [
+        "#191919",
+        "#F4F2EF",
+        "#991B1E",
+        "#B8BABD",
+        "#8B753A"
+      ],
+      "materials": [
+        "negro",
+        "luz roja",
+        "blanco"
+      ],
+      "viewport": "Nombre luminoso y recorrido de un solo trazo.",
+      "risk": "El protagonismo luminoso aleja la identidad de la cofradía y compite con su patrimonio.",
+      "kept": "Movimiento continuo con un recorrido definido.",
+      "verdict": "declined",
+      "case": "El protagonismo luminoso aleja la identidad de la cofradía y compite con su patrimonio."
+    },
+    {
+      "id": "textile",
+      "label": "Atlas de recuerdos",
+      "lineage": "Archivo de retazos textiles",
+      "thesis": "Imágenes y fechas se unen como fragmentos de memoria.",
+      "palette": [
+        "#191919",
+        "#F4F2EF",
+        "#991B1E",
+        "#B8BABD",
+        "#8B753A"
+      ],
+      "materials": [
+        "negro",
+        "blanco",
+        "costura roja"
+      ],
+      "viewport": "Mosaico de piezas documentales.",
+      "risk": "La retícula de fragmentos dispersa la lectura y atribuye al tejido un protagonismo que no tiene el contenido.",
+      "kept": "Contexto y procedencia de cada imagen.",
+      "verdict": "declined",
+      "case": "La retícula de fragmentos dispersa la lectura y atribuye al tejido un protagonismo que no tiene el contenido."
+    }
+  ],
+  "reroll": {
+    "registers": [
+      "safer",
+      "bolder"
+    ]
+  },
+  "buildPath": {
+    "value": "comp",
+    "toggle": true
+  },
+  "canon": true,
+  "canonCard": {
+    "label": "Clásica contemporánea",
+    "thesis": "Una alternativa institucional reconocible, con fotografía y tipografía refinadas.",
+    "palette": [
+      "#191919",
+      "#F4F2EF",
+      "#991B1E",
+      "#B8BABD",
+      "#8B753A"
+    ],
+    "materials": [
+      "blanco",
+      "negro",
+      "rojo institucional"
+    ],
+    "viewport": "Cabecera clara, título a la izquierda y fotografía a la derecha, con el comienzo de historia debajo.",
+    "risk": "Se reconoce con facilidad, pero ofrece menos sorpresa visual.",
+    "comp": ".impeccable/mocks/decision/clasica-contemporanea.webp"
+  },
+  "steer": true
+}

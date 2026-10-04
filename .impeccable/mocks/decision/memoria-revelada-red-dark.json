@@ -1,0 +1,9 @@
+{
+  "approved": true,
+  "tool": "image_gen",
+  "prompt": "Edit this exact website mockup with ONE strictly limited dark-mode change. Preserve EVERYTHING about the original image: composition, positions, scale, typography, all photographic imagery, the huge DEEP RED central hero panel, its white condensed headline, the black header, black left navigation rail and black right photographic column. THE USER LOVES THE RED PANEL: keep its exact red color, area and geometry completely unchanged. Change ONLY the WHITE/CREAM BACKGROUND of the bottom history section to black #191919; change that section's BLACK TEXT to ivory white #F4F2EF so it is readable on black. Keep photos unaltered, with the same crop and pixel content. The main RED hero must remain RED, NOT black, NOT darker maroon, NOT desaturated. This is not a redesign. Do not add or remove text, images, labels, controls, borders or decorations. All other regions must look identical to the supplied original. Output the same flat landscape website comp at 1536x1024. Only swap the bottom section's white background / black text into black background / white text.",
+  "references": [
+    ".impeccable/mocks/decision/memoria-revelada.webp"
+  ],
+  "userCorrection": "Conservar intacto el bloque rojo. Cambiar solo superficie blanca inferior a negro y texto negro a blanco."
+}

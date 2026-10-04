@@ -1,0 +1,1554 @@
+{
+  "tool": "comp-spec",
+  "version": 1,
+  "createdAt": "2026-09-12T12:48:53.550Z",
+  "comp": ".impeccable/mocks/memoria-revelada-approved.png",
+  "warnings": [
+    "region hero-red-field: \"container\": true set in the regions file (the region-size refusal is overridden: one undivided element)",
+    "region side-procession: \"bleed\": true set in the regions file (the clipped-artwork refusal is overridden: the page crops it there)",
+    "region history-photo: \"bleed\": true set in the regions file (the clipped-artwork refusal is overridden: the page crops it there)"
+  ],
+  "uncoveredInkCells": [
+    "J8",
+    "H9"
+  ],
+  "compSize": {
+    "width": 1536,
+    "height": 1024
+  },
+  "aspect": 1.5,
+  "orientation": "landscape",
+  "palette": [
+    {
+      "hex": "#171717",
+      "coverage": 0.4386
+    },
+    {
+      "hex": "#971a1a",
+      "coverage": 0.1962
+    },
+    {
+      "hex": "#999897",
+      "coverage": 0.1842
+    },
+    {
+      "hex": "#515150",
+      "coverage": 0.1106
+    },
+    {
+      "hex": "#f8f6f4",
+      "coverage": 0.0705
+    }
+  ],
+  "bands": [
+    {
+      "y": 0.1059,
+      "strength": 0.6946
+    },
+    {
+      "y": 0.1412,
+      "strength": 0.688
+    },
+    {
+      "y": 0.3294,
+      "strength": 0.4436
+    },
+    {
+      "y": 0.4824,
+      "strength": 0.3982
+    },
+    {
+      "y": 0.6941,
+      "strength": 0.3802
+    },
+    {
+      "y": 0.7647,
+      "strength": 0.6378
+    },
+    {
+      "y": 0.8941,
+      "strength": 0.2171
+    },
+    {
+      "y": 0.9176,
+      "strength": 0.351
+    },
+    {
+      "y": 0.9529,
+      "strength": 0.2529
+    }
+  ],
+  "regions": [
+    {
+      "id": "header-shield",
+      "kind": "image",
+      "note": "ornate red and black brotherhood coat of arms at the far left of the black header strip",
+      "grid": "A0:A0",
+      "box": {
+        "x": 0,
+        "y": 0,
+        "w": 0.1,
+        "h": 0.1
+      },
+      "px": {
+        "x": 0,
+        "y": 0,
+        "w": 154,
+        "h": 102
+      },
+      "aspect": 1.5098,
+      "palette": [
+        {
+          "hex": "#181818",
+          "coverage": 0.8734
+        },
+        {
+          "hex": "#a92828",
+          "coverage": 0.0712
+        },
+        {
+          "hex": "#672929",
+          "coverage": 0.0251
+        },
+        {
+          "hex": "#381511",
+          "coverage": 0.0198
+        },
+        {
+          "hex": "#888787",
+          "coverage": 0.0105
+        }
+      ],
+      "detail": {
+        "energy": 8.379
+      },
+      "medium": "raster",
+      "plate": "assets/plates/header-shield.png",
+      "text": null
+    },
+    {
+      "id": "header-wordmark",
+      "kind": "text",
+      "note": "two serif ivory lines 'Cofradia del Santo Sepulcro y' / 'Nuestra Senora de los Dolores' and a small letter-spaced 'MOTRIL · GRANADA' beneath",
+      "grid": "B0:D0",
+      "coverBox": {
+        "x": 0.1,
+        "y": 0,
+        "w": 0.3,
+        "h": 0.1
+      },
+      "box": {
+        "x": 0.1354,
+        "y": 0.0176,
+        "w": 0.1953,
+        "h": 0.0762
+      },
+      "px": {
+        "x": 208,
+        "y": 18,
+        "w": 300,
+        "h": 78
+      },
+      "aspect": 3.8462,
+      "palette": [
+        {
+          "hex": "#171717",
+          "coverage": 0.8644
+        },
+        {
+          "hex": "#464646",
+          "coverage": 0.0479
+        },
+        {
+          "hex": "#7e7e7e",
+          "coverage": 0.0386
+        },
+        {
+          "hex": "#f0f0f0",
+          "coverage": 0.0348
+        },
+        {
+          "hex": "#b5b5b5",
+          "coverage": 0.0143
+        }
+      ],
+      "detail": {
+        "energy": 53.1503
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "type": {
+        "comp": {
+          "lines": 2,
+          "glyphs": 55,
+          "capHeightPx": 17.2,
+          "inkIsDark": false,
+          "allCaps": false,
+          "advance": 0.503,
+          "advTall": 0.3551,
+          "advX": 0.5163,
+          "gap": 0.086,
+          "xRatio": 0.6513,
+          "stemW": 0.1314,
+          "contrast": 1.4006,
+          "serif": 0.5807,
+          "densTall": 0.4029,
+          "densX": 0.462,
+          "weight": 0.4029
+        },
+        "widthClass": "condensed",
+        "weightClass": "regular"
+      }
+    },
+    {
+      "id": "header-nav",
+      "kind": "control",
+      "note": "four small letter-spaced uppercase nav links HISTORIA PATRIMONIO LA COFRADIA CONTACTO in ivory",
+      "grid": "G0:I0",
+      "coverBox": {
+        "x": 0.6,
+        "y": 0,
+        "w": 0.3,
+        "h": 0.1
+      },
+      "box": {
+        "x": 0.6589,
+        "y": 0.041,
+        "w": 0.0625,
+        "h": 0.0293
+      },
+      "px": {
+        "x": 1012,
+        "y": 42,
+        "w": 96,
+        "h": 30
+      },
+      "aspect": 3.2,
+      "palette": [
+        {
+          "hex": "#171717",
+          "coverage": 0.8687
+        },
+        {
+          "hex": "#aaaaaa",
+          "coverage": 0.0719
+        },
+        {
+          "hex": "#4c4c4c",
+          "coverage": 0.0375
+        },
+        {
+          "hex": "#e3e3e3",
+          "coverage": 0.0219
+        }
+      ],
+      "detail": {
+        "energy": 16.8035
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "type": {
+        "comp": {
+          "lines": 1,
+          "glyphs": 11,
+          "capHeightPx": 8.3,
+          "inkIsDark": false,
+          "allCaps": true,
+          "advance": 0.6948,
+          "advTall": 0.6948,
+          "advX": null,
+          "gap": 0.3323,
+          "xRatio": null,
+          "stemW": 0.2187,
+          "contrast": 1.1682,
+          "serif": null,
+          "densTall": 0.6437,
+          "densX": null,
+          "weight": 0.6437
+        },
+        "widthClass": "normal",
+        "weightClass": "bold"
+      }
+    },
+    {
+      "id": "rail-01",
+      "kind": "text",
+      "note": "chapter marker on the black left rail: serif numeral 01, thin rule, letter-spaced label HISTORIA",
+      "grid": "A1:A2",
+      "coverBox": {
+        "x": 0,
+        "y": 0.1,
+        "w": 0.1,
+        "h": 0.2
+      },
+      "box": {
+        "x": 0.0156,
+        "y": 0.1523,
+        "w": 0.0469,
+        "h": 0.0645
+      },
+      "px": {
+        "x": 24,
+        "y": 156,
+        "w": 72,
+        "h": 66
+      },
+      "aspect": 1.0909,
+      "palette": [
+        {
+          "hex": "#171717",
+          "coverage": 0.9393
+        },
+        {
+          "hex": "#a1a1a1",
+          "coverage": 0.0266
+        },
+        {
+          "hex": "#4e4e4e",
+          "coverage": 0.0247
+        },
+        {
+          "hex": "#d4d4d4",
+          "coverage": 0.0076
+        },
+        {
+          "hex": "#182818",
+          "coverage": 0.0019
+        }
+      ],
+      "detail": {
+        "energy": 8.3349
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "type": {
+        "comp": {
+          "lines": 1,
+          "glyphs": 9,
+          "capHeightPx": 7.8,
+          "inkIsDark": false,
+          "allCaps": false,
+          "advance": 0.5147,
+          "advTall": 0.5147,
+          "advX": null,
+          "gap": 0.3378,
+          "xRatio": 0.5029,
+          "stemW": 0.2153,
+          "contrast": 1.6983,
+          "serif": 0.6062,
+          "densTall": 0.5905,
+          "densX": null,
+          "weight": 0.5905
+        },
+        "widthClass": "condensed",
+        "weightClass": "bold"
+      }
+    },
+    {
+      "id": "rail-02",
+      "kind": "text",
+      "note": "chapter marker on the black left rail: serif numeral 02, thin rule, letter-spaced label PATRIMONIO",
+      "grid": "A3:A3",
+      "coverBox": {
+        "x": 0,
+        "y": 0.3,
+        "w": 0.1,
+        "h": 0.1
+      },
+      "box": {
+        "x": 0.0156,
+        "y": 0.3115,
+        "w": 0.0586,
+        "h": 0.0703
+      },
+      "px": {
+        "x": 24,
+        "y": 319,
+        "w": 90,
+        "h": 72
+      },
+      "aspect": 1.25,
+      "palette": [
+        {
+          "hex": "#181818",
+          "coverage": 0.9167
+        },
+        {
+          "hex": "#aeaead",
+          "coverage": 0.0375
+        },
+        {
+          "hex": "#444444",
+          "coverage": 0.0306
+        },
+        {
+          "hex": "#787878",
+          "coverage": 0.0125
+        },
+        {
+          "hex": "#d8d8d8",
+          "coverage": 0.0028
+        }
+      ],
+      "detail": {
+        "energy": 8.6355
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "type": {
+        "comp": {
+          "lines": 1,
+          "glyphs": 14,
+          "capHeightPx": 7.3,
+          "inkIsDark": false,
+          "allCaps": true,
+          "advance": 0.3763,
+          "advTall": 0.4105,
+          "advX": null,
+          "gap": 0.325,
+          "xRatio": null,
+          "stemW": 0.2144,
+          "contrast": 1.4679,
+          "serif": 0.7013,
+          "densTall": 0.5644,
+          "densX": null,
+          "weight": 0.5644
+        },
+        "widthClass": "compressed",
+        "weightClass": "bold"
+      }
+    },
+    {
+      "id": "rail-03",
+      "kind": "text",
+      "note": "chapter marker on the black left rail: serif numeral 03, thin rule, letter-spaced label COMUNIDAD",
+      "grid": "A4:A5",
+      "coverBox": {
+        "x": 0,
+        "y": 0.4,
+        "w": 0.1,
+        "h": 0.2
+      },
+      "box": {
+        "x": 0.0156,
+        "y": 0.4707,
+        "w": 0.0586,
+        "h": 0.0703
+      },
+      "px": {
+        "x": 24,
+        "y": 482,
+        "w": 90,
+        "h": 72
+      },
+      "aspect": 1.25,
+      "palette": [
+        {
+          "hex": "#171717",
+          "coverage": 0.9542
+        },
+        {
+          "hex": "#9e9e9e",
+          "coverage": 0.0208
+        },
+        {
+          "hex": "#464646",
+          "coverage": 0.0125
+        },
+        {
+          "hex": "#d5d5d5",
+          "coverage": 0.0069
+        },
+        {
+          "hex": "#646460",
+          "coverage": 0.0056
+        }
+      ],
+      "detail": {
+        "energy": 8.6674
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "type": {
+        "comp": {
+          "lines": 1,
+          "glyphs": 13,
+          "capHeightPx": 7.3,
+          "inkIsDark": false,
+          "allCaps": true,
+          "advance": 0.4448,
+          "advTall": 0.4448,
+          "advX": null,
+          "gap": 0.3079,
+          "xRatio": null,
+          "stemW": 0.2241,
+          "contrast": 1.4186,
+          "serif": 0.9062,
+          "densTall": 0.5478,
+          "densX": null,
+          "weight": 0.5478
+        },
+        "widthClass": "compressed",
+        "weightClass": "medium"
+      }
+    },
+    {
+      "id": "rail-place",
+      "kind": "text",
+      "note": "small letter-spaced uppercase MOTRIL / GRANADA at the foot of the black left rail",
+      "grid": "A6:A7",
+      "coverBox": {
+        "x": 0,
+        "y": 0.6,
+        "w": 0.1,
+        "h": 0.2
+      },
+      "box": {
+        "x": 0.0156,
+        "y": 0.6758,
+        "w": 0.0469,
+        "h": 0.0527
+      },
+      "px": {
+        "x": 24,
+        "y": 692,
+        "w": 72,
+        "h": 54
+      },
+      "aspect": 1.3333,
+      "palette": [
+        {
+          "hex": "#171717",
+          "coverage": 0.9352
+        },
+        {
+          "hex": "#9c9c9c",
+          "coverage": 0.0417
+        },
+        {
+          "hex": "#535353",
+          "coverage": 0.0231
+        }
+      ],
+      "detail": {
+        "energy": 10.1235
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "type": {
+        "comp": {
+          "lines": 2,
+          "glyphs": 13,
+          "capHeightPx": 7.1,
+          "inkIsDark": false,
+          "allCaps": true,
+          "advance": 0.8672,
+          "advTall": 0.8672,
+          "advX": null,
+          "gap": 0.3613,
+          "xRatio": null,
+          "stemW": 0.2432,
+          "contrast": 1.1714,
+          "serif": 0.4105,
+          "densTall": 0.6198,
+          "densX": null,
+          "weight": 0.6198
+        },
+        "widthClass": "wide",
+        "weightClass": "bold"
+      }
+    },
+    {
+      "id": "hero-red-field",
+      "kind": "chrome",
+      "note": "the single undivided solid deep red plane that forms the hero ground; code fills it, no ink of its own",
+      "grid": "B1:I7",
+      "container": true,
+      "box": {
+        "x": 0.1,
+        "y": 0.1,
+        "w": 0.8,
+        "h": 0.7
+      },
+      "px": {
+        "x": 154,
+        "y": 102,
+        "w": 1229,
+        "h": 717
+      },
+      "aspect": 1.7141,
+      "palette": [
+        {
+          "hex": "#971a1a",
+          "coverage": 0.3516
+        },
+        {
+          "hex": "#a8a6a5",
+          "coverage": 0.2165
+        },
+        {
+          "hex": "#171717",
+          "coverage": 0.1616
+        },
+        {
+          "hex": "#7b7978",
+          "coverage": 0.1471
+        },
+        {
+          "hex": "#f7f4f2",
+          "coverage": 0.1233
+        }
+      ],
+      "detail": {
+        "energy": 37.1844
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null
+    },
+    {
+      "id": "hero-display",
+      "kind": "text",
+      "note": "ultra-condensed heavy ivory uppercase display headline on two tight lines SANTO / SEPULCRO",
+      "grid": "B1:D4",
+      "coverBox": {
+        "x": 0.1,
+        "y": 0.1,
+        "w": 0.3,
+        "h": 0.4
+      },
+      "box": {
+        "x": 0.1003,
+        "y": 0.1328,
+        "w": 0.3001,
+        "h": 0.3672
+      },
+      "px": {
+        "x": 154,
+        "y": 136,
+        "w": 461,
+        "h": 376
+      },
+      "aspect": 1.2261,
+      "palette": [
+        {
+          "hex": "#f8f7f4",
+          "coverage": 0.4993
+        },
+        {
+          "hex": "#971a1a",
+          "coverage": 0.4253
+        },
+        {
+          "hex": "#7b1c1c",
+          "coverage": 0.0353
+        },
+        {
+          "hex": "#be7f7e",
+          "coverage": 0.0248
+        },
+        {
+          "hex": "#f5d3d7",
+          "coverage": 0.0152
+        }
+      ],
+      "detail": {
+        "energy": 34.247
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "type": {
+        "comp": null,
+        "measuredAt": "2026-09-12T12:48:54.169Z",
+        "note": "no separable lettering in the crop; size by the region box"
+      }
+    },
+    {
+      "id": "hero-subtitle",
+      "kind": "text",
+      "note": "classical serif ivory line 'y Nuestra Senora de los Dolores'",
+      "grid": "B4:D5",
+      "box": {
+        "x": 0.1,
+        "y": 0.4,
+        "w": 0.3,
+        "h": 0.2
+      },
+      "px": {
+        "x": 154,
+        "y": 410,
+        "w": 461,
+        "h": 205
+      },
+      "aspect": 2.2488,
+      "palette": [
+        {
+          "hex": "#97191a",
+          "coverage": 0.6388
+        },
+        {
+          "hex": "#f8f6f4",
+          "coverage": 0.2779
+        },
+        {
+          "hex": "#7e1f1f",
+          "coverage": 0.0454
+        },
+        {
+          "hex": "#b46d6e",
+          "coverage": 0.0243
+        },
+        {
+          "hex": "#efbbb9",
+          "coverage": 0.0136
+        }
+      ],
+      "detail": {
+        "energy": 37.6631
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "type": {
+        "comp": {
+          "lines": 1,
+          "glyphs": 9,
+          "capHeightPx": 79.9,
+          "inkIsDark": false,
+          "allCaps": true,
+          "advance": 0.513,
+          "advTall": 0.513,
+          "advX": null,
+          "gap": 0.0751,
+          "xRatio": null,
+          "stemW": 0.289,
+          "contrast": 1.2023,
+          "serif": 1.0006,
+          "densTall": 0.8708,
+          "densX": null,
+          "weight": 0.8708
+        },
+        "widthClass": "condensed",
+        "weightClass": "black"
+      }
+    },
+    {
+      "id": "hero-lede",
+      "kind": "text",
+      "note": "two serif ivory lines of lede copy about memoria viva and the Santo Entierro de Motril",
+      "grid": "B5:C6",
+      "coverBox": {
+        "x": 0.1,
+        "y": 0.5,
+        "w": 0.2,
+        "h": 0.2
+      },
+      "box": {
+        "x": 0.1003,
+        "y": 0.5703,
+        "w": 0.1999,
+        "h": 0.0586
+      },
+      "px": {
+        "x": 154,
+        "y": 584,
+        "w": 307,
+        "h": 60
+      },
+      "aspect": 5.1167,
+      "palette": [
+        {
+          "hex": "#931b1b",
+          "coverage": 0.8619
+        },
+        {
+          "hex": "#9f4545",
+          "coverage": 0.0474
+        },
+        {
+          "hex": "#da7f7e",
+          "coverage": 0.0344
+        },
+        {
+          "hex": "#f8e2e1",
+          "coverage": 0.0299
+        },
+        {
+          "hex": "#f0b4b1",
+          "coverage": 0.0264
+        }
+      ],
+      "detail": {
+        "energy": 52.8273
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "type": {
+        "comp": {
+          "lines": 2,
+          "glyphs": 56,
+          "capHeightPx": 16.3,
+          "inkIsDark": false,
+          "allCaps": false,
+          "advance": 0.5419,
+          "advTall": 0.3311,
+          "advX": 0.5637,
+          "gap": 0.0903,
+          "xRatio": 0.6619,
+          "stemW": 0.1302,
+          "contrast": 1.3931,
+          "serif": 1.5668,
+          "densTall": 0.4438,
+          "densX": 0.4425,
+          "weight": 0.4438
+        },
+        "widthClass": "condensed",
+        "weightClass": "regular"
+      }
+    },
+    {
+      "id": "hero-cta-history",
+      "kind": "control",
+      "note": "primary text action CONOCE NUESTRA HISTORIA in letter-spaced ivory uppercase with a long thin arrow running to the right",
+      "grid": "B6:D6",
+      "coverBox": {
+        "x": 0.1,
+        "y": 0.6,
+        "w": 0.3,
+        "h": 0.1
+      },
+      "box": {
+        "x": 0.1003,
+        "y": 0.6582,
+        "w": 0.1875,
+        "h": 0.0293
+      },
+      "px": {
+        "x": 154,
+        "y": 674,
+        "w": 288,
+        "h": 30
+      },
+      "aspect": 9.6,
+      "palette": [
+        {
+          "hex": "#931a1b",
+          "coverage": 0.7584
+        },
+        {
+          "hex": "#f8eceb",
+          "coverage": 0.1083
+        },
+        {
+          "hex": "#954342",
+          "coverage": 0.0672
+        },
+        {
+          "hex": "#eec0bd",
+          "coverage": 0.0401
+        },
+        {
+          "hex": "#eb9b9d",
+          "coverage": 0.026
+        }
+      ],
+      "detail": {
+        "energy": 64.7051
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "type": {
+        "comp": {
+          "lines": 1,
+          "glyphs": 21,
+          "capHeightPx": 16.1,
+          "inkIsDark": false,
+          "allCaps": true,
+          "advance": 0.4962,
+          "advTall": 0.4962,
+          "advX": null,
+          "gap": 0.3101,
+          "xRatio": null,
+          "stemW": 0.1678,
+          "contrast": 1.0664,
+          "serif": 0.7215,
+          "densTall": 0.6622,
+          "densX": null,
+          "weight": 0.6622
+        },
+        "widthClass": "condensed",
+        "weightClass": "black"
+      }
+    },
+    {
+      "id": "hero-cta-join",
+      "kind": "control",
+      "note": "secondary text action INSCRIPCION 2026 in letter-spaced ivory uppercase with a thin rule beneath",
+      "grid": "B7:C7",
+      "coverBox": {
+        "x": 0.1,
+        "y": 0.7,
+        "w": 0.2,
+        "h": 0.1
+      },
+      "box": {
+        "x": 0.1003,
+        "y": 0.7002,
+        "w": 0.1172,
+        "h": 0.041
+      },
+      "px": {
+        "x": 154,
+        "y": 717,
+        "w": 180,
+        "h": 42
+      },
+      "aspect": 4.2857,
+      "palette": [
+        {
+          "hex": "#951a1a",
+          "coverage": 0.877
+        },
+        {
+          "hex": "#f79694",
+          "coverage": 0.0719
+        },
+        {
+          "hex": "#f8d6d3",
+          "coverage": 0.0292
+        },
+        {
+          "hex": "#852d2e",
+          "coverage": 0.0122
+        },
+        {
+          "hex": "#f8b6b6",
+          "coverage": 0.0097
+        }
+      ],
+      "detail": {
+        "energy": 24.4682
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "type": {
+        "comp": {
+          "lines": 1,
+          "glyphs": 14,
+          "capHeightPx": 12.9,
+          "inkIsDark": false,
+          "allCaps": false,
+          "advance": 0.5637,
+          "advTall": 0.7386,
+          "advX": 0.5442,
+          "gap": 0.311,
+          "xRatio": 0.7711,
+          "stemW": 0.1588,
+          "contrast": 1.0002,
+          "serif": 0.6811,
+          "densTall": 0.404,
+          "densX": 0.5684,
+          "weight": 0.404
+        },
+        "widthClass": "condensed",
+        "weightClass": "regular"
+      }
+    },
+    {
+      "id": "hero-portrait",
+      "kind": "image",
+      "note": "large black and white photograph of the recumbent carved Christ lying on an embroidered pillow and bier, silver toned, filling the centre of the red plane",
+      "grid": "E1:H6",
+      "box": {
+        "x": 0.4,
+        "y": 0.1,
+        "w": 0.4,
+        "h": 0.6
+      },
+      "px": {
+        "x": 614,
+        "y": 102,
+        "w": 614,
+        "h": 614
+      },
+      "aspect": 1,
+      "palette": [
+        {
+          "hex": "#9b9998",
+          "coverage": 0.5983
+        },
+        {
+          "hex": "#5a5958",
+          "coverage": 0.2013
+        },
+        {
+          "hex": "#961c1c",
+          "coverage": 0.0715
+        },
+        {
+          "hex": "#101010",
+          "coverage": 0.0656
+        },
+        {
+          "hex": "#333231",
+          "coverage": 0.0632
+        }
+      ],
+      "detail": {
+        "energy": 22.122
+      },
+      "medium": "raster",
+      "plate": "assets/plates/hero-portrait.png",
+      "text": null
+    },
+    {
+      "id": "hero-caption",
+      "kind": "text",
+      "note": "small letter-spaced uppercase caption with a leading rule reading PATRIMONIO VIVO · SANTO SEPULCRO",
+      "grid": "E7:F7",
+      "coverBox": {
+        "x": 0.4,
+        "y": 0.7,
+        "w": 0.2,
+        "h": 0.1
+      },
+      "box": {
+        "x": 0.4271,
+        "y": 0.7119,
+        "w": 0.1719,
+        "h": 0.0234
+      },
+      "px": {
+        "x": 656,
+        "y": 729,
+        "w": 264,
+        "h": 24
+      },
+      "aspect": 11,
+      "palette": [
+        {
+          "hex": "#931919",
+          "coverage": 0.9233
+        },
+        {
+          "hex": "#af4e4c",
+          "coverage": 0.0355
+        },
+        {
+          "hex": "#e9928f",
+          "coverage": 0.0327
+        },
+        {
+          "hex": "#701513",
+          "coverage": 0.0085
+        }
+      ],
+      "detail": {
+        "energy": 26.6754
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "type": {
+        "comp": {
+          "lines": 1,
+          "glyphs": 33,
+          "capHeightPx": 7.6,
+          "inkIsDark": false,
+          "allCaps": true,
+          "advance": 0.5787,
+          "advTall": 0.5787,
+          "advX": null,
+          "gap": 0.3637,
+          "xRatio": null,
+          "stemW": 0.2332,
+          "contrast": 1.4938,
+          "serif": 0.3139,
+          "densTall": 0.5421,
+          "densX": null,
+          "weight": 0.5421
+        },
+        "widthClass": "condensed",
+        "weightClass": "medium"
+      }
+    },
+    {
+      "id": "side-procession",
+      "kind": "image",
+      "note": "tall narrow black and white photograph column of the night procession: the lit ornate bier carried past a stone facade with rows of dark-suited bearers, bleeding off the right edge",
+      "grid": "J1:J7",
+      "bleed": true,
+      "box": {
+        "x": 0.9,
+        "y": 0.1,
+        "w": 0.1,
+        "h": 0.7
+      },
+      "px": {
+        "x": 1382,
+        "y": 102,
+        "w": 154,
+        "h": 717
+      },
+      "aspect": 0.2148,
+      "palette": [
+        {
+          "hex": "#151515",
+          "coverage": 0.527
+        },
+        {
+          "hex": "#4e4e4d",
+          "coverage": 0.3868
+        },
+        {
+          "hex": "#8a8989",
+          "coverage": 0.0628
+        },
+        {
+          "hex": "#5f6757",
+          "coverage": 0.0153
+        },
+        {
+          "hex": "#bdbdbd",
+          "coverage": 0.0081
+        }
+      ],
+      "detail": {
+        "energy": 15.4697
+      },
+      "medium": "raster",
+      "plate": "assets/plates/side-procession.png",
+      "text": null
+    },
+    {
+      "id": "side-caption",
+      "kind": "text",
+      "note": "two lines of small letter-spaced uppercase ivory text captioning the procession column",
+      "grid": "I7:I7",
+      "coverBox": {
+        "x": 0.8,
+        "y": 0.7,
+        "w": 0.1,
+        "h": 0.1
+      },
+      "box": {
+        "x": 0.8275,
+        "y": 0.7061,
+        "w": 0.0729,
+        "h": 0.041
+      },
+      "px": {
+        "x": 1271,
+        "y": 723,
+        "w": 112,
+        "h": 42
+      },
+      "aspect": 2.6667,
+      "palette": [
+        {
+          "hex": "#171717",
+          "coverage": 0.9211
+        },
+        {
+          "hex": "#979796",
+          "coverage": 0.0526
+        },
+        {
+          "hex": "#454545",
+          "coverage": 0.0207
+        },
+        {
+          "hex": "#686868",
+          "coverage": 0.0038
+        },
+        {
+          "hex": "#e8e8e8",
+          "coverage": 0.0019
+        }
+      ],
+      "detail": {
+        "energy": 14.0955
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "type": {
+        "comp": {
+          "lines": 2,
+          "glyphs": 20,
+          "capHeightPx": 7.2,
+          "inkIsDark": false,
+          "allCaps": true,
+          "advance": 0.6617,
+          "advTall": 0.6617,
+          "advX": null,
+          "gap": 0.3526,
+          "xRatio": null,
+          "stemW": 0.2424,
+          "contrast": 1.2556,
+          "serif": null,
+          "densTall": 0.6736,
+          "densX": null,
+          "weight": 0.6736
+        },
+        "widthClass": "normal",
+        "weightClass": "black"
+      }
+    },
+    {
+      "id": "history-rule",
+      "kind": "chrome",
+      "note": "short thick red rule marking the start of the history section",
+      "grid": "B8:B8",
+      "box": {
+        "x": 0.1,
+        "y": 0.8,
+        "w": 0.1,
+        "h": 0.1
+      },
+      "px": {
+        "x": 154,
+        "y": 819,
+        "w": 154,
+        "h": 102
+      },
+      "aspect": 1.5098,
+      "palette": [
+        {
+          "hex": "#171717",
+          "coverage": 0.8626
+        },
+        {
+          "hex": "#f7f7f7",
+          "coverage": 0.1068
+        },
+        {
+          "hex": "#4d4d4d",
+          "coverage": 0.0108
+        },
+        {
+          "hex": "#b1b1b1",
+          "coverage": 0.0108
+        },
+        {
+          "hex": "#68393d",
+          "coverage": 0.0091
+        }
+      ],
+      "detail": {
+        "energy": 17.6488
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null
+    },
+    {
+      "id": "history-headline",
+      "kind": "text",
+      "note": "large classical serif ivory headline on two lines 'Una historia que forma parte de Motril'",
+      "grid": "B8:E9",
+      "coverBox": {
+        "x": 0.1,
+        "y": 0.8,
+        "w": 0.4,
+        "h": 0.2
+      },
+      "box": {
+        "x": 0.1003,
+        "y": 0.8291,
+        "w": 0.3984,
+        "h": 0.1523
+      },
+      "px": {
+        "x": 154,
+        "y": 849,
+        "w": 612,
+        "h": 156
+      },
+      "aspect": 3.9231,
+      "palette": [
+        {
+          "hex": "#181817",
+          "coverage": 0.825
+        },
+        {
+          "hex": "#f6f6f6",
+          "coverage": 0.1212
+        },
+        {
+          "hex": "#c3c3c3",
+          "coverage": 0.0197
+        },
+        {
+          "hex": "#7f7f7f",
+          "coverage": 0.0175
+        },
+        {
+          "hex": "#454545",
+          "coverage": 0.0166
+        }
+      ],
+      "detail": {
+        "energy": 69.3743
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "type": {
+        "comp": {
+          "lines": 2,
+          "glyphs": 28,
+          "capHeightPx": 50.5,
+          "inkIsDark": false,
+          "allCaps": false,
+          "advance": 0.6078,
+          "advTall": 0.7059,
+          "advX": 0.6078,
+          "gap": 0.0392,
+          "xRatio": 0.6998,
+          "stemW": 0.1253,
+          "contrast": 2.2765,
+          "serif": 1.6145,
+          "densTall": 0.3275,
+          "densX": 0.3924,
+          "weight": 0.3275
+        },
+        "widthClass": "normal",
+        "weightClass": "light",
+        "chosen": {
+          "family": "Bacasime Antique",
+          "weight": 400,
+          "fontSizePx": 80,
+          "source": "index",
+          "fp": {
+            "lines": 1,
+            "glyphs": 32,
+            "capHeightPx": 50.3,
+            "inkIsDark": true,
+            "allCaps": false,
+            "advance": 0.5765,
+            "advTall": 0.5268,
+            "advX": 0.5964,
+            "gap": 0.0994,
+            "xRatio": 0.6759,
+            "stemW": 0.1279,
+            "contrast": 2.3219,
+            "serif": 2.6121,
+            "densTall": 0.3528,
+            "densX": 0.3922,
+            "weight": 0.3528
+          },
+          "stamp": "bfe9647e3596"
+        }
+      }
+    },
+    {
+      "id": "history-photo",
+      "kind": "image",
+      "note": "black and white photograph of the stone bell tower of the Iglesia Mayor rising behind palm fronds, bleeding off the bottom edge of the section",
+      "grid": "F8:G9",
+      "bleed": true,
+      "box": {
+        "x": 0.5,
+        "y": 0.8,
+        "w": 0.2,
+        "h": 0.2
+      },
+      "px": {
+        "x": 768,
+        "y": 819,
+        "w": 307,
+        "h": 205
+      },
+      "aspect": 1.4976,
+      "palette": [
+        {
+          "hex": "#181818",
+          "coverage": 0.3774
+        },
+        {
+          "hex": "#8f8e8d",
+          "coverage": 0.3506
+        },
+        {
+          "hex": "#5a5a59",
+          "coverage": 0.1396
+        },
+        {
+          "hex": "#bdbcb7",
+          "coverage": 0.0744
+        },
+        {
+          "hex": "#313131",
+          "coverage": 0.058
+        }
+      ],
+      "detail": {
+        "energy": 22.5538
+      },
+      "medium": "raster",
+      "plate": "assets/plates/history-photo.png",
+      "text": null
+    },
+    {
+      "id": "history-body",
+      "kind": "text",
+      "note": "narrow column of small serif ivory body copy about centuries of faith, art and commitment in the streets of Motril",
+      "grid": "I8:I8",
+      "coverBox": {
+        "x": 0.8,
+        "y": 0.8,
+        "w": 0.1,
+        "h": 0.1
+      },
+      "box": {
+        "x": 0.804,
+        "y": 0.8057,
+        "w": 0.0964,
+        "h": 0.0938
+      },
+      "px": {
+        "x": 1235,
+        "y": 825,
+        "w": 148,
+        "h": 96
+      },
+      "aspect": 1.5417,
+      "palette": [
+        {
+          "hex": "#181818",
+          "coverage": 0.785
+        },
+        {
+          "hex": "#808080",
+          "coverage": 0.0796
+        },
+        {
+          "hex": "#454645",
+          "coverage": 0.0558
+        },
+        {
+          "hex": "#b5b6b5",
+          "coverage": 0.0464
+        },
+        {
+          "hex": "#e4e5e4",
+          "coverage": 0.0332
+        }
+      ],
+      "detail": {
+        "energy": 37.5612
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "type": {
+        "comp": {
+          "lines": 4,
+          "glyphs": 73,
+          "capHeightPx": 11.8,
+          "inkIsDark": false,
+          "allCaps": false,
+          "advance": 0.5806,
+          "advTall": 0.2678,
+          "advX": 0.5877,
+          "gap": 0.0583,
+          "xRatio": 0.6585,
+          "stemW": 0.1583,
+          "contrast": 1.4137,
+          "serif": 0.8358,
+          "densTall": 0.5245,
+          "densX": 0.5238,
+          "weight": 0.5245
+        },
+        "widthClass": "normal",
+        "weightClass": "medium"
+      }
+    },
+    {
+      "id": "history-cta",
+      "kind": "control",
+      "note": "text action HISTORIA in letter-spaced ivory uppercase with a short arrow",
+      "grid": "I9:I9",
+      "coverBox": {
+        "x": 0.8,
+        "y": 0.9,
+        "w": 0.1,
+        "h": 0.1
+      },
+      "box": {
+        "x": 0.804,
+        "y": 0.9355,
+        "w": 0.0781,
+        "h": 0.0352
+      },
+      "px": {
+        "x": 1235,
+        "y": 958,
+        "w": 120,
+        "h": 36
+      },
+      "aspect": 3.3333,
+      "palette": [
+        {
+          "hex": "#161716",
+          "coverage": 0.8979
+        },
+        {
+          "hex": "#efefef",
+          "coverage": 0.0313
+        },
+        {
+          "hex": "#484848",
+          "coverage": 0.0313
+        },
+        {
+          "hex": "#b5b5b5",
+          "coverage": 0.0229
+        },
+        {
+          "hex": "#828282",
+          "coverage": 0.0167
+        }
+      ],
+      "detail": {
+        "energy": 22.7339
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "type": {
+        "comp": {
+          "lines": 1,
+          "glyphs": 9,
+          "capHeightPx": 10.7,
+          "inkIsDark": false,
+          "allCaps": false,
+          "advance": 0.5289,
+          "advTall": 0.5289,
+          "advX": null,
+          "gap": 0.3111,
+          "xRatio": 0.5197,
+          "stemW": 0.1995,
+          "contrast": 1.1836,
+          "serif": 0.2085,
+          "densTall": 0.6831,
+          "densX": null,
+          "weight": 0.6831
+        },
+        "widthClass": "condensed",
+        "weightClass": "black"
+      }
+    }
+  ]
+}

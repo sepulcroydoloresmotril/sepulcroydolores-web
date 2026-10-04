@@ -1,0 +1,104 @@
+{
+  "title": "Cuatro propuestas, ahora en oscuro",
+  "question": "Cine procesional y Memoria revelada conservan su composición. Umbral y Estandarte son alternativas nuevas. Amplía cada imagen y elige qué dirección desarrollar en /alternative.",
+  "options": [
+    {
+      "id": "cine-procesional-dark",
+      "label": "Cine procesional · oscuro",
+      "kicker": "01 · Tu selección, revisada",
+      "thesis": "La procesión llena la pantalla y continúa en una historia completamente negra.",
+      "palette": [
+        "#111111",
+        "#191919",
+        "#F4F2EF",
+        "#991B1E",
+        "#B8BABD",
+        "#8B753A"
+      ],
+      "materials": [
+        "negro cinematográfico",
+        "fotografía nocturna",
+        "plata"
+      ],
+      "viewport": "Se mantienen fotografía, escala tipográfica y acciones. El inicio de historia pasa a negro con texto blanco.",
+      "case": "Movimiento: profundidad suave de la fotografía y transiciones entre capítulos sobre negro.",
+      "risk": "La fotografía debe conservar detalle y el texto contraste; oscurecer no significa perder la imagen.",
+      "comp": ".impeccable/mocks/decision/cine-procesional-dark.webp"
+    },
+    {
+      "id": "memoria-revelada-dark",
+      "label": "Memoria revelada · oscuro",
+      "kicker": "02 · Tu selección, revisada",
+      "thesis": "La misma composición de archivo, con negro dominante y rojo en acciones y señales.",
+      "palette": [
+        "#111111",
+        "#191919",
+        "#F4F2EF",
+        "#991B1E",
+        "#B8BABD",
+        "#8B753A"
+      ],
+      "materials": [
+        "negro fotográfico",
+        "blanco de plata",
+        "acento rojo"
+      ],
+      "viewport": "Se conservan título condensado, índice lateral y fotografía. El gran fondo rojo y la sección blanca se convierten en negro.",
+      "case": "Movimiento: las imágenes aparecen mediante un revelado continuo; los capítulos se señalan en rojo.",
+      "risk": "El revelado será breve, con contenido disponible desde el inicio y versión sin movimiento.",
+      "comp": ".impeccable/mocks/decision/memoria-revelada-dark.webp"
+    },
+    {
+      "id": "umbral",
+      "label": "Umbral",
+      "kicker": "03 · Nueva propuesta",
+      "thesis": "Un encuentro íntimo con el patrimonio: retrato central y letras que atraviesan el espacio negro.",
+      "palette": [
+        "#111111",
+        "#191919",
+        "#F4F2EF",
+        "#991B1E",
+        "#B8BABD",
+        "#8B753A"
+      ],
+      "materials": [
+        "negro profundo",
+        "retrato monocromo",
+        "serif expresiva"
+      ],
+      "viewport": "Un retrato vertical queda entre dos grandes gestos tipográficos; la descripción y las acciones ocupan el margen.",
+      "case": "Movimiento: apertura vertical de la imagen y desplazamiento mínimo de la tipografía para revelar la historia.",
+      "risk": "La composición necesita un encuadre específico en móvil para preservar el rostro y la lectura.",
+      "comp": ".impeccable/mocks/decision/umbral.webp"
+    },
+    {
+      "id": "estandarte",
+      "label": "Estandarte",
+      "kicker": "04 · Nueva propuesta",
+      "thesis": "Un estandarte rojo organiza una composición negra, monumental y asimétrica.",
+      "palette": [
+        "#111111",
+        "#191919",
+        "#F4F2EF",
+        "#991B1E",
+        "#B8BABD",
+        "#8B753A"
+      ],
+      "materials": [
+        "negro",
+        "rojo ceremonial",
+        "letras romanas"
+      ],
+      "viewport": "Navegación lateral, nombre monumental y fotografía panorámica cruzando un plano rojo vertical.",
+      "case": "Movimiento: el plano rojo acompaña los capítulos y las fotografías entran por máscaras horizontales.",
+      "risk": "El símbolo gráfico debe acompañar el contenido sin convertirse en decoración excesiva.",
+      "comp": ".impeccable/mocks/decision/estandarte.webp"
+    }
+  ],
+  "buildPath": {
+    "value": "comp",
+    "toggle": true
+  },
+  "reroll": true,
+  "steer": true
+}
