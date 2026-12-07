@@ -6,14 +6,19 @@ import ExplainSection from "../../../components/Sections/ExplainSection.astro";
 import SpeakersSection from "../../../components/Sections/SpeakersSection.astro";
 import ConferencesSection from "../../../components/Sections/ConferencesSection.astro";
 import AcknowledgementsSection from "../../../components/Sections/AcknowledgementsSection.astro";
+import { getLocale, getTranslations, type Locale } from "../../../lib/i18n";
+
+const locale: Locale = Astro.props.locale ?? getLocale(Astro.url.pathname);
+const translations = getTranslations(locale);
 ---
 
 <Layout
-	title="Ciclo de Conferencias 2024 - Cofradía del Santo Sepulcro y Ntra. Sra. de los Dolores (Motril)"
-	description="Ciclo de conferencias organizado por la Cofradía del Santo Sepulcro y Ntra. Sra. de los Dolores con motivo del 75 aniversario de la hechura de Ntro. Padre Jesús en su Santo Sepulcro"
-	keywords="Ciclo de Conferencias Cofradía del Santo Sepulcro y Nuestra Señora de los Dolores Motril Granada España"
+	title={translations.conferences.meta.title}
+	description={translations.conferences.meta.description}
+	keywords={translations.conferences.meta.keywords}
 	path="/eventos/ciclo-conferencias"
 	image="/img/og-image-conferencias.jpg"
+	locale={locale}
 	header
 	footer
 >
@@ -21,12 +26,12 @@ import AcknowledgementsSection from "../../../components/Sections/Acknowledgemen
 		id="conferences" 
 		class="relative"
 	>
-		<HeroSection />
-		<ExplainSection />
-		<SpeakersSection />
-		<ConferencesSection />
-		<PlaceSection />
-		<AcknowledgementsSection />
+		<HeroSection locale={locale} />
+		<ExplainSection locale={locale} />
+		<SpeakersSection locale={locale} />
+		<ConferencesSection locale={locale} />
+		<PlaceSection locale={locale} />
+		<AcknowledgementsSection locale={locale} />
 	</main>
 </Layout>
 

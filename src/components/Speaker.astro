@@ -1,5 +1,5 @@
 ---
-const {img, name, title, description} = Astro.props
+const {img, name, title, alt, description} = Astro.props
 ---
 <article class='relative flex flex-col items-center justify-center w-full p-[1px] transition-all rounded-md bg-gradient-to-b from-brand-black/10 via-transparent to-transparent dark:from-brand-pearl/20 hover:via-brand-black/10 dark:hover:via-brand-pearl/10 group'>
     <div class='bg-brand-pearl/80 dark:bg-brand-black/50 flex-1 group-hover:bg-brand-red/15 dark:group-hover:bg-brand-red/40 w-full px-6 py-10 rounded transition'>
@@ -9,7 +9,7 @@ const {img, name, title, description} = Astro.props
                 <img
                     class='object-cover object-top w-40 h-40 transition bg-brand-pearl rounded-full group-hover:scale-110'
                     src={`/img/speakers/${img}.jpg`}
-                    alt={`speaker: ${name}`}
+                    alt={alt}
                 />
             </picture>
         </figure>

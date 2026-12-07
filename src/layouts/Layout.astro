@@ -1,6 +1,8 @@
 ---
 import Header from '../components/Header.astro'
 import Footer from '../components/Footer.astro'
+import SpeedInsights from '@vercel/speed-insights/astro'
+import { getLocale, type Locale } from '../lib/i18n'
 
 import '@fontsource-variable/eb-garamond'
 import '@fontsource/lato'
@@ -13,21 +15,22 @@ interface Props {
 	path?: string;
 	footer?: boolean;
 	header?: boolean;
+	locale?: Locale;
 }
 
-const { title, description, image, keywords, footer=false, header=false } = Astro.props;
+const { title, description, image, keywords, footer=false, header=false, locale: requestedLocale } = Astro.props;
 const {
-	href, 
 	pathname
 } = Astro.url
 const { PUBLIC_SITE_URL } = import.meta.env
 const url = PUBLIC_SITE_URL + (pathname.startsWith('/') ? pathname : '/' + pathname)
+const locale = requestedLocale ?? getLocale(pathname)
 
 
 ---
 
 <!doctype html>
-<html lang="es" class="dark">
+<html lang={locale} class="dark">
 	<head>
 		<meta charset="UTF-8" />
 		<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
@@ -69,9 +72,10 @@ const url = PUBLIC_SITE_URL + (pathname.startsWith('/') ? pathname : '/' + pathn
 		/>
 	</head>
 	<body class="bg-brand-pearl text-brand-black dark:bg-brand-black dark:text-brand-pearl">
-		{header && <Header />}
+		{header && <Header locale={locale} />}
 		<slot />
-		{footer && <Footer />}
+		{footer && <Footer locale={locale} />}
+		<SpeedInsights />
 	</body>
 </html>
 
@@ -94,6 +98,22 @@ const url = PUBLIC_SITE_URL + (pathname.startsWith('/') ? pathname : '/' + pathn
 	}
 	html {
 		font-family: 'Lato', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+	}
+	h1.font-garamond,
+	h2.font-garamond,
+	h3.font-garamond {
+		text-transform: uppercase;
+		font-weight: 500;
+		line-height: 1.05;
+	}
+	h1.font-garamond {
+		font-size: clamp(2.35rem, 5vw, 4.5rem);
+	}
+	h2.font-garamond {
+		font-size: clamp(1.9rem, 3.5vw, 3.25rem);
+	}
+	h3.font-garamond {
+		font-size: clamp(1.2rem, 2vw, 1.7rem);
 	}
 	body {
 		margin: 0;

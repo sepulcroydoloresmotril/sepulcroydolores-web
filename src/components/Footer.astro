@@ -1,70 +1,118 @@
 ---
-import Link from "./Link.astro";
-import Logo from "./Logo.astro";
-import IconEmail from "./icons/IconEmail.astro";
 import IconFacebook from "./icons/IconFacebook.astro";
 import IconInstagram from "./icons/IconInstagram.astro";
+import IconMap from "./icons/IconMap.astro";
+import IconEmail from "./icons/IconEmail.astro";
+import { getLocale, getTranslations, type Locale } from "../lib/i18n";
 
 const {
 	PUBLIC_SITE_URL,
 	PUBLIC_FACEBOOK_URL,
 	PUBLIC_INSTAGRAM_URL,
-	PUBLIC_EMAIL,
 } = import.meta.env;
+const { locale: requestedLocale } = Astro.props;
+const locale: Locale = requestedLocale ?? getLocale(Astro.url.pathname);
+const translations = getTranslations(locale);
+
+const currentYear = new Date().getFullYear();
+const siteUrl = PUBLIC_SITE_URL || "/";
+const email = "admin@sepulcroydoloresmotril.es";
+const additionalEmail = "cofradiasepulcroydoloresmotril@gmail.com";
+const facebookUrl = PUBLIC_FACEBOOK_URL || "/links";
+const instagramUrl = PUBLIC_INSTAGRAM_URL || "/links";
+const caption = "font-lato text-[0.65rem] font-bold uppercase tracking-[0.18em] text-brand-gold";
 ---
 
-<footer class="bg-brand-black/5 text-brand-black dark:bg-brand-black/30 dark:text-brand-pearl">
-	<div class="mx-auto w-full max-w-screen-xl p-4 px-6 py-6 lg:py-4">
-		<div class="sm:flex sm:justify-between items-center">
-			<div class="mb-6 flex flex-col md:mb-0">
-				<a
-					href={PUBLIC_SITE_URL}
-					class="mt-2 flex items-center justify-center"
-				>
-					
-					<picture>
-						<source srcset={'/img/escudo_blanco_nombre.webp'} type="image/webp" />
+<footer class="border-t border-brand-gold/25 bg-brand-black text-brand-pearl">
+	<div class="mx-auto w-full max-w-7xl px-6 py-12 lg:px-8 lg:py-16">
+		<div class="grid grid-cols-1 gap-10 sm:grid-cols-2 min-[720px]:grid-cols-[1.1fr_0.95fr_1.25fr]">
+			<div class="flex flex-col items-start gap-6">
+				<a href={siteUrl} class="inline-flex items-center gap-3">
+					<picture class="block w-14 shrink-0 sm:w-16">
+						<source srcset="/img/escudo_blanco_nombre.webp" type="image/webp" />
 						<img
-							class={`max-w-full aspect-square h-auto w-28`}
-							srcset={'/img/escudo_blanco_nombre.webp'}
-							src={'/img/escudo_blanco_nombre.png'}
-							alt="Ciclo de Conferencias - Cofradía del Santo Sepulcro y Ntra. Sra. de los Dolores (Motril)"
+							src="/img/escudo_blanco_nombre.png"
+							alt={translations.footer.shieldAlt}
+							class="aspect-square w-full object-contain"
 						/>
 					</picture>
+					<span class="flex flex-col font-garamond uppercase leading-tight text-brand-pearl">
+						<span class="text-sm tracking-[0.05em]">{translations.brand.line1}</span>
+						<span class="text-sm tracking-[0.05em]">{translations.brand.line2}</span>
+					</span>
 				</a>
+				<p class="max-w-sm font-lato text-sm leading-6 text-brand-pearl/65">
+					{translations.footer.tagline}
+				</p>
+
+				<nav aria-label={translations.footer.socialNetworks} class="flex flex-wrap gap-3">
+					<a
+						href={facebookUrl}
+						target={PUBLIC_FACEBOOK_URL ? "_blank" : undefined}
+						rel={PUBLIC_FACEBOOK_URL ? "noopener" : undefined}
+						class="inline-flex items-center gap-2 rounded-full border border-brand-pearl/20 px-4 py-2 font-lato text-xs font-bold uppercase tracking-[0.1em] text-brand-pearl transition hover:border-brand-gold hover:text-brand-gold"
+					>
+						<IconFacebook size="18" title="Facebook" />
+						<span>Facebook</span>
+					</a>
+					<a
+						href={instagramUrl}
+						target={PUBLIC_INSTAGRAM_URL ? "_blank" : undefined}
+						rel={PUBLIC_INSTAGRAM_URL ? "noopener" : undefined}
+						class="inline-flex items-center gap-2 rounded-full border border-brand-pearl/20 px-4 py-2 font-lato text-xs font-bold uppercase tracking-[0.1em] text-brand-pearl transition hover:border-brand-gold hover:text-brand-gold"
+					>
+						<IconInstagram size="18" title="Instagram" />
+						<span>Instagram</span>
+					</a>
+				</nav>
 			</div>
-			
-			<div id="rrss" class="text-[0.75rem] sm:text-lg mt-6 sm:mt-0 flex flex-col justify-center items-center sm:items-end gap-y-2">
-				<Link href={PUBLIC_FACEBOOK_URL} class="text-brand-black hover:text-brand-red dark:text-brand-pearl duration-300 flex flex-row sm:flex-row-reverse gap-x-2">
-					<>
-						<IconFacebook size="24" title="Facebook"/>
-						<span>CofradiaSepulcroyDoloresMotril</span>
-					</>
-				</Link>
-					
-				<Link href={PUBLIC_INSTAGRAM_URL} class="text-brand-black hover:text-brand-red dark:text-brand-pearl duration-300 flex flex-row sm:flex-row-reverse gap-x-2">
-					<>
-						<IconInstagram size="24" title="Instagram"/>
-						<span>@cofradiasepulcroydoloresmotril</span>
-					</>
-				</Link>
-					
-				<Link href={`mailto:${PUBLIC_EMAIL}`} class="text-brand-black hover:text-brand-red dark:text-brand-pearl duration-300 flex flex-row sm:flex-row-reverse gap-x-2">
-					<>	
-						<IconEmail size="24" title="Email" class="group-hover:text-brand-red"/>
-						<span>{PUBLIC_EMAIL}</span>
-					</>
-				</Link>
+
+			<div>
+				<p class={caption}>{translations.footer.contact}</p>
+				<dl class="mt-5 space-y-5 font-lato">
+					<div>
+						<dt class="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.12em] text-brand-pearl/55"><IconMap size="15" /> {translations.footer.domicile}</dt>
+						<dd class="mt-1 pl-[1.35rem] text-sm leading-6 text-brand-pearl/80"><address class="not-italic">Calle Comedias, 14, Motril, Granada, España</address></dd>
+					</div>
+					<div>
+						<dt class="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.12em] text-brand-pearl/55"><IconEmail size="15" /> {translations.footer.officialEmail}</dt>
+						<dd class="mt-1 pl-[1.35rem] text-sm text-brand-pearl/80"><a class="break-all transition hover:text-brand-gold" href={`mailto:${email}`}>{email}</a></dd>
+					</div>
+					<div>
+						<dt class="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.12em] text-brand-pearl/55"><IconEmail size="15" /> {translations.footer.additionalEmail}</dt>
+						<dd class="mt-1 pl-[1.35rem] break-all text-sm text-brand-pearl/80"><a class="transition hover:text-brand-gold" href={`mailto:${additionalEmail}`}>{additionalEmail}</a></dd>
+					</div>
+				</dl>
+			</div>
+
+			<div>
+				<p class={caption}>{translations.footer.entity}</p>
+				<dl class="mt-5 space-y-5 font-lato">
+					<div>
+						<dt class="font-lato text-xs uppercase tracking-[0.1em] text-brand-pearl/55">{translations.footer.registeredName}</dt>
+						<dd class="mt-1 text-sm leading-6 text-brand-pearl/80">{translations.brand.full} Motril</dd>
+					</div>
+					<div>
+						<dt class="text-xs uppercase tracking-[0.1em] text-brand-pearl/55">{translations.footer.entityType}</dt>
+						<dd class="mt-1 text-sm text-brand-pearl/80">{translations.footer.entityTypeValue}</dd>
+					</div>
+					<div>
+						<dt class="text-xs uppercase tracking-[0.1em] text-brand-pearl/55">CIF</dt>
+						<dd class="mt-1 text-sm text-brand-pearl/80">G18252254</dd>
+					</div>
+				</dl>
+				<p class="mt-5 font-lato text-sm text-brand-pearl/80">
+					{translations.footer.officialSite}: <a class="break-all transition hover:text-brand-gold" href="https://sepulcroydoloresmotril.es">sepulcroydoloresmotril.es</a>
+				</p>
+				<p class="mt-5 border-t border-brand-pearl/15 pt-4 font-lato text-[0.65rem] uppercase leading-relaxed tracking-[0.12em] text-brand-pearl/55">
+					{translations.footer.verified}
+				</p>
 			</div>
 		</div>
-		<hr class="my-4 mt-6 border-brand-black/20 dark:border-brand-pearl/40 sm:mx-auto lg:my-4 lg:mt-4" />
-		<div class="sm:flex sm:items-center sm:justify-between">
-			<span class="text-sm text-brand-black/70 dark:text-brand-pearl/70 sm:text-center">
-				© 2025 Cofradía del Santo Sepulcro y Nuestra Señora de los Dolores
-			</span>
-			<span class="text-sm text-brand-black/70 dark:text-brand-pearl/70 sm:text-center">
-				Motril - Granada
-			</span>
+
+		<div class="mt-10 flex flex-col gap-2 border-t border-brand-pearl/15 pt-6 font-lato text-[0.65rem] uppercase tracking-[0.14em] text-brand-pearl/45 sm:flex-row sm:items-center sm:justify-between">
+			<span>© {currentYear} {translations.brand.full}</span>
+			<span>Motril · Granada</span>
 		</div>
 	</div>
 </footer>

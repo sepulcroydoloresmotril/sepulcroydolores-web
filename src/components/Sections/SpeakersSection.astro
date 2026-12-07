@@ -1,22 +1,25 @@
 ---
 import SectionTitle from "../SectionTitle.astro";
 import Speaker from "../Speaker.astro";
-import SPEAKERS from "../../constants/speakers.js"
+import { getTranslations, type Locale } from "../../lib/i18n";
+
+const { locale = "es" as Locale } = Astro.props;
+const translations = getTranslations(locale);
+const speakers = translations.conferences.speakers.items;
 ---
 
 <section id="speakers" class="max-w-7xl mx-5 xl:mx-auto my-24 mt-12 xl:px-6 [1025px]:px-0">
-    <SectionTitle>Ponentes</SectionTitle>
+    <SectionTitle>{translations.conferences.speakers.title}</SectionTitle>
     <p
         class="max-w-xl mx-auto text-xl text-brand-black/70 dark:text-brand-pearl/80 text-center [text-wrap:pretty] mt-0"
     >
-        Personas relevantes y profesionales en la religiosidad popular, el arte
-        y la historia
+        {translations.conferences.speakers.description}
     </p>
     <div
         class="grid grid-cols-1 my-16 sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-8"
     >
         {
-            SPEAKERS.map((speaker, id) => (
+            speakers.map((speaker, id) => (
                 <Speaker key={`spk-${id}`} {...speaker} id={id} />
             ))
         }
