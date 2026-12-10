@@ -1,0 +1,37 @@
+---
+import ContentPage from "../../../../../components/page/ContentPage.astro";
+import ProseSection from "../../../../../components/page/ProseSection.astro";
+import ImageGallery from "../../../../../components/page/ImageGallery.astro";
+import { getLocale, getTranslations, localizedPath, type Locale } from "../../../../../lib/i18n";
+
+const locale: Locale = Astro.props.locale ?? getLocale(Astro.url.pathname);
+const t = getTranslations(locale).historia;
+const page = t.yacente;
+const confHref = localizedPath("/cofradia/historia/aniversarios/lxxv-cristo-yacente/conferencias-2024", locale);
+---
+
+<ContentPage
+	title={page.title}
+	metaTitle={page.meta.title}
+	description={page.meta.description}
+	keywords={page.meta.keywords}
+	path="/cofradia/historia/aniversarios/lxxv-cristo-yacente"
+	locale={locale}
+	eyebrow={page.eyebrow}
+	lead={page.lead}
+	heroImage="primeraSalidaYacente1948"
+	image="yacenteUrna2009"
+>
+	<ProseSection id="que-se-conmemoraba" title={page.meaning.title} paragraphs={page.meaning.paragraphs} />
+	<ImageGallery images={["primeraSalidaYacente1948", "yacenteAntiguo1"]} locale={locale} />
+
+	<ProseSection id="actos-2023" title={page.actos2023.title} paragraphs={page.actos2023.paragraphs} />
+
+	<ProseSection id="conferencias" title={page.cierre.title} paragraphs={page.cierre.paragraphs}>
+		<ul>
+			{page.cierre.items.map((item) => <li>{item}</li>)}
+		</ul>
+		<p><a href={confHref}>{page.cierre.link}</a></p>
+	</ProseSection>
+
+</ContentPage>

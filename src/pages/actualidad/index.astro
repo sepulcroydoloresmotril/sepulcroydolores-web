@@ -1,0 +1,68 @@
+---
+import ContentPage from "../../components/page/ContentPage.astro";
+import CardGrid from "../../components/page/CardGrid.astro";
+import ProseSection from "../../components/page/ProseSection.astro";
+import EventList from "./_EventList.astro";
+import { getUpcomingEvents } from "../../data/agenda";
+import { getLatestNews } from "../../data/news";
+import { getLocale, getTranslations, localizedPath, type Locale } from "../../lib/i18n";
+
+const locale: Locale = Astro.props.locale ?? getLocale(Astro.url.pathname);
+const translations = getTranslations(locale);
+const t = translations.actualidad;
+const labels = translations.nav.labels;
+const intl = locale === "en" ? "en-GB" : "es-ES";
+
+const upcoming = getUpcomingEvents(3);
+const latest = getLatestNews(3);
+const linkClass = "font-lato text-xs font-bold uppercase tracking-[0.16em] text-brand-accent";
+---
+
+<ContentPage
+	title={labels.actualidad}
+	metaTitle={t.index.meta.title}
+	description={t.index.meta.description}
+	keywords={t.index.meta.keywords}
+	path="/actualidad"
+	locale={locale}
+	eyebrow={t.index.eyebrow}
+	lead={t.index.lead}
+	heroImage="pasoSepulcro2006"
+	image="pasoSepulcro2006"
+>
+	<CardGrid
+		locale={locale}
+		columns={2}
+		items={[
+			{ title: labels.noticias, summary: t.index.cards.noticias, href: "/actualidad/noticias", image: "cartel2026Presentacion" },
+			{ title: labels.agenda, summary: t.index.cards.agenda, href: "/actualidad/agenda", image: "viaCrucis2026Calle" },
+			{ title: labels.publicaciones, summary: t.index.cards.publicaciones, href: "/actualidad/publicaciones", image: "revistaAlmeria1912" },
+			{ title: labels.galeria, summary: t.index.cards.galeria, href: "/actualidad/galeria", image: "pasoVirgen2006" },
+		]}
+	/>
+
+	<ProseSection id="proximos" title={t.index.upcomingTitle}>
+		{upcoming.length > 0 ? <EventList events={upcoming} locale={locale} /> : <p>{t.index.upcomingEmpty}</p>}
+		<p><a class={linkClass} href={localizedPath("/actualidad/agenda", locale)}>{t.index.agendaLink} →</a></p>
+	</ProseSection>
+
+	<ProseSection id="noticias" title={t.index.latestTitle}>
+		{
+			latest.length > 0 ? (
+				<CardGrid
+					locale={locale}
+					items={latest.map((item) => ({
+						title: item.title[locale],
+						summary: item.summary[locale],
+						href: `/actualidad/noticias/${item.slug}`,
+						image: item.image,
+						eyebrow: `${new Date(item.date).toLocaleDateString(intl, { dateStyle: "long", timeZone: "UTC" })} · ${t.categories[item.category]}`,
+					}))}
+				/>
+			) : (
+				<p>{t.index.latestEmpty}</p>
+			)
+		}
+		<p><a class={linkClass} href={localizedPath("/actualidad/noticias", locale)}>{t.index.newsLink} →</a></p>
+	</ProseSection>
+</ContentPage>

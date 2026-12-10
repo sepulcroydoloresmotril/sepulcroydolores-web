@@ -1,116 +1,138 @@
 ---
+import { branding } from "../data/siteImages";
 import IconFacebook from "./icons/IconFacebook.astro";
 import IconInstagram from "./icons/IconInstagram.astro";
 import IconMap from "./icons/IconMap.astro";
 import IconEmail from "./icons/IconEmail.astro";
-import { getLocale, getTranslations, type Locale } from "../lib/i18n";
+import { ctaPaths, legalPaths } from "../data/navigation";
+import { filterLxxv } from "../lib/lxxv";
+import { getLocale, getTranslations, localizedPath, type Locale } from "../lib/i18n";
 
 const {
-	PUBLIC_SITE_URL,
 	PUBLIC_FACEBOOK_URL,
 	PUBLIC_INSTAGRAM_URL,
+	PUBLIC_FACEBOOK_JOVEN_URL,
+	PUBLIC_INSTAGRAM_JOVEN_URL,
 } = import.meta.env;
 const { locale: requestedLocale } = Astro.props;
 const locale: Locale = requestedLocale ?? getLocale(Astro.url.pathname);
 const translations = getTranslations(locale);
 
 const currentYear = new Date().getFullYear();
-const siteUrl = PUBLIC_SITE_URL || "/";
-const email = "admin@sepulcroydoloresmotril.es";
-const additionalEmail = "cofradiasepulcroydoloresmotril@gmail.com";
-const facebookUrl = PUBLIC_FACEBOOK_URL || "/links";
-const instagramUrl = PUBLIC_INSTAGRAM_URL || "/links";
-const caption = "font-lato text-[0.65rem] font-bold uppercase tracking-[0.18em] text-brand-gold";
+const email = "secretaria@sepulcroydoloresmotril.es";
+// Redes de la cofradía y del Grupo Joven. Sin URL en el entorno, enlazan a /links.
+const socialGroups = [
+	{ label: translations.footer.socialNetworks, caption: translations.nav.labels.cofradia, facebook: PUBLIC_FACEBOOK_URL, instagram: PUBLIC_INSTAGRAM_URL },
+	{ label: translations.footer.youthNetworks, caption: translations.nav.labels.grupoJoven, facebook: PUBLIC_FACEBOOK_JOVEN_URL, instagram: PUBLIC_INSTAGRAM_JOVEN_URL },
+].map((group) => ({
+	...group,
+	links: [
+		{ name: "Facebook", url: group.facebook, Icon: IconFacebook },
+		{ name: "Instagram", url: group.instagram, Icon: IconInstagram },
+	],
+}));
+const homeHref = localizedPath("/", locale);
+const quickLinks = [
+	{ label: translations.nav.cta.join, href: localizedPath(ctaPaths.join, locale) },
+	{ label: translations.nav.cta.collaborate, href: localizedPath(ctaPaths.collaborate, locale) },
+	{ label: translations.nav.cta.agenda, href: localizedPath(ctaPaths.agenda, locale) },
+	{ label: translations.nav.cta.contact, href: localizedPath(ctaPaths.contact, locale) },
+];
+// Añade `url` cuando se confirme la dirección oficial de cada entidad; sin url se muestra solo el texto.
+// Las Escuelas del Ave María se vinculan a las becas del LXXV: solo con la variable activa.
+const interestLinks: { label: string; url?: string; lxxv?: boolean }[] = [
+	{ label: translations.footer.interest.parroquia },
+	{ label: translations.footer.interest.arzobispado },
+	{ label: translations.footer.interest.agrupacion },
+	{ label: translations.footer.interest.jesusAbandonado, lxxv: true },
+	{ label: translations.footer.interest.avemaria, lxxv: true },
+];
+const legalLinks = legalPaths.map((item) => ({ label: translations.nav.labels[item.key], href: localizedPath(item.href, locale) }));
+const linkClass = "transition hover:text-brand-accent focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent";
+const caption = "font-garamond text-xl leading-tight text-brand-pearl";
+const listClass = "mt-5 space-y-3 font-lato text-sm text-brand-pearl/75";
 ---
 
-<footer class="border-t border-brand-gold/25 bg-brand-black text-brand-pearl">
-	<div class="mx-auto w-full max-w-7xl px-6 py-12 lg:px-8 lg:py-16">
-		<div class="grid grid-cols-1 gap-10 sm:grid-cols-2 min-[720px]:grid-cols-[1.1fr_0.95fr_1.25fr]">
-			<div class="flex flex-col items-start gap-6">
-				<a href={siteUrl} class="inline-flex items-center gap-3">
-					<picture class="block w-14 shrink-0 sm:w-16">
-						<source srcset="/img/escudo_blanco_nombre.webp" type="image/webp" />
+<footer class="surface-dark border-t border-white/10 bg-brand-black text-brand-pearl">
+	<div class="mx-auto w-full max-w-7xl px-6 pb-8 pt-14 lg:px-8 lg:pt-20">
+		<div class="grid grid-cols-1 gap-12 sm:grid-cols-2 lg:grid-cols-[1.35fr_1.15fr_max-content_1fr_0.8fr] lg:gap-10">
+			<div class="flex flex-col items-center gap-6 text-center sm:col-span-2 lg:col-span-1">
+				<a href={homeHref} aria-label={translations.brand.full} class="block w-28 shrink-0 transition-opacity hover:opacity-80 sm:w-32">
+					<picture>
+						<source srcset={branding.contorno.src} type="image/webp" />
 						<img
-							src="/img/escudo_blanco_nombre.png"
+							src={branding.contorno.src}
 							alt={translations.footer.shieldAlt}
 							class="aspect-square w-full object-contain"
 						/>
 					</picture>
-					<span class="flex flex-col font-garamond uppercase leading-tight text-brand-pearl">
-						<span class="text-sm tracking-[0.05em]">{translations.brand.line1}</span>
-						<span class="text-sm tracking-[0.05em]">{translations.brand.line2}</span>
-					</span>
 				</a>
-				<p class="max-w-sm font-lato text-sm leading-6 text-brand-pearl/65">
-					{translations.footer.tagline}
-				</p>
 
-				<nav aria-label={translations.footer.socialNetworks} class="flex flex-wrap gap-3">
-					<a
-						href={facebookUrl}
-						target={PUBLIC_FACEBOOK_URL ? "_blank" : undefined}
-						rel={PUBLIC_FACEBOOK_URL ? "noopener" : undefined}
-						class="inline-flex items-center gap-2 rounded-full border border-brand-pearl/20 px-4 py-2 font-lato text-xs font-bold uppercase tracking-[0.1em] text-brand-pearl transition hover:border-brand-gold hover:text-brand-gold"
-					>
-						<IconFacebook size="18" title="Facebook" />
-						<span>Facebook</span>
-					</a>
-					<a
-						href={instagramUrl}
-						target={PUBLIC_INSTAGRAM_URL ? "_blank" : undefined}
-						rel={PUBLIC_INSTAGRAM_URL ? "noopener" : undefined}
-						class="inline-flex items-center gap-2 rounded-full border border-brand-pearl/20 px-4 py-2 font-lato text-xs font-bold uppercase tracking-[0.1em] text-brand-pearl transition hover:border-brand-gold hover:text-brand-gold"
-					>
-						<IconInstagram size="18" title="Instagram" />
-						<span>Instagram</span>
-					</a>
-				</nav>
+				<div class="flex items-start justify-center divide-x divide-white/10">
+					{socialGroups.map((group) => (
+						<nav aria-label={group.label} class="flex flex-col items-center gap-3 px-6">
+							<p class="font-lato text-[0.65rem] font-bold uppercase tracking-[0.16em] text-brand-pearl/55">{group.caption}</p>
+							<div class="flex gap-2.5">
+								{group.links.map(({ name, url, Icon }) => (
+									<a
+										href={url || localizedPath("/links", locale)}
+										target={url ? "_blank" : undefined}
+										rel={url ? "noopener" : undefined}
+										aria-label={`${name} · ${group.caption}`}
+										class="inline-flex h-11 w-11 items-center justify-center text-brand-pearl/85 transition hover:text-brand-accent focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent"
+									>
+										<Icon size="18" title={name} />
+									</a>
+								))}
+							</div>
+						</nav>
+					))}
+				</div>
 			</div>
 
 			<div>
 				<p class={caption}>{translations.footer.contact}</p>
 				<dl class="mt-5 space-y-5 font-lato">
 					<div>
-						<dt class="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.12em] text-brand-pearl/55"><IconMap size="15" /> {translations.footer.domicile}</dt>
-						<dd class="mt-1 pl-[1.35rem] text-sm leading-6 text-brand-pearl/80"><address class="not-italic">Calle Comedias, 14, Motril, Granada, España</address></dd>
+						<dt class="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.12em] text-brand-pearl/60"><IconMap size="15" /> {translations.footer.domicile}</dt>
+						<dd class="mt-1.5 text-sm leading-6 text-brand-pearl/80"><address class="not-italic">Calle Comedias, 14, Motril, Granada, España</address></dd>
 					</div>
 					<div>
-						<dt class="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.12em] text-brand-pearl/55"><IconEmail size="15" /> {translations.footer.officialEmail}</dt>
-						<dd class="mt-1 pl-[1.35rem] text-sm text-brand-pearl/80"><a class="break-all transition hover:text-brand-gold" href={`mailto:${email}`}>{email}</a></dd>
-					</div>
-					<div>
-						<dt class="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.12em] text-brand-pearl/55"><IconEmail size="15" /> {translations.footer.additionalEmail}</dt>
-						<dd class="mt-1 pl-[1.35rem] break-all text-sm text-brand-pearl/80"><a class="transition hover:text-brand-gold" href={`mailto:${additionalEmail}`}>{additionalEmail}</a></dd>
+						<dt class="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.12em] text-brand-pearl/60"><IconEmail size="15" /> {translations.footer.officialEmail}</dt>
+						<dd class="mt-1.5 text-sm text-brand-pearl/80"><a class={`${linkClass} break-all`} href={`mailto:${email}`}>{email}</a></dd>
 					</div>
 				</dl>
 			</div>
 
-			<div>
-				<p class={caption}>{translations.footer.entity}</p>
-				<dl class="mt-5 space-y-5 font-lato">
-					<div>
-						<dt class="font-lato text-xs uppercase tracking-[0.1em] text-brand-pearl/55">{translations.footer.registeredName}</dt>
-						<dd class="mt-1 text-sm leading-6 text-brand-pearl/80">{translations.brand.full} Motril</dd>
-					</div>
-					<div>
-						<dt class="text-xs uppercase tracking-[0.1em] text-brand-pearl/55">{translations.footer.entityType}</dt>
-						<dd class="mt-1 text-sm text-brand-pearl/80">{translations.footer.entityTypeValue}</dd>
-					</div>
-					<div>
-						<dt class="text-xs uppercase tracking-[0.1em] text-brand-pearl/55">CIF</dt>
-						<dd class="mt-1 text-sm text-brand-pearl/80">G18252254</dd>
-					</div>
-				</dl>
-				<p class="mt-5 font-lato text-sm text-brand-pearl/80">
-					{translations.footer.officialSite}: <a class="break-all transition hover:text-brand-gold" href="https://sepulcroydoloresmotril.es">sepulcroydoloresmotril.es</a>
-				</p>
-				<p class="mt-5 border-t border-brand-pearl/15 pt-4 font-lato text-[0.65rem] uppercase leading-relaxed tracking-[0.12em] text-brand-pearl/55">
-					{translations.footer.verified}
-				</p>
-			</div>
+			<nav aria-label={translations.footer.quickAccess}>
+				<p class={caption}>{translations.footer.quickAccess}</p>
+				<ul class={`${listClass} flex flex-col !space-y-0 gap-3`}>
+					{[...quickLinks.slice(1), quickLinks[0]].map((link) => link === quickLinks[0] ? (
+						<li class="pt-2">
+							<a class="inline-flex h-10 items-center whitespace-nowrap rounded-full bg-brand-red px-5 font-lato text-xs font-bold uppercase tracking-[0.12em] text-brand-pearl transition hover:bg-[#7d1518] focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent focus-visible:ring-offset-2 focus-visible:ring-offset-brand-black" href={link.href}>{link.label}</a>
+						</li>
+					) : (
+						<li><a class={linkClass} href={link.href}>{link.label}</a></li>
+					))}
+				</ul>
+			</nav>
+			<nav aria-label={translations.footer.interestLinks}>
+				<p class={caption}>{translations.footer.interestLinks}</p>
+				<ul class={listClass}>
+					{filterLxxv(interestLinks).map((link) => (
+						<li>{link.url ? <a class={linkClass} href={link.url} target="_blank" rel="noopener">{link.label}</a> : <span>{link.label}</span>}</li>
+					))}
+				</ul>
+			</nav>
+			<nav aria-label={translations.footer.legalNav}>
+				<p class={caption}>{translations.footer.legal}</p>
+				<ul class={listClass}>
+					{legalLinks.map((link) => <li><a class={linkClass} href={link.href}>{link.label}</a></li>)}
+				</ul>
+			</nav>
 		</div>
 
-		<div class="mt-10 flex flex-col gap-2 border-t border-brand-pearl/15 pt-6 font-lato text-[0.65rem] uppercase tracking-[0.14em] text-brand-pearl/45 sm:flex-row sm:items-center sm:justify-between">
+		<div class="mt-14 flex flex-col gap-2 border-t border-white/10 pt-6 font-lato text-[0.65rem] uppercase tracking-[0.14em] text-brand-pearl/60 sm:flex-row sm:items-center sm:justify-between">
 			<span>© {currentYear} {translations.brand.full}</span>
 			<span>Motril · Granada</span>
 		</div>

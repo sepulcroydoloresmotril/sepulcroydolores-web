@@ -1,0 +1,60 @@
+---
+interface Props {
+	title?: string;
+	/** Párrafos (texto plano). También puedes usar el slot para HTML propio. */
+	paragraphs?: string[];
+	/** Ancla (id) de la sección. */
+	id?: string;
+	/** Nivel del encabezado (por defecto 2). */
+	level?: 2 | 3;
+	class?: string;
+}
+
+const { title, paragraphs = [], id, level = 2, class: className = "" } = Astro.props;
+const Heading = `h${level}` as "h2" | "h3";
+const headingId = id && title ? `${id}-title` : undefined;
+---
+
+<section id={id} aria-labelledby={headingId} class:list={["prose-section max-w-3xl", className]}>
+	{
+		title && (
+			<Heading
+				id={headingId}
+				class:list={[
+					"font-garamond font-semibold text-brand-black dark:text-brand-pearl",
+					level === 2 ? "!normal-case !text-3xl sm:!text-4xl !leading-tight" : "!normal-case !text-2xl !leading-tight",
+				]}
+			>
+				{title}
+			</Heading>
+		)
+	}
+	<div class:list={["space-y-5 font-lato text-base leading-8 text-brand-black/80 dark:text-brand-pearl/80 sm:text-lg sm:leading-8", { "mt-5": title }]}>
+		{paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+		<slot />
+	</div>
+</section>
+
+<style is:global>
+	.prose-section a {
+		color: #991b1e;
+		text-decoration: underline;
+		text-underline-offset: 3px;
+	}
+	html.dark .prose-section a {
+		color: rgb(var(--brand-accent));
+	}
+	/* Solo listas de texto: las rejillas de tarjetas (ul.grid) no llevan viñetas ni separación. */
+	.prose-section ul:not(.grid) {
+		list-style: disc;
+		padding-left: 1.25rem;
+	}
+	.prose-section ol {
+		list-style: decimal;
+		padding-left: 1.25rem;
+	}
+	.prose-section ul:not(.grid) > li + li,
+	.prose-section ol > li + li {
+		margin-top: 0.4rem;
+	}
+</style>

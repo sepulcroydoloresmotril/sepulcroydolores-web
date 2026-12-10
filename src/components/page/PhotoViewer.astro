@@ -1,0 +1,262 @@
+---
+import { getTranslations, type Locale } from "../../lib/i18n";
+interface Props { locale: Locale; count?: number; }
+const { locale, count = 1 } = Astro.props;
+const t = getTranslations(locale).actualidad.galeria;
+---
+			<dialog class="album-viewer" aria-label={t.viewerLabel} data-photo-of={t.photoOf}>
+				<div class="viewer-frame">
+					<button type="button" class="viewer-btn viewer-close" data-close aria-label={t.closeViewer}>
+						<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg>
+					</button>
+					<figure class="viewer-figure">
+						<div class="viewer-stage">
+							<img class="viewer-img" alt="" />
+						</div>
+						<figcaption class="viewer-caption font-lato">
+							<span aria-hidden="true" class="viewer-rule"></span>
+							<span class="min-w-0">
+								<span class="viewer-text"></span>
+								<span class="viewer-credit"></span>
+							</span>
+							<span class="viewer-count tabular" aria-live="polite"></span>
+						</figcaption>
+					</figure>
+					{count > 1 && (
+						<>
+							<button type="button" class="viewer-btn viewer-nav viewer-prev" data-step="-1" aria-label={t.previousPhoto}>
+								<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
+							</button>
+							<button type="button" class="viewer-btn viewer-nav viewer-next" data-step="1" aria-label={t.nextPhoto}>
+								<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg>
+							</button>
+						</>
+					)}
+				</div>
+			</dialog>
+<style>
+	/* Visor */
+	.album-viewer {
+		width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0;
+		border: 0; background: #0e0e0e; color: #f4f2ef;
+	}
+	.album-viewer::backdrop { background: rgb(0 0 0 / 0.7); }
+	.album-viewer[open] { display: block; }
+	.viewer-frame { position: relative; height: 100%; display: flex; align-items: center; justify-content: center; padding: 3.5rem 1rem 1rem; }
+	@media (min-width: 768px) { .viewer-frame { padding: 3.5rem 5.5rem 1.5rem; } }
+	.viewer-figure { margin: 0; display: flex; flex-direction: column; align-items: center; width: 100%; height: 100%; }
+	.viewer-stage { flex: 1 1 auto; min-height: 0; width: 100%; display: flex; align-items: center; justify-content: center; }
+	.viewer-img { max-width: 100%; max-height: 100%; object-fit: contain; user-select: none; }
+	.viewer-caption { flex: none; width: 100%; max-width: 62rem; margin-top: 1rem; display: flex; align-items: flex-start; gap: 0.75rem; }
+	.viewer-rule { flex: none; width: 2rem; height: 1px; margin-top: 0.75rem; background: #f56a66; }
+	.viewer-text { display: block; font-size: 0.875rem; line-height: 1.5rem; color: rgb(244 242 239 / 0.85); }
+	.viewer-credit { display: block; margin-top: 0.3rem; font-size: 0.7rem; line-height: 1.1rem; text-transform: uppercase; letter-spacing: 0.16em; color: rgb(244 242 239 / 0.55); }
+	.viewer-count { flex: none; margin-left: auto; padding-left: 1rem; font-size: 0.75rem; letter-spacing: 0.12em; color: rgb(244 242 239 / 0.6); }
+
+	.viewer-btn {
+		position: absolute; z-index: 2; display: inline-flex; align-items: center; justify-content: center;
+		width: 2.75rem; height: 2.75rem; border: 1px solid rgb(244 242 239 / 0.25); background: rgb(20 20 20 / 0.6);
+		color: #f4f2ef; cursor: pointer; transition: border-color 0.2s, color 0.2s;
+	}
+	.viewer-btn:hover { border-color: #f56a66; color: #f56a66; }
+	.viewer-btn:focus-visible { outline: 2px solid #f56a66; outline-offset: 2px; }
+	.viewer-btn svg { width: 1.25rem; height: 1.25rem; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+	.viewer-close { top: 0.5rem; right: 0.5rem; }
+	.viewer-nav { top: 50%; transform: translateY(-50%); }
+	.viewer-prev { left: 0.5rem; }
+	.viewer-next { right: 0.5rem; }
+	@media (min-width: 768px) {
+		.viewer-close { top: 1rem; right: 1rem; }
+		.viewer-prev { left: 1.25rem; }
+		.viewer-next { right: 1.25rem; }
+	}
+	/* En móvil las flechas bajan junto al pie para no tapar la foto. */
+	@media (max-width: 767px) {
+		.viewer-frame { padding-bottom: 4.5rem; }
+		.viewer-nav { top: auto; bottom: 0.75rem; transform: none; }
+		.viewer-prev { left: 1rem; }
+		.viewer-next { left: 4.25rem; right: auto; }
+	}
+	@media (prefers-reduced-motion: no-preference) {
+		.album-viewer[open] { animation: viewer-in 0.25s ease-out; }
+		.viewer-img.is-entering { animation: viewer-img-in 200ms var(--ease-out-expo); }
+		/* Al pasar de foto, la nueva entra por el lado del paso. */
+		.viewer-img.is-entering[data-dir="next"] { animation: viewer-img-next 240ms var(--ease-out-expo); }
+		.viewer-img.is-entering[data-dir="prev"] { animation: viewer-img-prev 240ms var(--ease-out-expo); }
+	}
+	/* Cierre: el visor y el fondo oscuro se funden a la vez, con curva suave (sin corte). */
+	@media (prefers-reduced-motion: no-preference) {
+		.album-viewer.is-closing,
+		.album-viewer.is-closing::backdrop { animation: viewer-out 350ms ease-in-out forwards; }
+	}
+	.album-viewer.is-closing { pointer-events: none; }
+	@keyframes viewer-in { from { opacity: 0; } }
+	@keyframes viewer-out { to { opacity: 0; } }
+	@keyframes viewer-img-in { from { opacity: 0.25; } }
+	@keyframes viewer-img-next { from { opacity: 0.25; transform: translateX(3%); } }
+	@keyframes viewer-img-prev { from { opacity: 0.25; transform: translateX(-3%); } }
+	:global(html.viewer-open) { overflow: hidden; padding-right: var(--scrollbar-gap, 0px); }
+	:global(html.viewer-open #header-nav) { width: calc(100% - var(--scrollbar-gap, 0px)); }
+</style>
+<script>
+	import { onPage } from "../../scripts/onPage";
+
+	// Visor de cada álbum: se prepara en cada visita (ClientRouter).
+	onPage("photo-viewer", (signal) => {
+		for (const gallery of document.querySelectorAll<HTMLElement>("[data-photo-gallery]")) {
+			const dialog = gallery.querySelector<HTMLDialogElement>(".album-viewer");
+			const thumbs = [...gallery.querySelectorAll<HTMLAnchorElement>(".album-thumb")];
+			if (!dialog || thumbs.length === 0 || typeof dialog.showModal !== "function") continue;
+
+			const img = dialog.querySelector<HTMLImageElement>(".viewer-img")!;
+			const text = dialog.querySelector<HTMLElement>(".viewer-text")!;
+			const credit = dialog.querySelector<HTMLElement>(".viewer-credit")!;
+			const count = dialog.querySelector<HTMLElement>(".viewer-count")!;
+			const pattern = dialog.dataset.photoOf ?? "{n} / {total}";
+			signal.addEventListener("abort", () => {
+				if (dialog.open) dialog.close();
+				document.documentElement.classList.remove("viewer-open");
+			}, { once: true });
+			let current = 0;
+			let opener: HTMLElement | null = null;
+
+			const preload = (i: number) => {
+				const thumb = thumbs[(i + thumbs.length) % thumbs.length];
+				if (thumb?.dataset.large) new Image().src = thumb.dataset.large;
+			};
+
+			const show = (i: number, animate = true, dir?: "next" | "prev") => {
+				current = (i + thumbs.length) % thumbs.length;
+				const data = thumbs[current].dataset;
+				const src = data.large ?? "";
+				img.classList.remove("is-entering");
+				// Dirección del paso: la foto entra por ese lado (ver CSS).
+				if (dir) img.dataset.dir = dir;
+				else delete img.dataset.dir;
+				img.src = src;
+				img.alt = data.alt ?? "";
+				// El fundido empieza cuando la foto ya está lista, y solo si sigue siendo la actual.
+				if (animate) {
+					img.decode().then(() => {
+						if (img.getAttribute("src") !== src) return;
+						void img.offsetWidth;
+						img.classList.add("is-entering");
+					}).catch(() => {});
+				}
+				text.textContent = data.caption ?? "";
+				text.hidden = !data.caption;
+				credit.textContent = data.credit ?? "";
+				credit.hidden = !data.credit;
+				count.textContent = thumbs.length > 1 ? pattern.replace("{n}", String(current + 1)).replace("{total}", String(thumbs.length)) : "";
+				preload(current + 1);
+				preload(current - 1);
+			};
+
+			// Nombre compartido: la miniatura crece hasta la foto del visor (View Transitions).
+			const setShared = (el: HTMLElement | null, on: boolean) => {
+				if (!el) return;
+				if (on) {
+					el.style.setProperty("view-transition-name", "viewer-photo");
+					el.style.setProperty("view-transition-class", "vt-foto");
+				} else {
+					el.style.removeProperty("view-transition-name");
+					el.style.removeProperty("view-transition-class");
+				}
+			};
+			// Bloquea el scroll y deja el hueco de la barra (Chrome no respeta scrollbar-gutter
+			// con barras de estilo propio): la página no se desplaza en horizontal.
+			const lockScroll = () => {
+				const root = document.documentElement;
+				root.style.setProperty("--scrollbar-gap", `${window.innerWidth - root.clientWidth}px`);
+				root.classList.add("viewer-open");
+			};
+			const openViewer = (i: number) => {
+				show(i);
+				lockScroll();
+				dialog.showModal();
+			};
+			// Al cerrar, el visor se funde con la página (sin devolver la foto a su miniatura:
+			// tras pasar de foto, la de origen puede no estar detrás).
+			const closeViewer = () => {
+				if (!dialog.open || dialog.classList.contains("is-closing")) return;
+				if (matchMedia("(prefers-reduced-motion: reduce)").matches) return dialog.close();
+				dialog.classList.add("is-closing");
+				// Igual que la duración de viewer-out en el CSS.
+				setTimeout(() => dialog.close(), 350);
+			};
+
+			thumbs.forEach((thumb, i) =>
+				thumb.addEventListener("click", (event) => {
+					if (event.metaKey || event.ctrlKey || event.shiftKey || event.button !== 0) return;
+					event.preventDefault();
+					opener = thumb;
+					const from = thumb.querySelector("img");
+					const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+					if (!document.startViewTransition || !from || reduce) return openViewer(i);
+					setShared(from, true);
+					document.documentElement.classList.add("vt-viewer");
+					const transition = document.startViewTransition(async () => {
+						setShared(from, false);
+						show(i, false);
+						setShared(img, true);
+						lockScroll();
+						dialog.showModal();
+						// Espera a la foto grande (como mucho 300 ms) para que el final no salga vacío.
+						await Promise.race([img.decode().catch(() => {}), new Promise((resolve) => setTimeout(resolve, 300))]);
+					});
+					transition.ready.catch(() => {});
+					transition.finished.catch(() => {}).finally(() => {
+						setShared(img, false);
+						document.documentElement.classList.remove("vt-viewer");
+					});
+				}),
+			);
+
+			dialog.addEventListener("close", () => {
+				dialog.classList.remove("is-closing");
+				document.documentElement.classList.remove("viewer-open");
+				img.removeAttribute("src");
+				opener?.focus({ preventScroll: true });
+			});
+
+			dialog.addEventListener("click", (event) => {
+				const target = event.target as HTMLElement;
+				const step = target.closest<HTMLElement>("[data-step]");
+				if (step) {
+					const delta = Number(step.dataset.step);
+					return show(current + delta, true, delta > 0 ? "next" : "prev");
+				}
+				if (target.closest("[data-close]")) return closeViewer();
+				// Pulsar fuera de la foto, del pie y de los botones cierra el visor.
+				if (!target.closest(".viewer-img, .viewer-caption, .viewer-btn")) closeViewer();
+			});
+
+			// Escape: mismo fundido que los botones.
+			dialog.addEventListener("cancel", (event) => {
+				event.preventDefault();
+				closeViewer();
+			});
+
+			dialog.addEventListener("keydown", (event) => {
+				// Con la tecla mantenida, las fotos pasan sin animación (evita el parpadeo).
+				if (event.key === "ArrowRight") show(current + 1, !event.repeat, "next");
+				else if (event.key === "ArrowLeft") show(current - 1, !event.repeat, "prev");
+			});
+
+			// Deslizar con el dedo para pasar de foto.
+			let startX = 0;
+			let startY = 0;
+			dialog.addEventListener("touchstart", (event) => {
+				startX = event.touches[0].clientX;
+				startY = event.touches[0].clientY;
+			}, { passive: true });
+			dialog.addEventListener("touchend", (event) => {
+				const dx = event.changedTouches[0].clientX - startX;
+				const dy = event.changedTouches[0].clientY - startY;
+				if (thumbs.length > 1 && Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) {
+					show(current + (dx < 0 ? 1 : -1), true, dx < 0 ? "next" : "prev");
+				}
+			});
+		}
+	});
+</script>

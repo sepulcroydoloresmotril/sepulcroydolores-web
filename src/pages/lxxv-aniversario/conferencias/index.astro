@@ -1,0 +1,49 @@
+---
+import ContentPage from "../../../components/page/ContentPage.astro";
+import ProseSection from "../../../components/page/ProseSection.astro";
+import Pending from "../../../components/page/Pending.astro";
+import Callout from "../../../components/page/Callout.astro";
+import Figure from "../../../components/page/Figure.astro";
+import { getLocale, getTranslations, localizedPath, type Locale } from "../../../lib/i18n";
+
+const locale: Locale = Astro.props.locale ?? getLocale(Astro.url.pathname);
+const translations = getTranslations(locale);
+const t = translations.lxxv.conferencias;
+const h = "font-garamond font-semibold text-brand-black dark:text-brand-pearl !normal-case !text-2xl !leading-tight";
+---
+
+<ContentPage
+	title={t.title}
+	metaTitle={t.meta.title}
+	description={t.meta.description}
+	keywords={t.meta.keywords}
+	path="/lxxv-aniversario/conferencias"
+	locale={locale}
+	eyebrow={t.eyebrow}
+	lead={t.lead}
+	heroImage="retratoBelluga1762"
+	image="retratoBelluga1762"
+>
+	<Callout variant="note">{translations.lxxv.common.programNote}</Callout>
+	<ol class="list-none space-y-6 p-0">
+		{
+			t.talks.map((talk) => (
+				<li class="max-w-3xl rounded-md border border-line bg-surface p-6">
+					<h2 class={h}>{talk.title}</h2>
+					<p class="mt-3 font-lato leading-7 text-brand-black/80 dark:text-brand-pearl/80">{talk.text}</p>
+					<p class="mt-3 font-lato text-sm text-brand-black/75 dark:text-brand-pearl/75">
+						<strong>{t.labels.speaker}:</strong> {talk.speaker}
+					</p>
+					<p class="mt-2 font-lato text-sm text-brand-black/75 dark:text-brand-pearl/75">
+						<strong>{t.labels.date}:</strong> <Pending locale={locale} inline />
+					</p>
+				</li>
+			))
+		}
+	</ol>
+	<Pending locale={locale} missing={t.pendingMissing} />
+	<Figure image="dibujoCapillaDolores1929" locale={locale} />
+	<ProseSection title={t.antecedentTitle} paragraphs={[t.antecedentText]}>
+		<p><a href={localizedPath("/cofradia/historia/aniversarios", locale)}>{t.antecedentLink}</a></p>
+	</ProseSection>
+</ContentPage>

@@ -1,0 +1,40 @@
+---
+import ContentPage from "../../../../components/page/ContentPage.astro";
+import Figure from "../../../../components/page/Figure.astro";
+import ImageGallery from "../../../../components/page/ImageGallery.astro";
+import ProseSection from "../../../../components/page/ProseSection.astro";
+import { getLocale, getTranslations, localizeHref, type Locale } from "../../../../lib/i18n";
+
+const locale: Locale = Astro.props.locale ?? getLocale(Astro.url.pathname);
+const t = getTranslations(locale).cofradia.sede;
+const page = t.dolores;
+---
+
+<ContentPage
+	title={page.title}
+	metaTitle={`${page.title} | ${t.title}`}
+	description={page.summary}
+	keywords={t.meta.keywords}
+	path="/cofradia/sede-canonica/antigua-capilla-dolores"
+	locale={locale}
+	eyebrow={t.eyebrow}
+	lead={page.summary}
+	heroImage="iglesiaMayorLinterna1930"
+	image="iglesiaMayorLinterna1930"
+>
+	<ProseSection id="capilla" title={page.capilla.title} paragraphs={page.capilla.paragraphs} />
+	<Figure image="dibujoCapillaDolores1929" locale={locale} class="max-w-3xl" />
+	<ProseSection id="interior" title={page.capilla.interior.title} paragraphs={page.capilla.interior.paragraphs} level={3} />
+	<ImageGallery images={["capillaDoloresInterior", "capillaDoloresLienzoMater"]} locale={locale} />
+	<Figure image="capillaDoloresReconstruccion" locale={locale} class="max-w-3xl" />
+	<ProseSection paragraphs={[page.capilla.fin]} />
+	<ImageGallery images={["iglesiaTrasExplosion1938", "crucero1938"]} locale={locale} />
+
+	<ProseSection id="letran" title={page.letran.title} paragraphs={page.letran.paragraphs} />
+	<Figure image="revistaAlmeria1912" locale={locale} class="max-w-3xl" />
+
+	<ProseSection>
+		<p><a href={localizeHref("/cofradia/historia/cardenal-belluga", locale)}>{page.historyLink}</a></p>
+	</ProseSection>
+	<p class="max-w-3xl font-lato text-sm leading-6 text-brand-black/70 dark:text-brand-pearl/60">{page.sources}</p>
+</ContentPage>

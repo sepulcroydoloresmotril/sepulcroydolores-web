@@ -1,76 +1,15 @@
 ---
-import IconCalendar from "./icons/IconCalendar.astro"
-import IconClock from "./icons/IconClock.astro"
-import IconMap from "./icons/IconMap.astro"
-
-const {title, description, author, author_img, date, time, image, location, key} = Astro.props
-
-
+import { Image } from "astro:assets";
+import { conferencePhotos } from "../data/siteImages";
+const { title, description, author, date, time, image, location } = Astro.props;
 ---
-
-
-<article 
-    class='relative  lg:grid lg:grid-cols-4  items-center justify-center w-full p-[1px] transition-all rounded-md  group hover:scale-105'
->
-    <div 
-        id="card-image"
-        class="conference-bg lg:col-span-1 h-96 lg:h-full w-full bg-brand-black/10 dark:bg-brand-pearl/10" 
-    >
-    </div>
-    <div 
-        id="card-content" 
-        class='bg-brand-pearl/80 dark:bg-brand-black/50 flex-1 lg:col-span-3 group-hover:bg-brand-red/15 dark:group-hover:bg-brand-red/40 px-6 py-6 rounded transition bg-gradient-to-r from-brand-black/10 via-transparent to-transparent dark:from-brand-pearl/20 hover:via-brand-black/5 dark:hover:via-brand-pearl/10'
-    >
-        <header  id="card-title"
-            class="mb-5 flex flex-row items-start gap-2"
-        >
-            <h3 class="text-xl sm:text-3xl font-bold text-left text-brand-red font-roman group-hover:text-brand-black dark:group-hover:text-brand-pearl">{title}</h3>    
-            <figure  class=' min-w-16'>
-                    
-                <picture>
-                    <source srcset={`/img/speakers/${author_img}.webp`} type="image/webp" />
-                    <img class="object-cover object-top w-14 h-14 rounded-full" src={`/img/speakers/${author_img}.jpg`} alt={author} title={author}>
-                </picture>
-            </figure>
-                
-        </header>
-        <div id="card-body" class="w-full flex flex-col gap-y-6">
-            {description.map((paragraph:string, index:any) => (
-                <p class='text-lg sm:text-xl text-left max-w-[70ch] text-pretty text-brand-black/70 dark:text-brand-pearl/80'>{paragraph}</p>
-            ))}
-        </div>
-        <footer id="card-footer" class="grid grid-cols-1 lg:grid-cols-2 items-center justify-between mt-5 gap-6">
-            <div class="flex flex-row items-center gap-4">
-                <IconCalendar size="32" class="text-brand-black dark:text-brand-pearl"/>
-                <span class="text-xl text-left text-brand-black dark:text-brand-pearl">{date}</span>
-            </div>
-            <div class="flex flex-row items-center gap-4">
-                <IconClock size="32" class="text-brand-black dark:text-brand-pearl"/>
-                <span class="text-xl text-left text-brand-black dark:text-brand-pearl">{time}</span>
-            </div>
-            <div class="flex flex-row items-center gap-4">
-                <IconMap size="32" class="text-brand-black dark:text-brand-pearl"/>
-                <span class="text-xl text-left text-brand-black dark:text-brand-pearl">{location}</span>
-            </div>
-    </div>
+<article class="grid w-full items-start gap-6 border-b border-line pb-8 md:grid-cols-[minmax(12rem,1fr)_2fr] md:gap-10">
+	<Image src={conferencePhotos[image.name]} format="webp" quality={82} alt={image.alt} loading="lazy" class="w-full" />
+	<div>
+		<p class="mb-3 text-sm font-bold text-brand-accent">{date} · {time}</p>
+		<h3 class="font-garamond !text-3xl !normal-case">{title}</h3>
+		<p class="mt-3 font-semibold">{author}</p>
+		{description.map((paragraph: string) => <p class="mt-4 max-w-[68ch] leading-7 text-brand-black/80 dark:text-brand-pearl/80">{paragraph}</p>)}
+		<p class="mt-5 text-sm italic">{location}</p>
+	</div>
 </article>
-
-
-<style 
-    define:vars={{
-        "path-jpg": `url("/img/conferences/${image?.name}.jpg")`,
-        "path-webp": `url("/img/conferences/${image.name}.webp")`,
-    }}
->
-    .conference-bg {
-        background-color: aqua !important;
-        background-image: var(--path-jpg);
-
-        /* @supports (background-image: var(--path-webp)) {
-            background-image: var(--path-webp);
-        }; */
-
-        background-size: cover;
-        background-position: center;
-    }
-</style>

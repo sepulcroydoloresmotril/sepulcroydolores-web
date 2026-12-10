@@ -7,6 +7,7 @@ const spanishConferencesTranslations = {
 	hero: {
 		imageAlt: "Fotografía antigua de Nuestro Padre Jesús en su Santo Sepulcro",
 		title: "Ciclo de Conferencias",
+		eyebrow: "Formación cofrade",
 		subtitle: "LXXV Aniversario de la hechura de Nuestro Padre Jesús en su Santo Sepulcro",
 	},
 	background: {

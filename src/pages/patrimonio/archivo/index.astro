@@ -1,0 +1,35 @@
+---
+import ContentPage from "../../../components/page/ContentPage.astro";
+import ProseSection from "../../../components/page/ProseSection.astro";
+import Figure from "../../../components/page/Figure.astro";
+import type { ImageKey } from "../../../data/images";
+import { getLocale, getTranslations, type Locale } from "../../../lib/i18n";
+
+const locale: Locale = Astro.props.locale ?? getLocale(Astro.url.pathname);
+const translations = getTranslations(locale);
+const t = translations.patrimonio;
+const page = t.archivo;
+---
+
+<ContentPage heroImage="exordioEscolanoF117r"
+	title={page.title}
+	metaTitle={page.meta.title}
+	description={page.meta.description}
+	keywords={page.meta.keywords}
+	path="/patrimonio/archivo"
+	locale={locale}
+	eyebrow={page.eyebrow}
+	lead={page.lead}
+	image="exordioEscolanoPortada1671" 
+>
+	<ProseSection paragraphs={[page.intro]} />
+	{
+		page.docs.map((doc) => (
+			<article class="grid items-start gap-6 lg:grid-cols-2">
+				<Figure image={doc.image as ImageKey} locale={locale} sizes="(min-width: 1024px) 480px, 100vw" />
+				<ProseSection title={doc.title} paragraphs={[doc.text]} level={3} />
+			</article>
+		))
+	}
+
+</ContentPage>

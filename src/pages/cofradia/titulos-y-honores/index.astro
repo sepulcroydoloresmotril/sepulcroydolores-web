@@ -1,0 +1,38 @@
+---
+import ContentPage from "../../../components/page/ContentPage.astro";
+import ProseSection from "../../../components/page/ProseSection.astro";
+import Figure from "../../../components/page/Figure.astro";
+import { getLocale, getTranslations, type Locale } from "../../../lib/i18n";
+
+const locale: Locale = Astro.props.locale ?? getLocale(Astro.url.pathname);
+const t = getTranslations(locale).cofradia.titulos;
+---
+
+<ContentPage heroImage="medallaHermanoHonor1961"
+	title={t.title}
+	metaTitle={t.meta.title}
+	description={t.meta.description}
+	keywords={t.meta.keywords}
+	path="/cofradia/titulos-y-honores"
+	locale={locale}
+	eyebrow={t.eyebrow}
+	lead={t.lead}
+>
+	<ProseSection id="hermano-mayor-nato" title={t.nato.title} paragraphs={t.nato.paragraphs} />
+
+	<ProseSection id="hermano-mayor-honorario" title={t.honorario.title} paragraphs={t.honorario.paragraphs} />
+
+	<ProseSection id="ayuntamiento" title={t.ayuntamiento.title} paragraphs={t.ayuntamiento.paragraphs} />
+	<ProseSection id="parrocos" title={t.parrocos.title} paragraphs={t.parrocos.paragraphs} />
+
+	<ProseSection id="hermanos-de-honor" title={t.otros.title} paragraphs={t.otros.paragraphs}>
+		<ul>
+			{t.otros.items.map((item) => <li>{item}</li>)}
+		</ul>
+	</ProseSection>
+
+	<div class="max-w-3xl">
+		<Figure image="medallaHermanoHonor1961" locale={locale} />
+	</div>
+
+</ContentPage>

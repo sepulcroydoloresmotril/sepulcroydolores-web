@@ -1,4 +1,8 @@
 ---
+import { homePhotos } from '../data/siteImages';
+import { Image } from 'astro:assets';
+import { images, type ImageKey } from '../data/images';
+import { isImageVisible } from '../lib/images';
 import Layout from '../layouts/Layout.astro';
 import { getLocale, getTranslations, type Locale } from '../lib/i18n';
 
@@ -7,249 +11,422 @@ const locale: Locale = Astro.props.locale ?? getLocale(Astro.url.pathname);
 const translations = getTranslations(locale);
 const basePath = locale === "en" ? "/en" : "";
 const registrationUrl = PUBLIC_GOOGLE_FORM_URL || `${basePath}/formulario`;
+// Una foto por tarjeta de "Nuestra misión", en el mismo orden que translations.home.mission.cards.
+const missionPhotos: ImageKey[] = [
+	"pasoSepulcro1959",      // Culto y vida sacramental
+	"cultosMensuales",       // Actos propios de evangelización
+	"claustral2026Jovenes",  // Formación cristiana
+	"urnaPlata",             // Patrimonio religioso y cultural
+	"capilla2005",           // Acción social y servicio
+	"horaSantaVelas",        // Juventud y voluntariado
+	"alzada2010",            // Actividades en Motril
+];
+
+// Accesos de "Seguimos construyendo comunidad", con la foto que rellena la línea al pasar el ratón.
+const todayLinks = [
+	{ label: translations.home.today.membership, href: registrationUrl, image: "viernesSanto2010" as ImageKey },
+	{ label: translations.home.today.links, href: `${basePath}/links`, image: "corpusEntrada" as ImageKey },
+	{ label: translations.home.today.conferences, href: `${basePath}/cofradia/historia/aniversarios/lxxv-cristo-yacente/conferencias-2024`, image: "yacenteEstudio1" as ImageKey },
+].map((link) => ({ ...link, external: link.href.startsWith("http"), photo: isImageVisible(link.image) ? images[link.image] : undefined }));
 ---
 
 <Layout
 	title={translations.home.meta.title}
 	description={translations.home.meta.description}
 	keywords={translations.home.meta.keywords}
-	image="/img/slider/slider2.webp"
+	image="/img/social/portada.webp"
 	locale={locale}
 	header
 	footer
 >
 	<main>
-		<section id="inicio" class="relative isolate flex min-h-[min(850px,100vh)] items-center overflow-hidden bg-brand-black text-brand-pearl">
-			<picture>
-				<source srcset="/img/slider/slider2.webp" type="image/webp" />
-				<img
-					src="/img/slider/slider2.webp"
-					alt={translations.home.hero.imageAlt}
-					class="absolute inset-0 -z-20 h-full w-full object-cover object-center"
-				/>
-			</picture>
-			<div class="absolute inset-0 -z-10 bg-gradient-to-b from-brand-black/80 via-brand-black/75 to-brand-black"></div>
-			<div class="absolute inset-0 -z-10 bg-brand-red/10 mix-blend-screen"></div>
-
-			<div class="mx-auto w-full max-w-6xl px-6 pb-16 pt-32 sm:px-10 lg:px-12 lg:pb-24">
-				<div class="max-w-6xl">
-					<p class="mb-5 max-w-3xl font-lato text-xs font-bold uppercase tracking-[0.24em] text-brand-pearl sm:text-sm">
-						{translations.home.hero.eyebrow}
-					</p>
-					<h1 class="hero-title max-w-6xl font-garamond tracking-tight text-brand-pearl">
-						<span class="block lg:whitespace-nowrap">{translations.brand.line1}</span>
-						<span class="block lg:whitespace-nowrap">{translations.brand.line2}</span>
+		<section id="inicio" class="home-cover surface-dark bg-brand-black text-brand-pearl">
+			<div class="cover-main">
+				<div class="cover-copy">
+					<h1 class="cover-title font-garamond !normal-case">
+						{translations.brand.full}
 					</h1>
-					<p class="mt-7 max-w-2xl font-lato text-lg leading-8 text-brand-pearl/85 sm:text-xl">
-						{translations.home.hero.description}
-					</p>
-					<div class="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-						<a
-							href="#historia"
-							class="inline-flex items-center justify-center rounded-full bg-brand-red px-6 py-3 font-lato text-sm font-bold uppercase tracking-[0.12em] text-brand-pearl transition hover:bg-brand-red/90 hover:shadow-lg hover:shadow-brand-red/20 focus:outline-none focus:ring-2 focus:ring-brand-pearl focus:ring-offset-2 focus:ring-offset-brand-black"
-						>
+					<span aria-hidden="true" class="cover-rule mt-8 block h-px w-16 bg-brand-accent"></span>
+					<p class="cover-lead mt-8 max-w-[40ch] text-lg leading-relaxed text-brand-pearl/80 sm:text-xl">{translations.home.hero.description}</p>
+					<div class="cover-actions mt-10 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+						<a href="#historia"
+							class="btn-primary inline-flex min-h-12 items-center justify-center gap-3 rounded-full bg-brand-red px-7 text-sm font-bold uppercase tracking-[0.12em] text-brand-pearl">
 							{translations.home.hero.historyCta}
+							<svg class="h-4 w-4" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v12M3.5 9.5 8 14l4.5-4.5" /></svg>
 						</a>
-						<a
-							href={registrationUrl}
-							target={registrationUrl.startsWith('http') ? '_blank' : undefined}
+						<a href={registrationUrl} target={registrationUrl.startsWith('http') ? '_blank' : undefined}
 							rel={registrationUrl.startsWith('http') ? 'noopener' : undefined}
-							class="inline-flex items-center justify-center rounded-full border border-brand-pearl/60 bg-brand-black/20 px-6 py-3 font-lato text-sm font-bold uppercase tracking-[0.12em] text-brand-pearl backdrop-blur-sm transition hover:border-brand-gold hover:text-brand-gold focus:outline-none focus:ring-2 focus:ring-brand-gold focus:ring-offset-2 focus:ring-offset-brand-black"
-						>
+							class="inline-flex min-h-12 items-center justify-center rounded-full border border-brand-pearl/35 px-7 text-sm font-bold uppercase tracking-[0.12em] text-brand-pearl transition-colors duration-300 hover:border-brand-pearl hover:bg-brand-pearl hover:text-brand-black">
 							{translations.home.hero.membershipCta}
 						</a>
 					</div>
 				</div>
-
-				<div class="mt-16 flex flex-wrap gap-x-8 gap-y-3 border-t border-brand-pearl/20 pt-5 font-lato text-xs uppercase tracking-[0.18em] text-brand-pearl/70 sm:mt-24">
-					<span>{translations.home.hero.pillars[0]}</span>
-					<span class="text-brand-gold">·</span>
-					<span>{translations.home.hero.pillars[1]}</span>
-					<span class="text-brand-gold">·</span>
-					<span>{translations.home.hero.pillars[2]}</span>
+				<div class="cover-media">
+					<Image src={homePhotos.procesion} format="webp" quality={82} alt={translations.home.hero.imageAlt} fetchpriority="high" width="1500" height="1000" class="cover-photo" />
 				</div>
 			</div>
-
-			<a href="#historia" aria-label={translations.home.hero.discoverAriaLabel} class="absolute bottom-7 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-2 font-lato text-[0.65rem] uppercase tracking-[0.2em] text-brand-pearl/70 transition hover:text-brand-gold sm:flex">
-				<span>{translations.home.hero.discoverLabel}</span>
-				<span aria-hidden="true" class="h-8 w-px bg-brand-gold"></span>
-			</a>
 		</section>
 
-		<section id="historia" class="bg-brand-pearl px-6 py-20 text-brand-black transition-colors dark:bg-brand-black dark:text-brand-pearl sm:px-10 sm:py-28 lg:px-12">
-			<div class="mx-auto grid max-w-6xl gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
-				<div>
-					<p class="font-lato text-xs font-bold uppercase tracking-[0.28em] text-brand-gold">{translations.home.history.eyebrow}</p>
-					<h2 class="mt-4 max-w-xl font-garamond text-4xl font-semibold leading-tight sm:text-6xl">{translations.home.history.title}</h2>
-					<p class="mt-6 max-w-xl font-lato text-base leading-8 text-brand-black/70 dark:text-brand-pearl/70 sm:text-lg">
+		<section id="historia" class="bg-surface px-6 py-24 text-brand-black dark:text-brand-pearl sm:px-10 sm:py-32 lg:px-12">
+			<div class="mx-auto grid max-w-site gap-16 xl:grid-cols-[0.8fr_1.2fr]">
+				<div class="xl:sticky xl:top-32 xl:self-start">
+					<h2 class="section-title max-w-xl font-garamond !normal-case">{translations.home.history.title}</h2>
+					<p class="mt-7 max-w-xl font-lato text-base leading-8 text-brand-black/75 dark:text-brand-pearl/75 sm:text-lg">
 						{translations.home.history.description}
 					</p>
 				</div>
 
-				<ol class="space-y-8 border-l border-brand-gold/50 pl-6 sm:pl-8">
-					{translations.home.history.milestones.map((milestone) => (
-						<li class="relative">
-							<span class="timeline-marker absolute top-0.5 h-3 w-3 rounded-full border-2 border-brand-gold bg-brand-pearl dark:bg-brand-black"></span>
-							<p class="font-lato text-xs font-bold uppercase tracking-[0.2em] text-brand-gold">{milestone.period}</p>
-							<h3 class="mt-2 font-garamond text-2xl font-semibold">{milestone.title}</h3>
-							<p class="mt-2 font-lato text-sm leading-7 text-brand-black/65 dark:text-brand-pearl/65">{milestone.description}</p>
+				<ol class="history-list">
+					{translations.home.history.milestones.map((milestone, index) => (
+						<li class="history-item relative" style={`--i: ${index}`}>
+							<span aria-hidden="true" class="timeline-marker absolute top-1.5 h-2.5 w-2.5 rotate-45 bg-brand-accent ring-[6px] ring-[rgb(var(--surface))]"></span>
+							<p class="tabular font-garamond text-lg font-semibold leading-none text-brand-accent">{milestone.period}</p>
+							<h3 class="mt-3 font-garamond !normal-case text-[1.75rem] font-semibold leading-tight">{milestone.title}</h3>
+							<p class="history-text mt-3 max-w-[48ch] font-lato text-base leading-7 text-brand-black/70 dark:text-brand-pearl/70">{milestone.description}</p>
 						</li>
 					))}
 				</ol>
 			</div>
 		</section>
 
-		<section id="patrimonio" class="bg-white px-6 py-20 text-brand-black transition-colors dark:bg-[#211f1f] dark:text-brand-pearl sm:px-10 sm:py-28 lg:px-12">
-			<div class="mx-auto grid max-w-6xl items-center gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:gap-20">
+		<section id="patrimonio" class="bg-brand-pearl px-6 py-24 text-brand-black dark:bg-brand-black dark:text-brand-pearl sm:px-10 sm:py-32 lg:px-12">
+			<div class="mx-auto grid max-w-site items-center gap-14 lg:grid-cols-[1.1fr_0.9fr] lg:gap-24">
 				<div class="order-2 lg:order-1">
-					<p class="font-lato text-xs font-bold uppercase tracking-[0.28em] text-brand-red">{translations.home.heritage.eyebrow}</p>
-					<h2 class="mt-4 font-garamond text-4xl font-semibold leading-tight sm:text-6xl">{translations.home.heritage.title}</h2>
-					<p class="mt-6 font-lato text-base leading-8 text-brand-black/70 dark:text-brand-pearl/70 sm:text-lg">
+					<h2 class="section-title font-garamond !normal-case">{translations.home.heritage.title}</h2>
+					<p class="mt-7 max-w-[56ch] font-lato text-base leading-8 text-brand-black/75 dark:text-brand-pearl/75 sm:text-lg">
 						{translations.home.heritage.description}
 					</p>
 
-					<div class="mt-10 grid gap-5 sm:grid-cols-2">
+					<div class="mt-12 grid gap-10 sm:grid-cols-2 sm:gap-8">
 						{translations.home.heritage.works.map((work) => (
-							<article class="border-t-2 border-brand-red pt-4">
-								<p class="font-lato text-xs font-bold uppercase tracking-[0.18em] text-brand-red">{work.period}</p>
-								<h3 class="mt-2 font-garamond text-2xl font-semibold">{work.title}</h3>
-								<p class="mt-2 font-lato text-sm leading-6 text-brand-black/65 dark:text-brand-pearl/65">{work.description}</p>
+							<article class="border-t border-brand-accent pt-5">
+								<h3 class="font-garamond !normal-case text-[1.65rem] font-semibold leading-tight">{work.title}</h3>
+								<p class="tabular mt-2 font-lato text-xs font-bold uppercase tracking-[0.14em] text-brand-accent">{work.period}</p>
+								<p class="mt-3 font-lato text-sm leading-7 text-brand-black/70 dark:text-brand-pearl/70">{work.description}</p>
 							</article>
 						))}
 					</div>
 				</div>
 
-				<figure class="group relative order-1 overflow-hidden rounded-[2rem] bg-brand-black lg:order-2">
-					<img
-						src="/img/slider/slider1.webp"
-						alt={translations.home.heritage.imageAlt}
-						loading="lazy"
-						class="aspect-[4/5] w-full object-cover object-left grayscale transition duration-700 group-hover:scale-105"
-					/>
-					<figcaption class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-brand-black/90 to-transparent px-6 pb-6 pt-16 font-lato text-xs uppercase tracking-[0.16em] text-brand-pearl/80">{translations.home.heritage.imageCaption}</figcaption>
+				<figure class="heritage-figure order-1 mx-auto w-full max-w-md lg:order-2 lg:max-w-none">
+					<div class="overflow-hidden rounded-[3px] bg-brand-black">
+						<Image
+							src={homePhotos.historica} format="webp" quality={82}
+							alt={translations.home.heritage.imageAlt}
+							loading="lazy"
+							width="2048" height="1135"
+							class="aspect-[4/5] w-full object-cover object-left grayscale transition duration-[1400ms] ease-out-expo hover:grayscale-0"
+						/>
+					</div>
+					<figcaption class="mt-4 flex items-center gap-3 font-lato text-xs uppercase tracking-[0.16em] text-muted">
+						<span aria-hidden="true" class="h-px w-8 bg-brand-accent"></span>{translations.home.heritage.imageCaption}
+					</figcaption>
 				</figure>
 			</div>
 		</section>
 
-		<section id="identidad-sacramental" class="bg-brand-red px-6 py-20 text-brand-pearl sm:px-10 sm:py-28 lg:px-12">
-			<div class="mx-auto max-w-6xl">
-				<div class="max-w-2xl">
-					<p class="font-lato text-xs font-bold uppercase tracking-[0.28em] text-brand-gold">{translations.home.identity.eyebrow}</p>
-					<h2 class="mt-4 font-garamond text-4xl font-semibold leading-tight sm:text-6xl">{translations.home.identity.title}</h2>
-					<p class="mt-6 font-lato text-base leading-8 text-brand-pearl/80 sm:text-lg">{translations.home.identity.description}</p>
+		<section id="identidad-sacramental" class="identity bg-brand-red px-6 py-24 text-brand-pearl sm:px-10 sm:py-32 lg:px-12">
+			<div class="mx-auto max-w-site">
+				<div class="grid gap-8 lg:grid-cols-[1fr_1fr] lg:items-end lg:gap-24">
+					<h2 class="section-title font-garamond !normal-case">{translations.home.identity.title}</h2>
+					<p class="font-lato text-base leading-8 text-[#f6e3e1] sm:text-lg">{translations.home.identity.description}</p>
 				</div>
 
-				<div class="mt-12 grid gap-5 md:grid-cols-3">
-					{translations.home.identity.cards.map((card, index) => (
-						<article class="rounded-3xl border border-brand-pearl/20 bg-brand-black/20 p-6 sm:p-8">
-							<p class="font-garamond text-4xl text-brand-gold">0{index + 1}</p>
-							<h3 class="mt-8 font-garamond text-3xl font-semibold">{card.title}</h3>
-							<p class="mt-3 font-lato text-sm leading-7 text-brand-pearl/75">{card.description}</p>
+				<div class="mt-16 grid border-t border-[#f4f2ef]/30 md:grid-cols-3">
+					{translations.home.identity.cards.map((card) => (
+						<article class="identity-item py-8 md:px-8 md:py-10 md:first:pl-0 md:last:pr-0">
+							<h3 class="font-garamond !normal-case text-[2rem] font-medium leading-tight">{card.title}</h3>
+							<p class="mt-4 font-lato text-sm leading-7 text-[#f6e3e1]">{card.description}</p>
 						</article>
 					))}
 				</div>
 			</div>
 		</section>
 
-		<section id="mision" class="mission-section border-y border-brand-black/10 bg-brand-pearl px-6 py-20 text-brand-black transition-colors dark:border-brand-pearl/10 dark:bg-brand-black dark:text-brand-pearl sm:px-10 sm:py-28 lg:px-12">
-			<div class="mx-auto max-w-6xl">
-				<div class="max-w-4xl">
-					<h2 class="font-garamond text-4xl font-semibold leading-tight sm:text-6xl">{translations.home.mission.title}</h2>
-					<p class="mt-6 font-lato text-base leading-8 text-brand-black/75 dark:text-brand-pearl/75 sm:text-lg">
-						{translations.home.mission.description}
-					</p>
+		<section id="mision" aria-labelledby="mission-heading" class="border-y border-line">
+			<div class="mx-auto max-w-site-x px-6 py-16 sm:px-10 lg:px-12 lg:py-24">
+				<div class="mission-intro">
+					<h2 id="mission-heading" class="section-title font-garamond !normal-case">{translations.home.mission.title}</h2>
+					<p class="text-base leading-7 text-brand-black/80 dark:text-brand-pearl/85">{translations.home.mission.description}</p>
 				</div>
-
-				<div class="mt-12 grid gap-4 md:grid-cols-2 lg:grid-cols-12">
-					<article class="mission-card rounded-2xl bg-brand-black p-6 text-brand-pearl dark:bg-brand-pearl/10 sm:p-8 lg:col-span-5">
-						<h3 class="font-garamond text-2xl font-semibold">{translations.home.mission.cards[0].title}</h3>
-						<p class="mt-4 font-lato text-sm leading-7 text-brand-pearl/75">{translations.home.mission.cards[0].description}</p>
-					</article>
-					<article class="mission-card rounded-2xl border border-brand-black/10 bg-white/80 p-6 dark:border-brand-pearl/15 dark:bg-[#211f1f] sm:p-8 lg:col-span-7">
-						<h3 class="font-garamond text-2xl font-semibold">{translations.home.mission.cards[1].title}</h3>
-						<p class="mt-4 max-w-3xl font-lato text-sm leading-7 text-brand-black/70 dark:text-brand-pearl/70">{translations.home.mission.cards[1].description}</p>
-					</article>
-					<article class="mission-card rounded-2xl border border-brand-gold/25 bg-brand-gold/10 p-6 dark:border-brand-gold/30 dark:bg-brand-gold/10 sm:p-8 lg:col-span-4">
-						<h3 class="font-garamond text-2xl font-semibold">{translations.home.mission.cards[2].title}</h3>
-						<p class="mt-4 font-lato text-sm leading-7 text-brand-black/70 dark:text-brand-pearl/70">{translations.home.mission.cards[2].description}</p>
-					</article>
-					<article class="mission-card rounded-2xl border border-brand-black/10 bg-white/80 p-6 dark:border-brand-pearl/15 dark:bg-[#211f1f] sm:p-8 lg:col-span-4">
-						<h3 class="font-garamond text-2xl font-semibold">{translations.home.mission.cards[3].title}</h3>
-						<p class="mt-4 font-lato text-sm leading-7 text-brand-black/70 dark:text-brand-pearl/70">{translations.home.mission.cards[3].description}</p>
-					</article>
-					<article class="mission-card rounded-2xl bg-brand-red p-6 text-brand-pearl sm:p-8 lg:col-span-4">
-						<h3 class="font-garamond text-2xl font-semibold">{translations.home.mission.cards[4].title}</h3>
-						<p class="mt-4 font-lato text-sm leading-7 text-brand-pearl/80">{translations.home.mission.cards[4].description}</p>
-					</article>
-					<article class="mission-card rounded-2xl border border-brand-black/10 bg-white/80 p-6 dark:border-brand-pearl/15 dark:bg-[#211f1f] sm:p-8 lg:col-span-7">
-						<h3 class="font-garamond text-2xl font-semibold">{translations.home.mission.cards[5].title}</h3>
-						<p class="mt-4 max-w-3xl font-lato text-sm leading-7 text-brand-black/70 dark:text-brand-pearl/70">{translations.home.mission.cards[5].description}</p>
-					</article>
-					<article class="mission-card rounded-2xl border border-brand-black/10 bg-brand-black/5 p-6 dark:border-brand-pearl/15 dark:bg-brand-pearl/5 sm:p-8 lg:col-span-5">
-						<h3 class="font-garamond text-2xl font-semibold">{translations.home.mission.cards[6].title}</h3>
-						<p class="mt-4 font-lato text-sm leading-7 text-brand-black/70 dark:text-brand-pearl/70">{translations.home.mission.cards[6].description}</p>
-					</article>
+				<div class="mission-grid" data-mission-grid>
+					{translations.home.mission.cards.map((card, index) => {
+						const key = missionPhotos[index];
+						const photo = key && isImageVisible(key) ? images[key] : undefined;
+						return (
+							<article class:list={["mission-card", { "has-photo": photo }]} style={`--i: ${index}`}>
+								{photo && (
+									<div class="mission-media" aria-hidden="true">
+										<Image src={photo.src} alt="" widths={[480, 800, 1200]} sizes="(min-width: 1024px) 40vw, (min-width: 700px) 50vw, 100vw" loading="lazy" class="mission-photo" />
+									</div>
+								)}
+								<div class="mission-body">
+									<span aria-hidden="true" class="mission-rule"></span>
+									<h3 class="font-garamond !normal-case">{card.title}</h3>
+									<p>{card.description}</p>
+								</div>
+							</article>
+						);
+					})}
 				</div>
 			</div>
 		</section>
 
-		<section id="actualidad" class="bg-brand-pearl px-6 py-20 text-brand-black transition-colors dark:bg-brand-black dark:text-brand-pearl sm:px-10 sm:py-28 lg:px-12">
-			<div class="mx-auto grid max-w-6xl items-end gap-12 lg:grid-cols-[1fr_0.85fr] lg:gap-20">
-				<div>
-					<p class="font-lato text-xs font-bold uppercase tracking-[0.28em] text-brand-gold">{translations.home.today.eyebrow}</p>
-					<h2 class="mt-4 font-garamond text-4xl font-semibold leading-tight sm:text-6xl">{translations.home.today.title}</h2>
-					<p class="mt-6 max-w-2xl font-lato text-base leading-8 text-brand-black/70 dark:text-brand-pearl/70 sm:text-lg">
+		<section id="actualidad" class="today border-t border-line bg-surface-2 px-6 py-24 text-brand-black dark:text-brand-pearl sm:px-10 sm:py-32 lg:px-12">
+			<div class="mx-auto max-w-site">
+				<div class="grid gap-7 lg:grid-cols-[1.1fr_0.9fr] lg:items-end lg:gap-24">
+					<h2 class="section-title font-garamond !normal-case">{translations.home.today.title}</h2>
+					<p class="max-w-xl font-lato text-base leading-8 text-brand-black/75 dark:text-brand-pearl/75 sm:text-lg">
 						{translations.home.today.description}
 					</p>
 				</div>
 
-				<div class="rounded-[2rem] border border-brand-black/10 bg-brand-black/5 p-6 dark:border-brand-pearl/15 dark:bg-brand-pearl/5 sm:p-8">
-					<p class="font-lato text-xs font-bold uppercase tracking-[0.2em] text-brand-gold">{translations.home.today.officialAccess}</p>
-					<div class="mt-6 space-y-3">
-						<a href={registrationUrl} target={registrationUrl.startsWith('http') ? '_blank' : undefined} rel={registrationUrl.startsWith('http') ? 'noopener' : undefined} class="flex items-center justify-between rounded-2xl bg-brand-red px-5 py-4 font-lato text-sm font-bold text-brand-pearl transition hover:bg-brand-red/90 focus:outline-none focus:ring-2 focus:ring-brand-gold">
-							<span>{translations.home.today.membership}</span>
-							<span aria-hidden="true" class="text-xl">↗</span>
+				<nav aria-label={translations.home.today.officialAccess} class="today-list mt-16 sm:mt-20">
+					{todayLinks.map((link) => (
+						<a href={link.href} target={link.external ? "_blank" : undefined} rel={link.external ? "noopener" : undefined}
+							class="today-row group !no-underline">
+							{link.photo && (
+								<span class="today-fill" aria-hidden="true">
+									<Image src={link.photo.src} alt="" widths={[800, 1400, 2000]} sizes="100vw" loading="lazy" class="today-photo" />
+								</span>
+							)}
+							<span class="today-label font-garamond">{link.label}</span>
+							<svg class="today-arrow" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+								{link.external ? <path d="M9 23 23 9M11 9h12v12" /> : <path d="M4 16h24M19 7l9 9-9 9" />}
+							</svg>
 						</a>
-						<a href={`${basePath}/links`} class="flex items-center justify-between rounded-2xl border border-brand-black/20 px-5 py-4 font-lato text-sm font-bold text-brand-black transition hover:border-brand-red hover:text-brand-red focus:outline-none focus:ring-2 focus:ring-brand-red dark:border-brand-pearl/25 dark:text-brand-pearl dark:hover:border-brand-gold dark:hover:text-brand-gold dark:focus:ring-brand-gold">
-							<span>{translations.home.today.links}</span>
-							<span aria-hidden="true" class="text-xl">→</span>
-						</a>
-						<a href={`${basePath}/eventos/ciclo-conferencias`} class="flex items-center justify-between rounded-2xl border border-brand-black/20 px-5 py-4 font-lato text-sm font-bold text-brand-black transition hover:border-brand-red hover:text-brand-red focus:outline-none focus:ring-2 focus:ring-brand-red dark:border-brand-pearl/25 dark:text-brand-pearl dark:hover:border-brand-gold dark:hover:text-brand-gold dark:focus:ring-brand-gold">
-							<span>{translations.home.today.conferences}</span>
-							<span aria-hidden="true" class="text-xl">→</span>
-						</a>
-					</div>
-				</div>
+					))}
+				</nav>
 			</div>
 		</section>
 
 	</main>
 </Layout>
 
+<script>
+	import { onPage } from "../scripts/onPage";
+
+	/* Revela el mosaico de "Nuestra misión" cuando entra en pantalla. */
+	onPage("home-mission", (signal) => {
+		const grid = document.querySelector<HTMLElement>("[data-mission-grid]");
+		if (!grid || !("IntersectionObserver" in window) || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+		const rect = grid.getBoundingClientRect();
+		if (rect.top <= window.innerHeight) return;
+		grid.setAttribute("data-animate", "");
+		const io = new IntersectionObserver((entries) => {
+			if (entries.some((entry) => entry.isIntersecting)) {
+				grid.classList.add("is-in");
+				io.disconnect();
+			}
+		}, { rootMargin: "0px 0px -15% 0px" });
+		io.observe(grid);
+		signal.addEventListener("abort", () => io.disconnect());
+	});
+</script>
+
 <style>
-	section {
-		scroll-margin-top: 6rem;
-	}
+	section { scroll-margin-top: 6rem; }
 
-	.hero-title {
-		font-size: clamp(2.2rem, 3.6vw, 3.25rem);
-	}
-
-	.timeline-marker {
-		left: calc(-1.5rem - 0.375rem - 0.5px);
-	}
-
-	.mission-section ::selection {
-		background: rgba(153, 27, 30, 0.22);
-	}
-
-	:global(html.dark) .mission-section ::selection {
-		background: rgba(139, 117, 58, 0.42);
-	}
-
+	/* Portada: fotografía a todo ancho y texto encima, sobre un velo gris oscuro neutro. */
+	.home-cover { padding-top: 4rem; }
+	.cover-main { position: relative; isolation: isolate; display: flex; align-items: flex-end; min-height: calc(100svh - 4rem); }
+	.cover-copy { position: relative; z-index: 2; width: 100%; padding: 8rem 1.5rem clamp(2.5rem, 6vw, 4rem); }
+	.cover-title { font-size: clamp(2.8rem, 5vw, 5rem); line-height: .95; letter-spacing: -0.02em; font-weight: 700; text-shadow: 0 2px 24px rgb(0 0 0 / .35); }
+	.cover-media { position: absolute; inset: 0; z-index: 0; overflow: hidden; background: #232323; }
+	.cover-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 70% center; }
+	/* Velo: oscuro abajo (móvil) para que el texto se lea sobre cualquier zona de la foto. */
+	.cover-media::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+		background: linear-gradient(to top, #191919 0%, rgb(25 25 25 / .85) 35%, rgb(25 25 25 / .25) 70%, rgb(25 25 25 / .1) 100%); }
 	@media (min-width: 640px) {
-		.timeline-marker {
-			left: calc(-2rem - 0.375rem - 0.5px);
+		.cover-copy { padding-inline: 2.5rem; }
+	}
+	@media (min-width: 900px) {
+		.cover-copy { padding: 6rem 1.5rem 4.5rem max(3rem, calc((100vw - 71.25rem) / 2)); }
+		.cover-copy > * { max-width: 40rem; }
+		.cover-media::after { background:
+			linear-gradient(to right, rgb(25 25 25 / .92) 0%, rgb(25 25 25 / .7) 30%, rgb(25 25 25 / .15) 60%, transparent 80%),
+			linear-gradient(to top, rgb(25 25 25 / .7) 0%, transparent 40%); }
+	}
+
+	/* Momento de entrada: el título sube y la foto se revela; nada más se anima al cargar. */
+	@media (prefers-reduced-motion: no-preference) {
+		.cover-title, .cover-rule, .cover-lead, .cover-actions { animation: rise 1.1s var(--ease-out-expo) both; }
+		.cover-rule { animation-name: draw; animation-delay: .25s; transform-origin: left; }
+		.cover-lead { animation-delay: .35s; }
+		.cover-actions { animation-delay: .45s; }
+		.cover-media { animation: unveil 1.6s var(--ease-out-expo) .1s both; }
+		.cover-photo { animation: settle 2.4s var(--ease-out-expo) both; }
+	}
+	@keyframes rise { from { opacity: 0; transform: translateY(1.25rem); } }
+	@keyframes draw { from { transform: scaleX(0); } }
+	@keyframes unveil { from { opacity: 0; } }
+	@keyframes settle { from { transform: scale(1.12); } }
+
+	.mission-intro { display: grid; align-items: baseline; gap: 1rem 3rem; }
+	.mission-grid {
+		margin-top: clamp(1.75rem, 4vw, 3rem);
+		display: grid;
+		gap: .5rem;
+	}
+	/* Mosaico fotográfico: cada tarjeta es una foto con el texto sobre un velo oscuro. */
+	.mission-card {
+		position: relative; isolation: isolate; overflow: hidden;
+		display: flex; flex-direction: column; justify-content: flex-end;
+		min-height: 26rem;
+		background: #1d1d1d; color: #f4f2ef;
+	}
+	.mission-media { position: absolute; inset: 0; z-index: -2; overflow: hidden; }
+	.mission-photo {
+		width: 100%; height: 100%; object-fit: cover; object-position: center;
+		filter: grayscale(.85) contrast(1.05) brightness(.9);
+		transform: scale(1.06);
+		transition: transform 1.4s var(--ease-out-expo), filter 1s var(--ease-out-expo);
+	}
+	.mission-card::before {
+		content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+		background: linear-gradient(to top, rgb(17 17 17 / .97) 0%, rgb(17 17 17 / .86) 42%, rgb(17 17 17 / .25) 100%);
+		transition: opacity .8s;
+	}
+	/* La tarjeta de acción social conserva el rojo: velo granate sobre la foto. */
+	.mission-card:nth-child(5) { background: #771f23; }
+	.mission-card:nth-child(5)::before { background: linear-gradient(to top, rgb(110 20 24 / .97) 0%, rgb(119 31 35 / .88) 45%, rgb(119 31 35 / .45) 100%); }
+	.mission-card:nth-child(5) .mission-photo { filter: grayscale(1) contrast(1.1); mix-blend-mode: luminosity; }
+	.mission-body { padding: clamp(1.4rem, 2.6vw, 2.1rem); }
+	.mission-rule {
+		display: block; width: 2rem; height: 2px; margin-bottom: 1.1rem;
+		background: #f2545a; transform-origin: left;
+		transition: width .7s var(--ease-out-expo);
+	}
+	.mission-card:nth-child(5) .mission-rule { background: rgb(255 247 236 / .75); }
+	.mission-card h3.font-garamond { font-size: clamp(1.55rem, 2.3vw, 2.1rem); line-height: 1.05; font-weight: 500; }
+	.mission-card p { margin-top: .85rem; max-width: 46ch; font-size: .95rem; line-height: 1.65; color: rgb(244 242 239 / .82); }
+	.mission-card:nth-child(5) p { color: #f8e4e2; }
+	@media (hover: hover) {
+		.mission-card:hover .mission-photo { transform: scale(1); filter: grayscale(0) contrast(1) brightness(1); }
+		.mission-card:nth-child(5):hover .mission-photo { filter: grayscale(1) contrast(1.1); }
+		.mission-card:hover .mission-rule { width: 3.5rem; }
+	}
+
+	/* Entrada escalonada al llegar al mosaico (solo con JS y sin "reducir movimiento"). */
+	.mission-grid[data-animate] .mission-card {
+		clip-path: inset(100% 0 0 0);
+		transition: clip-path 1.1s var(--ease-out-expo) calc(var(--i) * 90ms);
+	}
+	.mission-grid[data-animate] .mission-body {
+		opacity: 0; transform: translateY(1.25rem);
+		transition: opacity .9s ease calc(var(--i) * 90ms + .3s), transform 1s var(--ease-out-expo) calc(var(--i) * 90ms + .3s);
+	}
+	.mission-grid[data-animate].is-in .mission-card { clip-path: inset(0 0 0 0); }
+	.mission-grid[data-animate].is-in .mission-body { opacity: 1; transform: none; }
+
+	@media (min-width: 700px) {
+		.mission-intro { grid-template-columns: .8fr 1.2fr; }
+		.mission-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+		.mission-card:last-child { grid-column: 1 / -1; }
+	}
+	@media (min-width: 1024px) {
+		.mission-grid { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+		.mission-card { grid-column: span 4; }
+		.mission-card:first-child, .mission-card:last-child { grid-column: span 5; }
+		.mission-card:nth-child(2), .mission-card:nth-child(6) { grid-column: span 7; }
+		.mission-card { min-height: 30rem; }
+	}
+	/* Comunidad: tres accesos como líneas tipográficas. Al pasar, una foto atenuada
+	   rellena la línea de izquierda a derecha, a todo su ancho. */
+	.today { position: relative; overflow: hidden; }
+	.today-list { border-top: 1px solid rgb(var(--line-strong)); }
+	.today-row {
+		position: relative; isolation: isolate;
+		display: flex; align-items: center; justify-content: space-between; gap: 1.5rem;
+		padding: clamp(1.4rem, 2.4vw, 1.9rem) 0;
+		border-bottom: 1px solid rgb(var(--line-strong));
+		color: inherit;
+	}
+	.today-fill {
+		position: absolute; z-index: -1; top: 0; bottom: 0;
+		left: 0; right: 0;
+		overflow: hidden; background: #191919;
+		clip-path: inset(0 100% 0 0);
+		transition: clip-path .9s var(--ease-out-expo);
+	}
+	.today-photo {
+		width: 100%; height: 100%; object-fit: cover; object-position: center 40%;
+		opacity: .32; filter: grayscale(.6);
+		transform: scale(1.08); transition: transform 1.6s var(--ease-out-expo);
+	}
+	.today-label {
+		font-size: clamp(1.4rem, 2.3vw, 2.05rem); line-height: 1.15;
+		transition: transform .8s var(--ease-out-expo), color .5s;
+	}
+	.today-arrow {
+		width: 1.6rem; height: 1.6rem; flex: none;
+		color: rgb(var(--brand-accent));
+		transition: transform .8s var(--ease-out-expo), color .5s;
+	}
+	.today-row:focus-visible .today-fill { clip-path: inset(0 0 0 0); }
+	.today-row:focus-visible .today-photo { transform: scale(1); }
+	/* Sobre la foto (fondo oscuro) el texto pasa a claro en los dos temas. */
+	.today-row:focus-visible .today-label { transform: translateX(clamp(.5rem, 1.5vw, 1.25rem)); color: #f4f2ef; }
+	.today-row:focus-visible .today-arrow { transform: translateX(clamp(-1.25rem, -1.5vw, -.5rem)); color: #f2545a; }
+	/* Con ratón, el mismo estado al pasar por encima; en táctil no se queda "pegado". */
+	@media (hover: hover) and (pointer: fine) {
+		.today-row:hover .today-fill { clip-path: inset(0 0 0 0); }
+		.today-row:hover .today-photo { transform: scale(1); }
+		.today-row:hover .today-label { transform: translateX(clamp(.5rem, 1.5vw, 1.25rem)); color: #f4f2ef; }
+		.today-row:hover .today-arrow { transform: translateX(clamp(-1.25rem, -1.5vw, -.5rem)); color: #f2545a; }
+	}
+	.today-row:focus-visible { outline-offset: 6px; }
+	@media (prefers-reduced-motion: reduce) {
+		.today-fill, .today-photo, .today-label, .today-arrow { transition: none; }
+	}
+
+	.section-title { font-size: clamp(2.3rem, 4.4vw, 3.9rem); line-height: 1.02; letter-spacing: -0.015em; font-weight: 500; }
+
+	.btn-primary { transition: background-color .3s, box-shadow .4s; box-shadow: 0 10px 30px -12px rgb(153 27 30 / .7); }
+	.btn-primary:hover { background: #7d1518; }
+
+	/* Cronología: una columna con línea a la izquierda; desde lg, alterna lados
+	   y cada hito se solapa en vertical con el anterior para acortar el recorrido. */
+	.history-list { position: relative; border-left: 1px solid rgb(var(--line-strong)); padding-left: 1.75rem; }
+	.history-item { padding-bottom: 3rem; }
+	.history-item:last-child { padding-bottom: 0; }
+	.timeline-marker { left: calc(-1.75rem - 0.3125rem - 0.5px); }
+	@media (min-width: 640px) {
+		.history-list { padding-left: 2.5rem; }
+		.timeline-marker { left: calc(-2.5rem - 0.3125rem - 0.5px); }
+	}
+	@media (min-width: 1024px) {
+		.history-list {
+			display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 0;
+			border-left: 0; padding-left: 0;
 		}
+		.history-list::before {
+			content: ""; position: absolute; top: 0; bottom: 0; left: 50%;
+			width: 1px; background: rgb(var(--line-strong));
+		}
+		/* Cada hito ocupa cinco filas y comparte dos con el siguiente: solape de dos quintos. */
+		.history-item { padding-bottom: 1.5rem; grid-row: calc(var(--i) * 3 + 1) / span 5; }
+		.history-item:last-child { padding-bottom: 0; }
+		.history-item:nth-child(odd) { grid-column: 1; text-align: right; padding-right: 1.6rem; }
+		.history-item:nth-child(even) { grid-column: 2; padding-left: 1.6rem; }
+		/* Letra menor: la cronología comparte fila con el título de la sección. */
+		.history-item > p:first-of-type { font-size: 1rem; }
+		.history-item h3 { font-size: 1.3rem; margin-top: .5rem; }
+		.history-item .history-text { max-width: none; margin-top: .5rem; font-size: .9rem; line-height: 1.6; }
+		.history-item:nth-child(odd) .history-text { margin-left: auto; }
+		/* Rayita del rombo a la fecha. */
+		.history-item::after {
+			content: ""; position: absolute; top: calc(0.375rem + 0.3125rem); width: 0.7rem; height: 1px;
+			background: rgb(var(--brand-accent) / .6);
+		}
+		.history-item:nth-child(odd)::after { right: 0.6rem; }
+		.history-item:nth-child(even)::after { left: 0.6rem; }
+		.history-item:nth-child(odd) .timeline-marker { left: auto; right: calc(-0.3125rem - 0.5px); }
+		.history-item:nth-child(even) .timeline-marker { left: calc(-0.3125rem - 0.5px); }
+	}
+
+	.identity-item + .identity-item { border-top: 1px solid rgb(244 242 239 / .3); }
+	@media (min-width: 768px) {
+		.identity-item + .identity-item { border-top: 0; border-left: 1px solid rgb(244 242 239 / .3); }
 	}
 </style>

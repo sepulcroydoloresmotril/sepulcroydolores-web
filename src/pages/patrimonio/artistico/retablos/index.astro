@@ -1,0 +1,37 @@
+---
+import ContentPage from "../../../../components/page/ContentPage.astro";
+import ProseSection from "../../../../components/page/ProseSection.astro";
+import Figure from "../../../../components/page/Figure.astro";
+import ImageGallery from "../../../../components/page/ImageGallery.astro";
+import { getLocale, getTranslations, type Locale } from "../../../../lib/i18n";
+
+const locale: Locale = Astro.props.locale ?? getLocale(Astro.url.pathname);
+const translations = getTranslations(locale);
+const t = translations.patrimonio;
+const page = t.retablos;
+---
+
+<ContentPage heroImage="doloresRetablo"
+	title={page.title}
+	metaTitle={page.meta.title}
+	description={page.meta.description}
+	keywords={page.meta.keywords}
+	path="/patrimonio/artistico/retablos"
+	locale={locale}
+	eyebrow={page.eyebrow}
+	lead={page.lead}
+	image="retabloAntiguaVirgen1935" 
+>
+	<ProseSection title={page.ligeroTitle} paragraphs={page.ligeroParagraphs} />
+	<ImageGallery images={["doloresRetablo", "retabloUrnaAntiguo"]} locale={locale} />
+	<ProseSection title={page.marmolTitle} paragraphs={page.marmolParagraphs} />
+	<ImageGallery images={["bocetoCapilla", "obraCapilla"]} locale={locale} />
+	<Figure image="capilla2005" locale={locale} class="max-w-3xl" />
+	<section aria-labelledby="memoria" class="space-y-10">
+		<ProseSection id="memoria" title={page.memoryTitle} paragraphs={[page.memoryIntro]} />
+		<ProseSection title={page.virgenTitle} paragraphs={page.virgenParagraphs} level={3} />
+		<ImageGallery images={["retabloAntiguaVirgen1935", "dolorosaAntiguaCandeleria"]} locale={locale} />
+		<ProseSection title={page.capillaTitle} paragraphs={page.capillaParagraphs} level={3} />
+		<ImageGallery images={["dibujoCapillaDolores1929", "capillaDoloresInterior"]} locale={locale} />
+	</section>
+</ContentPage>

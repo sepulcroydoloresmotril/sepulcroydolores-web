@@ -1,0 +1,36 @@
+---
+import ContentPage from "../../../components/page/ContentPage.astro";
+import ProseSection from "../../../components/page/ProseSection.astro";
+import CardGrid from "../../../components/page/CardGrid.astro";
+import Figure from "../../../components/page/Figure.astro";
+import Timeline from "../../../components/page/Timeline.astro";
+import type { ImageKey } from "../../../data/images";
+import { getLocale, getTranslations, type Locale } from "../../../lib/i18n";
+
+const locale: Locale = Astro.props.locale ?? getLocale(Astro.url.pathname);
+const translations = getTranslations(locale);
+const t = translations.patrimonio;
+const page = t.artistico;
+const cards = page.cards.map((c) => ({ ...c, image: c.image as ImageKey | undefined }));
+---
+
+<ContentPage heroImage="pasosInterior"
+	title={page.title}
+	metaTitle={page.meta.title}
+	description={page.meta.description}
+	keywords={page.meta.keywords}
+	path="/patrimonio/artistico"
+	locale={locale}
+	eyebrow={page.eyebrow}
+	lead={page.lead}
+	
+>
+	<ProseSection title={page.lossTitle} paragraphs={page.lossParagraphs} />
+	<Figure image="plantaIglesiaMayor1937" locale={locale} />
+	<ProseSection title={page.rebuildTitle} paragraphs={[page.rebuildLead]}>
+		<Timeline items={page.timeline} />
+	</ProseSection>
+	<ProseSection title={page.cardsTitle}>
+		<CardGrid items={cards} locale={locale} columns={2} />
+	</ProseSection>
+</ContentPage>

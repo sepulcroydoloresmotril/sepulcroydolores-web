@@ -1,0 +1,80 @@
+---
+import ContentPage from "../../../components/page/ContentPage.astro";
+import ProseSection from "../../../components/page/ProseSection.astro";
+import FactList from "../../../components/page/FactList.astro";
+import Pending from "../../../components/page/Pending.astro";
+import { getLocale, getTranslations, type Locale } from "../../../lib/i18n";
+
+const locale: Locale = Astro.props.locale ?? getLocale(Astro.url.pathname);
+const translations = getTranslations(locale);
+const t = translations.patrimonio;
+const page = t.literario;
+const poem = page.poem;
+---
+
+<ContentPage
+	title={page.title}
+	metaTitle={page.meta.title}
+	description={page.meta.description}
+	keywords={page.meta.keywords}
+	path="/patrimonio/literario"
+	locale={locale}
+	eyebrow={page.eyebrow}
+	lead={page.lead}
+	
+>
+	<ProseSection title={page.poemTitle}>
+		<FactList
+			locale={locale}
+			items={[
+				{ term: page.poemLabels.title, value: poem.title || undefined },
+				{ term: page.poemLabels.author, value: poem.author || undefined },
+				{ term: page.poemLabels.date, value: poem.date || undefined },
+			]}
+		/>
+		<h3 class="font-garamond text-2xl font-semibold text-brand-black dark:text-brand-pearl !normal-case">{page.poemLabels.text}</h3>
+		{
+			poem.stanzas.length > 0 ? (
+				<div class="space-y-6 font-garamond text-xl italic leading-8">
+					{poem.stanzas.map((stanza) => (
+						<p>
+							{stanza.map((line, i) => (
+								<>
+									{line}
+									{i < stanza.length - 1 && <br />}
+								</>
+							))}
+						</p>
+					))}
+					<p class="not-italic text-lg text-brand-black/70 dark:text-brand-pearl/70">— {poem.author}</p>
+				</div>
+			) : (
+				<Pending locale={locale} missing={page.poemMissing} />
+			)
+		}
+		{
+			poem.authorBio && (
+				<>
+					<h3 class="font-garamond text-2xl font-semibold text-brand-black dark:text-brand-pearl !normal-case">{page.poemLabels.aboutAuthor}</h3>
+					<p class="font-lato text-base leading-8 text-brand-black/80 dark:text-brand-pearl/80">{poem.authorBio}</p>
+				</>
+			)
+		}
+	</ProseSection>
+	<ProseSection title={page.textsTitle} paragraphs={[page.textsIntro]}>
+		{
+			page.texts.length > 0 ? (
+				<ul class="space-y-3">
+					{page.texts.map((x) => (
+						<li>
+							{x.url ? <a href={x.url} target="_blank" rel="noopener">{x.title}</a> : <span>{x.title}</span>}
+							<span class="text-brand-black/70 dark:text-brand-pearl/60"> · {x.author} · {x.year}</span>
+						</li>
+					))}
+				</ul>
+			) : (
+				<Pending locale={locale} missing={page.textsEmptyMissing} />
+			)
+		}
+	</ProseSection>
+</ContentPage>

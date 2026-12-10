@@ -1,0 +1,30 @@
+---
+import ContentPage from "../../../../components/page/ContentPage.astro";
+import ProseSection from "../../../../components/page/ProseSection.astro";
+import { getLocale, getTranslations, localizeHref, type Locale } from "../../../../lib/i18n";
+
+const locale: Locale = Astro.props.locale ?? getLocale(Astro.url.pathname);
+const t = getTranslations(locale).cofradia.sede;
+const page = t.hours;
+---
+
+<ContentPage
+	title={page.title}
+	metaTitle={`${page.title} | ${t.title}`}
+	description={page.summary}
+	keywords={t.meta.keywords}
+	path="/cofradia/sede-canonica/horarios"
+	locale={locale}
+	eyebrow={t.eyebrow}
+	lead={page.summary}
+	heroImage="iglesiaMayorExterior2025"
+	image="iglesiaMayorExterior2025"
+>
+	<ProseSection id="horarios" title={t.hours.title} paragraphs={[t.hours.text]}>
+		<p>
+			<a href={localizeHref("/cultos/tercer-domingo", locale)}>{t.hours.cultosLink}</a>
+			·
+			<a href={localizeHref("/contacto", locale)}>{t.hours.contactLink}</a>
+		</p>
+	</ProseSection>
+</ContentPage>

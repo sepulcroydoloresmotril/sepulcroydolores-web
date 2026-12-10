@@ -1,0 +1,35 @@
+---
+import ContentPage from "../../../../components/page/ContentPage.astro";
+import ProseSection from "../../../../components/page/ProseSection.astro";
+import FactList from "../../../../components/page/FactList.astro";
+import Figure from "../../../../components/page/Figure.astro";
+import ImageGallery from "../../../../components/page/ImageGallery.astro";
+import { getLocale, getTranslations, type Locale } from "../../../../lib/i18n";
+
+const locale: Locale = Astro.props.locale ?? getLocale(Astro.url.pathname);
+const translations = getTranslations(locale);
+const t = translations.patrimonio;
+const page = t.pasoVirgen;
+---
+
+<ContentPage
+	title={page.title}
+	metaTitle={page.meta.title}
+	description={page.meta.description}
+	keywords={page.meta.keywords}
+	path="/patrimonio/artistico/paso-virgen-de-los-dolores"
+	locale={locale}
+	eyebrow={page.eyebrow}
+	lead={page.lead}
+	heroImage="palioNoche" image="palioNoche" 
+>
+	<ProseSection title={page.historyTitle} paragraphs={page.historyParagraphs} />
+	<ProseSection title={page.stateTitle}>
+		<FactList locale={locale} items={page.facts} />
+	</ProseSection>
+	<Figure image="palioPuerta" locale={locale} class="max-w-3xl" />
+	<section aria-label={page.galleryTitle} class="space-y-6">
+		<h2 class="font-garamond font-semibold text-brand-black dark:text-brand-pearl !normal-case !text-3xl !leading-tight">{page.galleryTitle}</h2>
+		<ImageGallery images={["pasoVirgen1935", "pasoVirgen1957", "pasoVirgen1982", "palio1989", "pasoVirgen2006"]} locale={locale} />
+	</section>
+</ContentPage>

@@ -2,10 +2,18 @@
 import Header from '../components/Header.astro'
 import Footer from '../components/Footer.astro'
 import SpeedInsights from '@vercel/speed-insights/astro'
-import { getLocale, type Locale } from '../lib/i18n'
+import { ClientRouter } from 'astro:transitions'
+import { getLocale, localizedPath, type Locale } from '../lib/i18n'
 
-import '@fontsource-variable/eb-garamond'
-import '@fontsource/lato'
+// Fuentes: archivos latinos (se precargan) y latinos extendidos de EB Garamond y Lato.
+// Las reglas @font-face van en un <style> persistente (ver <head>). Ser idéntico no basta:
+// ClientRouter reemplaza los estilos en línea salvo que tengan transition:persist.
+// Al conservar el nodo se mantienen las FontFace cargadas y se evita el salto al navegar,
+// incluso con font-display:swap y los archivos ya precargados o en caché.
+import garamondLatin from '@fontsource-variable/eb-garamond/files/eb-garamond-latin-wght-normal.woff2?url'
+import garamondLatinExt from '@fontsource-variable/eb-garamond/files/eb-garamond-latin-ext-wght-normal.woff2?url'
+import latoLatin from '@fontsource/lato/files/lato-latin-400-normal.woff2?url'
+import latoLatinExt from '@fontsource/lato/files/lato-latin-ext-400-normal.woff2?url'
 
 interface Props {
 	title: string;
@@ -25,6 +33,21 @@ const {
 const { PUBLIC_SITE_URL } = import.meta.env
 const url = PUBLIC_SITE_URL + (pathname.startsWith('/') ? pathname : '/' + pathname)
 const locale = requestedLocale ?? getLocale(pathname)
+const siteBase = PUBLIC_SITE_URL ?? ''
+const alternateEs = siteBase + localizedPath(pathname, 'es')
+const alternateEn = siteBase + localizedPath(pathname, 'en')
+
+// Rangos de fontsource (latin y latin-ext).
+const LATIN = 'U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD'
+const LATIN_EXT = 'U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF'
+const fontFaces = [
+	[`'EB Garamond Variable'`, garamondLatinExt, `format('woff2-variations')`, '400 800', LATIN_EXT],
+	[`'EB Garamond Variable'`, garamondLatin, `format('woff2-variations')`, '400 800', LATIN],
+	[`'Lato'`, latoLatinExt, `format('woff2')`, '400', LATIN_EXT],
+	[`'Lato'`, latoLatin, `format('woff2')`, '400', LATIN],
+].map(([family, url, format, weight, range]) =>
+	`@font-face{font-family:${family};font-style:normal;font-display:swap;font-weight:${weight};src:url(${url}) ${format};unicode-range:${range}}`
+).join('')
 
 
 ---
@@ -37,11 +60,12 @@ const locale = requestedLocale ?? getLocale(pathname)
 		<meta name="viewport" content="width=device-width" />
 		<meta name="keywords" content={keywords} />
 		<meta name="description" content={description} />
+		<slot name="head" />
 
-    	<!-- Favicon -->
-		<link rel="icon" type="image/webp" href="/img/escudo.webp">
-		<link rel="alternate icon" type="image/png" href="/img/escudo.png">
-		
+    	<!-- El favicon sigue el tema del navegador/sistema, que es el fondo de la pestaña. -->
+		<link rel="icon" type="image/webp" sizes="64x64" href="/img/identidad/favicon-light.webp" media="(prefers-color-scheme: light)">
+		<link rel="icon" type="image/webp" sizes="64x64" href="/img/identidad/favicon-dark.webp" media="(prefers-color-scheme: dark)">
+
     	<!-- Author -->
 		<meta name="author" content="Fenrig Dev" />
 
@@ -51,7 +75,7 @@ const locale = requestedLocale ?? getLocale(pathname)
 		<meta property="og:title" content={title}>
 		<meta property="og:description" content={description}>
 		<meta property="og:image" content={image}>
-		
+
 		<!-- Twitter Card -->
 		<meta name="twitter:card" content="summary_large_image">
 		<meta property="twitter:url" content={url}>
@@ -60,18 +84,44 @@ const locale = requestedLocale ?? getLocale(pathname)
 		<meta name="twitter:image" content={image}>
 
 		<meta name="robots" content="index, follow">
+		<link rel="alternate" hreflang="es" href={alternateEs}>
+		<link rel="alternate" hreflang="en" href={alternateEn}>
+
+		<ClientRouter />
+
+		<script is:inline>
+			// Navegación con ClientRouter (una sola vez, aunque el router vuelva a ejecutar este script).
+			if (!window.__sepulcroRouter) {
+				window.__sepulcroRouter = true;
+				// Foto y título solo viajan de la tarjeta a la cabecera, nunca de vuelta: al salir, la cabecera
+				// de esta página no se ofrece; al llegar, las tarjetas tampoco. La vuelta queda en un fundido.
+				document.addEventListener("astro:before-preparation", () => {
+					document.documentElement.classList.add("vt-leaving");
+				});
+				document.addEventListener("astro:before-swap", (event) => {
+					const next = event.newDocument.documentElement;
+					// El tema elegido se conserva: el HTML nuevo llega siempre con la clase "dark" del servidor.
+					next.classList.toggle("dark", document.documentElement.classList.contains("dark"));
+					// vt-arrival: la cabecera no repite su entrada (ver ContentPage).
+					next.classList.add("vt-arrival", "vt-in");
+					event.viewTransition.finished.finally(() => document.documentElement.classList.remove("vt-in"));
+				});
+				// Estado de la cabecera antes de capturar la página nueva (scroll restaurado al volver).
+				document.addEventListener("astro:after-swap", () => {
+					const header = document.getElementById("header-nav");
+					header?.classList.toggle("is-scrolled", window.scrollY > 24);
+					header?.style.setProperty("--header-surface-opacity", String(Math.min(Math.max(window.scrollY, 0) / 64, 1)));
+				});
+			}
+		</script>
 
 		<title>{title}</title>
 
-		<link
-      		rel="preload"
-			href="/fonts/roman_sd.ttf"
-			as="font"
-			type="font/ttf"
-			crossorigin
-		/>
+		<style is:inline transition:persist="site-fonts" set:html={fontFaces}></style>
+		<link transition:persist="garamond-preload" rel="preload" href={garamondLatin} as="font" type="font/woff2" crossorigin />
+		<link transition:persist="lato-preload" rel="preload" href={latoLatin} as="font" type="font/woff2" crossorigin />
 	</head>
-	<body class="bg-brand-pearl text-brand-black dark:bg-brand-black dark:text-brand-pearl">
+	<body class="bg-brand-pearl text-brand-black antialiased dark:bg-brand-black dark:text-brand-pearl">
 		{header && <Header locale={locale} />}
 		<slot />
 		{footer && <Footer locale={locale} />}
@@ -80,15 +130,37 @@ const locale = requestedLocale ?? getLocale(pathname)
 </html>
 
 <style is:global>
+	/*
+	 * Paleta: el rojo de la cofradía manda; el dorado queda para el LXXV y algún filete.
+	 * Superficies sólidas por tema (nada de transparencias que en oscuro se pierden).
+	 */
 	:root {
 		color-scheme: light;
-		--scrollbar-thumb: rgba(0, 0, 0, 0.3);
-		--scrollbar-track: rgba(0, 0, 0, 0.08);
+		--brand-gold: 114 91 40;          /* #725B28 */
+		--brand-accent: 153 27 30;        /* #991B1E */
+		--surface: 252 251 249;           /* tarjetas, bloques */
+		--surface-2: 235 230 223;         /* bloques destacados */
+		--line: 222 215 208;              /* filetes */
+		--line-strong: 186 176 167;
+		--muted: 92 84 80;                /* texto secundario: 6,4:1 sobre perla */
+		--scrollbar-thumb: rgba(25, 25, 25, 0.28);
+		--scrollbar-track: transparent;
+		--ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);   /* curva única de la web */
+	}
+	/* Oscuro y secciones siempre oscuras: rojo vivo (#F2545A): 5,2:1 sobre el fondo y 4,6:1 sobre surface. */
+	:root.dark,
+	.surface-dark {
+		--brand-gold: 191 162 94;         /* #BFA25E */
+		--brand-accent: 242 84 90;      /* #F2545A */
+		--surface: 35 35 35;              /* #232323 */
+		--surface-2: 45 45 45;            /* #2D2D2D */
+		--line: 62 62 62;                 /* #3E3E3E */
+		--line-strong: 96 96 96;
+		--muted: 176 176 176;             /* #B0B0B0 */
 	}
 	:root.dark {
 		color-scheme: dark;
-		--scrollbar-thumb: rgba(255, 255, 255, 0.3);
-		--scrollbar-track: rgba(255, 255, 255, 0.12);
+		--scrollbar-thumb: rgba(244, 242, 239, 0.22);
 	}
 	@font-face {
 		font-family: 'Roman SD';
@@ -107,6 +179,7 @@ const locale = requestedLocale ?? getLocale(pathname)
 		line-height: 1.05;
 	}
 	h1.font-garamond {
+		font-weight: 700;
 		font-size: clamp(2.35rem, 5vw, 4.5rem);
 	}
 	h2.font-garamond {
@@ -115,37 +188,106 @@ const locale = requestedLocale ?? getLocale(pathname)
 	h3.font-garamond {
 		font-size: clamp(1.2rem, 2vw, 1.7rem);
 	}
+	html { scroll-padding-top: 8rem; }
+	/* Menú móvil abierto: scroll bloqueado, con el hueco de la barra para que nada se desplace. */
+	html.menu-locked { overflow: hidden; padding-right: var(--scrollbar-gap, 0px); }
+	html.menu-locked #header-nav { width: calc(100% - var(--scrollbar-gap, 0px)); }
+	h1, h2, h3 { text-wrap: balance; }
+	:focus-visible {
+		outline: 2px solid rgb(var(--brand-accent));
+		outline-offset: 3px;
+	}
+	::selection { color: #fff; background: #991B1E; }
+	html { accent-color: #991B1E; caret-color: rgb(var(--brand-accent)); }
+	a { text-underline-offset: 0.22em; text-decoration-thickness: 1px; }
+	:where(table, time, .tabular) { font-variant-numeric: tabular-nums lining-nums; }
 	body {
 		margin: 0;
 		padding: 0;
 		box-sizing: border-box;
-		width: 100vw;
+		width: 100%;
 		/* height: 100vh; */
 		/* overflow: hidden; */
-		overflow-x: hidden;
+		/* clip y no hidden: hidden convierte el body en contenedor de scroll cuando <html> bloquea
+		   el scroll (visor de fotos, menú móvil) y los sticky saltan de sitio. */
+		overflow-x: clip;
 		/* height: 1500px; */
-		display: ;
+
 	}
-	
-      
+
+
 	::-webkit-scrollbar {
         width: 8px;
 		background: transparent;
 	}
 	::-webkit-scrollbar-track {
-		margin-top: 100px;
 		background: var(--scrollbar-track);
-		backdrop-filter: blur(10px);
-		border-radius: 5px;
-
 	}
 	::-webkit-scrollbar-thumb {
 		background: var(--scrollbar-thumb);
-		backdrop-filter: blur(10px);
 		border-radius: 5px;
 	}
 	::-webkit-scrollbar-thumb:hover {
 		background: color-mix(in srgb, var(--scrollbar-thumb) 70%, transparent);
 	}
 
+	/* Cambio de tema: todo cambia a la vez (sin transiciones de color a destiempo). */
+	html.theme-switching *,
+	html.theme-switching *::before,
+	html.theme-switching *::after {
+		transition: none !important;
+	}
+
+	/*
+	 * Transiciones entre páginas (ClientRouter de Astro): fundido breve.
+	 * La cabecera tiene nombre propio para quedarse fija; la foto y el título de una tarjeta
+	 * viajan a la cabecera de la página a la que enlaza (ver lib/viewTransitions.ts).
+	 */
+	::view-transition-old(root),
+	::view-transition-new(root) {
+		animation-duration: 250ms;
+		animation-timing-function: var(--ease-out-expo);
+	}
+	#header-nav { view-transition-name: site-header; }
+	/* Solo de tarjeta a cabecera (ver el script de <head>). */
+	html.vt-leaving [data-vt="hero"],
+	html.vt-in [data-vt="card"] { view-transition-name: none !important; }
+	/* Al abrir el visor de fotos solo viaja la foto; lo demás no se pinta por encima del visor. */
+	html.vt-viewer [data-vt],
+	html.vt-viewer #header-nav { view-transition-name: none !important; }
+	::view-transition-group(site-header) {
+		animation-duration: 250ms;
+		animation-timing-function: var(--ease-out-expo);
+	}
+	::view-transition-group(*.vt-foto),
+	::view-transition-group(*.vt-titulo) {
+		animation-duration: 450ms;
+		animation-timing-function: var(--ease-out-expo);
+	}
+	::view-transition-old(*.vt-foto),
+	::view-transition-new(*.vt-foto),
+	::view-transition-old(*.vt-titulo),
+	::view-transition-new(*.vt-titulo) {
+		animation-duration: 450ms;
+		animation-timing-function: var(--ease-out-expo);
+	}
+	/* La foto cambia de proporción al viajar: se recorta, no se deforma. */
+	::view-transition-old(*.vt-foto),
+	::view-transition-new(*.vt-foto) {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+	}
+	/* El texto no se estira: cada versión se funde a su tamaño, anclada arriba a la izquierda. */
+	::view-transition-old(*.vt-titulo),
+	::view-transition-new(*.vt-titulo) {
+		width: 100%;
+		height: 100%;
+		object-fit: none;
+		object-position: left top;
+	}
+	/* Reducir movimiento: se conserva el fundido, nada se desplaza. */
+	@media (prefers-reduced-motion: reduce) {
+		::view-transition-group(*) { animation: none; }
+	}
 </style>

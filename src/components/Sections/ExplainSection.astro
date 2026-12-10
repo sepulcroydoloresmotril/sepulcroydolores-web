@@ -1,4 +1,6 @@
 ---
+import { Image } from "astro:assets";
+import { cristoRostro } from "../../data/siteImages";
 import SectionTitle from "../SectionTitle.astro";
 import { getTranslations, type Locale } from "../../lib/i18n";
 
@@ -6,69 +8,13 @@ const { locale = "es" as Locale } = Astro.props;
 const translations = getTranslations(locale);
 ---
 
-<section id="explain" class="max-w-7xl mx-auto my-24 mt-12 px-6 [1025px]:px-0">
+<section id="explain">
     <SectionTitle>{translations.conferences.background.title}</SectionTitle>
-    <div id="explain-grid" class="max-w[70ch] text-xl text-brand-black/70 dark:text-brand-pearl/80 [text-wrap:pretty] mt-4">
-        <p class="leading-7">
-            {translations.conferences.background.paragraphs[0]}
-        </p>
-        <p class="myleading-7">
-            {translations.conferences.background.paragraphs[1]}
-        </p>
-        <p class="leading-7">
-            {translations.conferences.background.paragraphs[2]}
-        </p>
-        <picture>
-            <source srcset="/img/cristo_yacente_cara.jpg" type="image/webp" />
-            <img
-                src="/img/cristo_yacente_cara.jpg"
-                alt={translations.conferences.background.imageAlt}
-                class="mx-auto w-auto lg:w-72 md:self-center"
-            />
-        </picture>
+    <div class="grid items-start gap-6 md:grid-cols-[1fr_2fr] md:gap-10 text-lg text-brand-black/70 dark:text-brand-pearl/80 [text-wrap:pretty] mt-4">
+        <Image src={cristoRostro} format="webp" quality={82} alt={translations.conferences.background.imageAlt}
+            loading="lazy" class="w-full max-w-sm self-start" />
+        <div class="max-w-[68ch] space-y-4 leading-8">
+            {translations.conferences.background.paragraphs.map(paragraph => <p>{paragraph}</p>)}
+        </div>
     </div>
 </section>
-
-<style>
-    #explain-grid > p:nth-child(1) { grid-area: p1; }
-    #explain-grid > p:nth-child(2) { grid-area: p2; }
-    #explain-grid > p:nth-child(3) { grid-area: p3; }
-    #explain-grid > picture { grid-area: img; }
-
-    #explain-grid {
-        display: grid;
-        row-gap: 2rem;
-        column-gap: 0;
-        grid-template-areas:
-            "p1"
-            "img"
-            "p2"
-            "p3";
-    }
-
-    @media (min-width: 768px) {
-        picture {
-            align-self: center;
-            justify-self: center;
-            place-self: center;
-        }
-
-        #explain-grid {
-            row-gap: 2rem;
-            column-gap: 2rem;
-            grid-template-areas:
-                "img p1"
-                "img p2"
-                "img p3";
-        }
-    }
-
-    @media (min-width: 1024px) {
-        #explain-grid {
-            grid-template-areas:
-                "img p1"
-                "img p2"
-                "img p3";
-        }
-    }
-</style>

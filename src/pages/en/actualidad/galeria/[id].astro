@@ -1,0 +1,11 @@
+---
+import { getAlbum } from "../../../../data/galeria";
+import { getLocale, type Locale } from "../../../../lib/i18n";
+import Album from "../../../actualidad/galeria/_Album.astro";
+
+const locale: Locale = getLocale(Astro.url.pathname);
+const album = getAlbum(Astro.params.id ?? "");
+if (!album) return Astro.rewrite("/404");
+---
+
+<Album album={album} locale={locale} />

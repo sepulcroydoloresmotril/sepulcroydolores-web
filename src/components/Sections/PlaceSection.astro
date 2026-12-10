@@ -1,10 +1,5 @@
 ---
 import SectionTitle from "../SectionTitle.astro";
-import IconInstagram from "../icons/IconInstagram.astro";
-import IconFacebook from "../icons/IconFacebook.astro";
-import IconCalendar from "../icons/IconCalendar.astro";
-import IconEmail from "../icons/IconEmail.astro";
-import IconClock from "../icons/IconClock.astro";
 import IconMap from "../icons/IconMap.astro";
 import Link from "../Link.astro";
 import IconWeb from "../icons/IconWeb.astro";
@@ -18,13 +13,13 @@ const PUBLIC_MOTRIL_MAPS_URL = "https://www.google.com/maps/place//data=!4m2!3m1
 const GOOGLE_MAPS_EMBED_URL = "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3197.0922319055967!2d-3.524018323732191!3d36.744357170844694!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xd7190963bb7c125%3A0xce098db06093a660!2sCentro%20de%20Arte%20Jos%C3%A9%20Hern%C3%A1ndez%20Quero!5e0!3m2!1ses!2ses!4v1705340530872!5m2!1ses!2ses";
 ---
 
-<section id="Location" class="max-w-7xl mx-auto my-24 px-6 [1025px]:px-0">
+<section id="Location">
 	<SectionTitle>{translations.conferences.location.title}</SectionTitle>
 	<div class="grid grid-cols-1 sm:grid-cols-2 gap-10 ">
 		<iframe
-            class="w-full h-full "
+            title={translations.conferences.location.venue} class="min-h-64 w-full h-full"
 			src={GOOGLE_MAPS_EMBED_URL}
-			
+
 			style="border:0;"
 			allowfullscreen=""
 			loading="lazy"
@@ -32,22 +27,22 @@ const GOOGLE_MAPS_EMBED_URL = "https://www.google.com/maps/embed?pb=!1m18!1m12!1
         />
         <div class="py-1">
             <h3
-                class="text-5xl font-bold text-left"
+                class="font-garamond !normal-case !text-3xl text-left"
             >{translations.conferences.location.venue}</h3>
             <span
-                class=" text-3xl font-thin text-left block text-brand-black/60 dark:text-brand-pearl/70"
+                class=" text-3xl font-thin text-left block text-brand-black/70 dark:text-brand-pearl/70"
             >{translations.conferences.location.venueSubtitle}</span>
             <p class="mt-10 mb-7">
                 {translations.conferences.location.description}
             </p>
             <div class="text-brand-black dark:text-brand-pearl w-full flex flex-col gap-3 pb-4 items-end">
                 <span class="flex flex-row gap-3 font-semibold items-stretch">
-                    <Link class="text-xl text-brand-black/70 hover:text-brand-red dark:text-brand-pearl/80" target="_blank" href={PUBLIC_MOTRIL_PLACE_URL}>{translations.conferences.location.website}</Link>
-                    <IconWeb size="32" />                
+                    <Link class="text-xl text-brand-black/70 hover:text-brand-accent dark:text-brand-pearl/80" target="_blank" href={PUBLIC_MOTRIL_PLACE_URL}>{translations.conferences.location.website}</Link>
+                    <IconWeb size="32" />
                 </span>
                 <span class="flex flex-row gap-3 items-stretch font-semibold">
-                    <Link class="text-xl text-brand-black/70 hover:text-brand-red dark:text-brand-pearl/80" target="_blank" href={PUBLIC_MOTRIL_MAPS_URL}>{translations.conferences.location.address}</Link>
-                    <IconMap size="32" />                
+                    <Link class="text-xl text-brand-black/70 hover:text-brand-accent dark:text-brand-pearl/80" target="_blank" href={PUBLIC_MOTRIL_MAPS_URL}>{translations.conferences.location.address}</Link>
+                    <IconMap size="32" />
                 </span>
 
             </div>
