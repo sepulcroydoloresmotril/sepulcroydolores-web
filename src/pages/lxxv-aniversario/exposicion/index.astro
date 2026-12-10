@@ -1,0 +1,59 @@
+---
+import ContentPage from "../../../components/page/ContentPage.astro";
+import ProseSection from "../../../components/page/ProseSection.astro";
+import FactList from "../../../components/page/FactList.astro";
+import Callout from "../../../components/page/Callout.astro";
+import ImageGallery from "../../../components/page/ImageGallery.astro";
+import { getLocale, getTranslations, type Locale } from "../../../lib/i18n";
+
+const locale: Locale = Astro.props.locale ?? getLocale(Astro.url.pathname);
+const translations = getTranslations(locale);
+const t = translations.lxxv.exposicion;
+const h = "font-garamond font-semibold text-brand-black dark:text-brand-pearl !normal-case !text-2xl !leading-tight";
+---
+
+<ContentPage
+	title={t.title}
+	metaTitle={t.meta.title}
+	description={t.meta.description}
+	keywords={t.meta.keywords}
+	path="/lxxv-aniversario/exposicion"
+	locale={locale}
+	eyebrow={t.eyebrow}
+	lead={t.lead}
+	heroImage="capillaDoloresLienzoMater"
+	image="capillaDoloresLienzoMater"
+>
+	<Callout variant="note">{translations.lxxv.common.programNote}</Callout>
+	<ProseSection paragraphs={t.intro} />
+
+	<section aria-labelledby="ambitos">
+		<h2 id="ambitos" class="font-garamond font-semibold text-brand-black dark:text-brand-pearl !normal-case !text-3xl sm:!text-4xl !leading-tight">{t.ambitosTitle}</h2>
+		<ol class="mt-6 grid list-none gap-5 p-0 sm:grid-cols-2">
+			{
+				t.ambitos.map((ambito, i) => (
+					<li class="rounded-md border border-line bg-surface p-6">
+						<p class="font-lato text-xs font-bold uppercase tracking-[0.2em] text-brand-gold">{i + 1}</p>
+						<h3 class={h + " mt-1"}>{ambito.title}</h3>
+						<p class="mt-3 font-lato text-sm leading-7 text-brand-black/75 dark:text-brand-pearl/75">{ambito.text}</p>
+					</li>
+				))
+			}
+		</ol>
+	</section>
+
+	<section aria-labelledby="datos" class="max-w-3xl">
+		<h2 id="datos" class="font-garamond font-semibold text-brand-black dark:text-brand-pearl !normal-case !text-3xl sm:!text-4xl !leading-tight">{t.factsTitle}</h2>
+		<FactList
+			class="mt-6"
+			locale={locale}
+			items={[
+				{ term: t.facts.date, value: t.facts.dateValue },
+				{ term: t.facts.place },
+				{ term: t.facts.organizer, value: t.facts.organizerValue },
+			]}
+		/>
+	</section>
+
+	<ImageGallery images={["retratoBelluga1762", "altarBendicionDolorosa1952"]} locale={locale} />
+</ContentPage>

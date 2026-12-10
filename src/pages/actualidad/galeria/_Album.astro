@@ -1,0 +1,80 @@
+---
+import ContentPage from "../../../components/page/ContentPage.astro";
+import AlbumGallery from "../../../components/page/AlbumGallery.astro";
+import { formatAlbumDate, getAlbums, type Album } from "../../../data/galeria";
+import { getTranslations, localizedPath, type Locale } from "../../../lib/i18n";
+
+interface Props {
+	album: Album;
+	locale: Locale;
+}
+
+const { album, locale } = Astro.props;
+const translations = getTranslations(locale);
+const t = translations.actualidad.galeria;
+const path = `/actualidad/galeria/${album.id}`;
+const eyebrow = [formatAlbumDate(album.date, locale), `${album.images.length} ${t.photos}`].filter(Boolean).join(" · ");
+
+// Álbum anterior y siguiente, en el orden de la galería.
+const albums = getAlbums();
+const index = albums.findIndex((item) => item.id === album.id);
+const previous = index > 0 ? albums[index - 1] : undefined;
+const next = index < albums.length - 1 ? albums[index + 1] : undefined;
+const albumHref = (item: Album) => localizedPath(`/actualidad/galeria/${item.id}`, locale);
+const navLink = "group flex flex-col gap-1 border-t border-line pt-4 !no-underline transition-colors hover:border-brand-accent";
+---
+
+<ContentPage
+	title={album.title[locale]}
+	metaTitle={`${album.title[locale]} | ${translations.nav.labels.galeria}`}
+	description={album.description?.[locale] ?? t.meta.description}
+	keywords={t.meta.keywords}
+	path={path}
+	locale={locale}
+	image={album.cover}
+	heroImage={album.cover}
+	eyebrow={eyebrow}
+	lead={album.description?.[locale]}
+	breadcrumbs={[
+		{ label: translations.nav.labels.home, href: localizedPath("/", locale) },
+		{ label: translations.nav.labels.actualidad, href: localizedPath("/actualidad", locale) },
+		{ label: translations.nav.labels.galeria, href: localizedPath("/actualidad/galeria", locale) },
+		{ label: album.title[locale], href: localizedPath(path, locale), current: true },
+	]}
+	sectionNav={[]}
+>
+	{
+		album.externalUrl && (
+			<p class="font-lato text-sm">
+				<a class="font-bold text-brand-accent" href={album.externalUrl} target="_blank" rel="noopener">{t.externalLink} →</a>
+			</p>
+		)
+	}
+
+	<AlbumGallery images={album.images} locale={locale} />
+
+	<nav aria-label={translations.nav.labels.galeria} class="grid gap-6 sm:grid-cols-2">
+		{
+			previous ? (
+				<a class={navLink} href={albumHref(previous)} rel="prev">
+					<span class="font-lato text-xs font-bold uppercase tracking-[0.14em] text-muted">← {t.previousAlbum}</span>
+					<span class="font-garamond text-xl font-semibold text-brand-black transition-colors group-hover:text-brand-accent dark:text-brand-pearl">{previous.title[locale]}</span>
+				</a>
+			) : (
+				<span />
+			)
+		}
+		{
+			next && (
+				<a class={`${navLink} sm:text-right`} href={albumHref(next)} rel="next">
+					<span class="font-lato text-xs font-bold uppercase tracking-[0.14em] text-muted">{t.nextAlbum} →</span>
+					<span class="font-garamond text-xl font-semibold text-brand-black transition-colors group-hover:text-brand-accent dark:text-brand-pearl">{next.title[locale]}</span>
+				</a>
+			)
+		}
+	</nav>
+
+	<p class="font-lato text-sm">
+		<a class="font-bold text-brand-accent" href={localizedPath("/actualidad/galeria", locale)}>← {t.backToList}</a>
+	</p>
+</ContentPage>

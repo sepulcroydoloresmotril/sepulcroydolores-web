@@ -1,0 +1,25 @@
+---
+import Figure from "./Figure.astro";
+import type { ImageKey } from "../../data/images";
+import type { Locale } from "../../lib/i18n";
+
+interface Props {
+	images: ImageKey[];
+	locale: Locale;
+	title?: string;
+	columns?: 2 | 3;
+	class?: string;
+}
+
+const { images, locale, title, columns = 3, class: className = "" } = Astro.props;
+const grid = columns === 2 ? "sm:grid-cols-2" : "sm:grid-cols-2 lg:grid-cols-3";
+---
+
+<section class:list={["space-y-6", className]}>
+	{title && <h2 class="font-garamond font-semibold text-brand-black dark:text-brand-pearl !normal-case !text-3xl !leading-tight">{title}</h2>}
+	<div class:list={["grid gap-6", grid]}>
+		{images.map((image) => (
+			<Figure image={image} locale={locale} aspect="aspect-[4/3]" sizes="(min-width: 1024px) 320px, (min-width: 640px) 45vw, 100vw" widths={[360, 640, 900]} />
+		))}
+	</div>
+</section>

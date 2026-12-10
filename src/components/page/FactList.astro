@@ -1,0 +1,39 @@
+---
+import { localizeHref, type Locale } from "../../lib/i18n";
+import Pending from "./Pending.astro";
+
+export interface Fact {
+	term: string;
+	/** Si falta, se muestra "Pendiente de completar". */
+	value?: string;
+	/** Convierte el valor en enlace (ruta española o URL). */
+	href?: string;
+}
+
+interface Props {
+	items: Fact[];
+	locale: Locale;
+	class?: string;
+}
+
+const { items, locale, class: className = "" } = Astro.props;
+---
+
+<dl class:list={["fact-list divide-y divide-brand-black/10 border-y border-line dark:divide-brand-pearl/10", className]}>
+	{
+		items.map((item) => (
+			<div class="grid gap-1 py-4 sm:grid-cols-[11rem_minmax(0,1fr)] sm:gap-6">
+				<dt class="font-lato text-xs font-bold uppercase tracking-[0.16em] text-brand-accent">{item.term}</dt>
+				<dd class="min-w-0 [overflow-wrap:anywhere] font-lato text-base leading-7 text-brand-black/85 dark:text-brand-pearl/85">
+					{item.value === undefined ? (
+						<Pending locale={locale} inline />
+					) : item.href ? (
+						<a href={localizeHref(item.href, locale)} class="text-brand-accent underline underline-offset-4 dark:text-brand-accent">{item.value}</a>
+					) : (
+						item.value
+					)}
+				</dd>
+			</div>
+		))
+	}
+</dl>

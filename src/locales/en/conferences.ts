@@ -7,6 +7,7 @@ const englishConferencesTranslations = {
 	hero: {
 		imageAlt: "Historic photograph of Nuestro Padre Jesús en su Santo Sepulcro",
 		title: "Lecture Series",
+		eyebrow: "Brotherhood formation",
 		subtitle: "75th anniversary of the making of Nuestro Padre Jesús en su Santo Sepulcro",
 	},
 	background: {

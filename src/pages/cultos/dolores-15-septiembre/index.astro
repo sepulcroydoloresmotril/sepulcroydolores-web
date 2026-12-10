@@ -1,0 +1,31 @@
+---
+import Figure from "../../../components/page/Figure.astro";
+import ImageGallery from "../../../components/page/ImageGallery.astro";
+import ContentPage from "../../../components/page/ContentPage.astro";
+import ProseSection from "../../../components/page/ProseSection.astro";
+import { getLocale, getTranslations, type Locale } from "../../../lib/i18n";
+
+const locale: Locale = Astro.props.locale ?? getLocale(Astro.url.pathname);
+const t = getTranslations(locale).cultos;
+const page = t.dolores15;
+---
+
+<ContentPage
+	title={page.title}
+	metaTitle={page.meta.title}
+	description={page.meta.description}
+	keywords={page.meta.keywords}
+	path="/cultos/dolores-15-septiembre"
+	locale={locale}
+	eyebrow={page.eyebrow}
+	lead={page.lead}
+	heroImage="dolores15Rostro"
+	heroPosition="center bottom"
+	image="dolorosaIllanesPrimeraSalida1952"
+>
+	{page.sections.map((section) => <ProseSection title={section.title} paragraphs={section.paragraphs} />)}
+	<ImageGallery images={["dolores15Altar", "dolores15Perfil", "dolores15Incienso", "dolores15Besamanos"]} locale={locale} />
+	<ProseSection title={locale === "en" ? "Historical images" : "Imágenes antiguas"}>
+		<Figure image="doloresAltarAntiguo" locale={locale} class="max-w-xl" />
+	</ProseSection>
+</ContentPage>

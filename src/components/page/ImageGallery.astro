@@ -1,0 +1,125 @@
+---
+/**
+ * Galería editorial: rejilla adaptable de miniaturas con su proporción original y
+ * visor modal para ver cada foto en grande con su pie y crédito.
+ * Sin JavaScript, cada miniatura enlaza a la imagen grande.
+ */
+import PhotoViewer from "./PhotoViewer.astro";
+import { Picture, getImage } from "astro:assets";
+import { images, type ImageKey } from "../../data/images";
+import { isImageVisible } from "../../lib/images";
+import { getTranslations, type Locale } from "../../lib/i18n";
+
+interface Props {
+	images: ImageKey[];
+	locale: Locale;
+	/** Máximo de columnas, limitado también por el número de fotos. */
+	columns?: 2 | 3;
+	/** Rejilla para imágenes editoriales; mosaico para álbumes. */
+	layout?: "grid" | "masonry" | "paired";
+}
+
+const { images: keys, locale, columns = 3, layout = "grid" } = Astro.props;
+const t = getTranslations(locale).actualidad.galeria;
+
+const photos = await Promise.all(
+	keys.filter(isImageVisible).map(async (key) => {
+		const entry = images[key];
+		const isSvg = entry.src.format === "svg";
+		// Versión grande para el visor: nunca más que la resolución real.
+		const large = isSvg ? { src: entry.src.src } : await getImage({ src: entry.src, width: Math.min(entry.src.width, 1920), format: "webp" });
+		return { key, entry, isSvg, large: large.src };
+	}),
+);
+// En una sola fila, cada foto recibe ancho proporcional a su relación de aspecto.
+// Así comparten altura sin encajar verticales dentro de cajas horizontales.
+const proportionalColumns = photos.map(({ entry }) => `minmax(0, ${entry.src.width / entry.src.height}fr)`).join(" ");
+const tabletTemplate = photos.length <= 2 ? proportionalColumns : "repeat(2, minmax(0, 1fr))";
+const desktopTemplate = photos.length <= columns ? proportionalColumns : `repeat(${columns}, minmax(0, 1fr))`;
+---
+
+{
+	photos.length > 0 && (
+		<div class="album-gallery" data-photo-gallery>
+			<ul class:list={["album-grid list-none p-0", { "photo-grid": layout !== "masonry", "photo-paired": layout === "paired" && photos.length === 3 }]} style={`--photo-columns: ${Math.min(columns, photos.length)}; --photo-tablet-columns: ${Math.min(2, photos.length)}; --photo-tablet-template: ${tabletTemplate}; --photo-desktop-template: ${desktopTemplate}`}>
+				{photos.map(({ entry, isSvg, large }, index) => (
+					<li class="album-item">
+						<figure class="m-0">
+						<a
+							href={large}
+							class="album-thumb group block overflow-hidden bg-surface-2 !no-underline"
+							data-index={index}
+							data-large={large}
+							data-alt={entry.alt[locale]}
+							data-caption={entry.caption[locale]}
+							data-credit={entry.credit}
+							aria-label={`${t.openPhoto}: ${entry.alt[locale]}`}
+						>
+							{isSvg ? (
+								<img src={entry.src.src} alt={entry.alt[locale]} loading="lazy" class="block h-auto w-full" />
+							) : (
+								<Picture
+									src={entry.src}
+									alt={entry.alt[locale]}
+									formats={["avif", "webp"]}
+									widths={[360, 540, 800]}
+									sizes="(min-width: 1024px) 360px, (min-width: 640px) 45vw, 100vw"
+									loading="lazy"
+									decoding="async"
+									class="block h-auto w-full transition-transform duration-[900ms] ease-out-expo group-hover:scale-[1.03]"
+									pictureAttributes={{ class: "block" }}
+								/>
+							)}
+						</a>
+						{(entry.caption[locale] || entry.credit) && (
+							<figcaption class="album-caption font-lato">
+								<span aria-hidden="true" class="album-rule"></span>
+								<span class="min-w-0">
+									{entry.caption[locale] && <span class="album-text text-brand-black/75 dark:text-brand-pearl/75">{entry.caption[locale]}</span>}
+									{entry.credit && <span class="album-credit text-muted">{entry.credit}</span>}
+								</span>
+							</figcaption>
+						)}
+						</figure>
+					</li>
+				))}
+			</ul>
+
+			<PhotoViewer {locale} count={photos.length} />
+		</div>
+	)
+}
+
+<style>
+	/* Mosaico: columnas CSS, cada foto con su proporción. */
+	.album-grid { columns: 1; column-gap: 1rem; }
+	@media (min-width: 640px) { .album-grid { columns: var(--photo-tablet-columns, 2); } }
+	@media (min-width: 1024px) { .album-grid { columns: var(--photo-columns, 3); column-gap: 1.25rem; } }
+	.photo-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.75rem 1.25rem; align-items: start; }
+	@media (min-width: 640px) { .photo-grid { grid-template-columns: var(--photo-tablet-template); } }
+	@media (min-width: 1024px) { .photo-grid { grid-template-columns: var(--photo-desktop-template); } }
+	.photo-grid .album-item { padding-bottom: 0; min-width: 0; }
+	.photo-grid :global(img) { max-height: none; height: auto; }
+	/* Dos vistas horizontales junto a una vertical, manteniendo el orden de lectura. */
+	.photo-paired :global(img) { max-height: none; object-fit: cover; }
+	@media (min-width: 640px) {
+		.photo-paired { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+		.photo-paired .album-item:nth-child(1) { grid-column: 1; grid-row: 1; }
+		.photo-paired .album-item:nth-child(2) { grid-column: 1; grid-row: 2; }
+		.photo-paired .album-item:nth-child(3) { grid-column: 2; grid-row: 1 / span 2; }
+	}
+
+	/* inline-block + padding (no margin): el margen inferior de la última foto de una columna
+	   pasaba al principio de la siguiente y dejaba un hueco arriba. */
+	.album-item { display: inline-block; width: 100%; vertical-align: top; break-inside: avoid; padding-bottom: 1.75rem; }
+	@media (min-width: 1024px) { .album-item { padding-bottom: 2rem; } }
+	.album-thumb { cursor: zoom-in; }
+	/* Pie como el de las figuras de la web: rayita roja, texto y crédito en versalitas. */
+	.album-caption { margin-top: 0.75rem; display: flex; align-items: flex-start; gap: 0.6rem; }
+	.album-rule { flex: none; width: 1.5rem; height: 1px; margin-top: 0.65rem; background: rgb(var(--brand-accent)); }
+	.album-text { display: block; font-size: 0.8125rem; line-height: 1.35rem; }
+	.album-credit { display: block; font-size: 0.65rem; line-height: 1rem; text-transform: uppercase; letter-spacing: 0.16em; }
+	.album-text + .album-credit { margin-top: 0.35rem; }
+	.album-thumb:focus-visible { outline: 2px solid rgb(var(--brand-accent)); outline-offset: 4px; }
+
+</style>

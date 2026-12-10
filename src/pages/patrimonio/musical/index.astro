@@ -1,0 +1,111 @@
+---
+import ContentPage from "../../../components/page/ContentPage.astro";
+import ProseSection from "../../../components/page/ProseSection.astro";
+import FactList from "../../../components/page/FactList.astro";
+import Figure from "../../../components/page/Figure.astro";
+import CardGrid from "../../../components/page/CardGrid.astro";
+import type { ImageKey } from "../../../data/images";
+import { getLocale, getTranslations, localizedPath, type Locale } from "../../../lib/i18n";
+
+const locale: Locale = Astro.props.locale ?? getLocale(Astro.url.pathname);
+const translations = getTranslations(locale);
+const page = translations.patrimonio.musical;
+const overviewId = "presentacion";
+
+/* Una sola página: el menú lateral cambia el bloque visible (presentación o una marcha) sin tocar la cabecera. */
+/* La primera sale marcada solo para que el script copie el estilo "actual"; al cargar, sin marcha elegida, no queda ninguna marcada. */
+const sectionNav = page.marches.map((m, i) => ({ label: m.title, href: `#${m.slug}`, current: i === 0 || undefined }));
+const cards = page.marches.map((m) => ({
+	title: m.title,
+	eyebrow: `${page.marchLabel} · ${m.year}`,
+	summary: m.composer,
+	href: `#${m.slug}`,
+}));
+---
+
+<ContentPage
+	title={page.title}
+	metaTitle={page.meta.title}
+	description={page.meta.description}
+	keywords={page.meta.keywords}
+	path="/patrimonio/musical"
+	locale={locale}
+	eyebrow={page.eyebrow}
+	lead={page.lead}
+	sectionNav={sectionNav}
+>
+	<div id={overviewId} data-panel class="space-y-14">
+		<ProseSection title={page.marchesTitle} paragraphs={page.intro}>
+			<p><a href={localizedPath("/cultos/stabat-mater", locale)}>{page.stabatLink} →</a></p>
+			<CardGrid items={cards} locale={locale} columns={2} class="!mt-10" />
+		</ProseSection>
+	</div>
+
+	{page.marches.map((m) => {
+		const score = "score" in m && m.score ? (m.score as ImageKey) : undefined;
+		return (
+			<div id={m.slug} data-panel class="space-y-14">
+				<ProseSection title={m.title}>
+					<p class="!mt-2 font-lato text-sm font-bold uppercase tracking-[0.16em] text-brand-accent">{page.marchLabel} · {m.year}</p>
+					<FactList
+						locale={locale}
+						items={[
+							{ term: page.labels.composer, value: m.composer },
+							{ term: page.labels.year, value: m.year },
+							...("arranger" in m ? [{ term: page.labels.arranger, value: m.arranger }] : []),
+							{ term: page.labels.dedication, value: m.dedication },
+						]}
+					/>
+					<p>{m.text}</p>
+					{m.mediaUrl && (
+						<p><a href={m.mediaUrl} target="_blank" rel="noopener">{page.mediaLink} <span class="sr-only">{translations.common.newTab}</span></a></p>
+					)}
+				</ProseSection>
+				{score && <Figure image={score} locale={locale} />}
+				{m.composerBio && <ProseSection title={page.aboutComposer} level={3} paragraphs={[m.composerBio]} />}
+			</div>
+		);
+	})}
+</ContentPage>
+
+<script>
+	import { onPage } from "../../../scripts/onPage";
+
+	// Paneles por ancla: se prepara en cada visita (ClientRouter).
+	onPage("musical-panels", (signal) => {
+		const panels = [...document.querySelectorAll<HTMLElement>("[data-panel]")];
+		const links = [...document.querySelectorAll<HTMLAnchorElement>('aside nav a[href^="#"]')];
+		const cardLinks = [...document.querySelectorAll<HTMLAnchorElement>('[data-panel] a[href^="#"]')];
+		const surface = document.querySelector<HTMLElement>(".page-surface");
+
+		if (panels.length > 1) {
+			const onClass = links.find((a) => a.hasAttribute("aria-current"))?.className ?? "";
+			const offClass = links.find((a) => !a.hasAttribute("aria-current"))?.className ?? "";
+
+			const show = (id: string) => {
+				const target = panels.find((p) => p.id === id) ?? panels[0];
+				panels.forEach((p) => (p.hidden = p !== target));
+				links.forEach((a) => {
+					const current = a.getAttribute("href") === `#${target.id}`;
+					a.className = current ? onClass : offClass;
+					if (current) a.setAttribute("aria-current", "page");
+					else a.removeAttribute("aria-current");
+				});
+				return target;
+			};
+
+			const go = (event: Event) => {
+				const id = (event.currentTarget as HTMLAnchorElement).getAttribute("href")!.slice(1);
+				event.preventDefault();
+				history.replaceState(null, "", `#${id}`);
+				show(id);
+				// Solo sube hasta el principio del contenido si se ha bajado más allá; la cabecera no cambia.
+				if (surface && surface.getBoundingClientRect().top < 0) surface.scrollIntoView({ behavior: "smooth" });
+			};
+
+			[...links, ...cardLinks].forEach((a) => a.addEventListener("click", go));
+			show(location.hash.slice(1));
+			window.addEventListener("hashchange", () => show(location.hash.slice(1)), { signal });
+		}
+	});
+</script>

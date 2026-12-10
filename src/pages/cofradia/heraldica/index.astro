@@ -1,0 +1,41 @@
+---
+import ContentPage from "../../../components/page/ContentPage.astro";
+import ProseSection from "../../../components/page/ProseSection.astro";
+import Gallery from "../../../components/page/Gallery.astro";
+import Figure from "../../../components/page/Figure.astro";
+import { getLocale, getTranslations, localizeHref, type Locale } from "../../../lib/i18n";
+
+const locale: Locale = Astro.props.locale ?? getLocale(Astro.url.pathname);
+const t = getTranslations(locale).cofradia.heraldica;
+---
+
+<ContentPage heroImage="escudoCofradia"
+	title={t.title}
+	metaTitle={t.meta.title}
+	description={t.meta.description}
+	keywords={t.meta.keywords}
+	path="/cofradia/heraldica"
+	locale={locale}
+	eyebrow={t.eyebrow}
+	lead={t.lead}
+	image="logoColor"
+>
+	<div class="grid gap-10 lg:grid-cols-[minmax(0,1fr)_20rem] lg:items-start">
+		<ProseSection id="escudo" title={t.emblem.title} paragraphs={t.emblem.paragraphs} />
+		<Figure image="logoColor" locale={locale} sizes="(min-width: 1024px) 320px, 100vw" />
+	</div>
+
+	<Gallery images={["logoLeyenda", "logoUnaTinta", "logoContorno"]} locale={locale} />
+	<Figure image="logoHorizontal" locale={locale} class="max-w-3xl" />
+
+	<ProseSection id="insignias" title={t.standard.title} paragraphs={t.standard.paragraphs} />
+
+	<div class="grid gap-10 lg:grid-cols-[minmax(0,1fr)_20rem] lg:items-start">
+		<ProseSection id="medalla" title={t.medal.title} paragraphs={t.medal.paragraphs} />
+		<Figure image="medallaHermanoHonor1961" locale={locale} sizes="(min-width: 1024px) 320px, 100vw" />
+	</div>
+
+	<ProseSection id="escudo-belluga" title={t.belluga.title} paragraphs={t.belluga.paragraphs}>
+		<p><a href={localizeHref("/cofradia/historia/cardenal-belluga", locale)}>{t.belluga.link} →</a></p>
+	</ProseSection>
+</ContentPage>

@@ -1,0 +1,26 @@
+---
+import ContentPage from "./ContentPage.astro";
+import ProseSection from "./ProseSection.astro";
+import Pending from "./Pending.astro";
+import type { Locale } from "../../lib/i18n";
+import { getTranslations } from "../../lib/i18n";
+
+interface Props {
+	doc: {
+		meta: { title: string; description: string; keywords: string };
+		eyebrow: string;
+		lead: string;
+		sections: { title: string; paragraphs: string[] }[];
+	};
+	path: string;
+	locale: Locale;
+}
+
+const { doc, path, locale } = Astro.props;
+const t = getTranslations(locale);
+---
+
+<ContentPage title={doc.meta.title.split(" | ")[0]} metaTitle={doc.meta.title} description={doc.meta.description} keywords={doc.meta.keywords} path={path} locale={locale} eyebrow={doc.eyebrow} lead={doc.lead} sectionNav={[]}>
+	<Pending locale={locale} missing={t.legal.reviewNote} class="max-w-3xl" />
+	{doc.sections.map((section, index) => <ProseSection id={`s${index + 1}`} title={section.title} paragraphs={section.paragraphs} />)}
+</ContentPage>

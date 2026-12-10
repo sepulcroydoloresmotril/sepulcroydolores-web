@@ -1,0 +1,231 @@
+---
+import { branding } from "../../data/siteImages";
+import { getImage } from "astro:assets";
+import Layout from "../../layouts/Layout.astro";
+import Breadcrumbs from "./Breadcrumbs.astro";
+import SectionNav from "./SectionNav.astro";
+import { images, type ImageKey } from "../../data/images";
+import { getBreadcrumbs, getSectionNav, type NavLink } from "../../data/navigation";
+import { isImageVisible } from "../../lib/images";
+import type { Locale } from "../../lib/i18n";
+import { sharedTransition } from "../../lib/viewTransitions";
+
+interface Props {
+	/** Título visible (h1). */
+	title: string;
+	/** Título completo para <title> y redes; por defecto, el mismo que title. */
+	metaTitle?: string;
+	description: string;
+	keywords: string;
+	/** Ruta española de la página (sin /en), p. ej. "/titulares/cristo-yacente". */
+	path: string;
+	locale: Locale;
+	/** Imagen para Open Graph: clave del registro o URL. */
+	image?: ImageKey | string;
+	/** Texto pequeño sobre el título (sección, fecha…). */
+	eyebrow?: string;
+	/** Entradilla bajo el título. */
+	lead?: string;
+	/** Clave del registro para la imagen de fondo de la cabecera. */
+	heroImage?: ImageKey;
+	/** object-position de la foto de cabecera (por defecto "center 25%"). */
+	heroPosition?: string;
+	/** Si se omite, se calculan desde path con data/navigation.ts. */
+	breadcrumbs?: NavLink[];
+	/** Si se omite, se calcula desde path. Una lista vacía utiliza la navegación de la sección. */
+	sectionNav?: NavLink[];
+	/**
+	 * Mantiene la columna lateral aunque el menú tenga uno o ningún apartado. Para páginas
+	 * con filtros, donde el número de apartados cambia y el contenido no debe saltar.
+	 */
+	keepSide?: boolean;
+}
+
+const { title, metaTitle, description, keywords, path, locale, image, eyebrow, lead, heroImage, heroPosition, breadcrumbs, sectionNav, keepSide = false } = Astro.props;
+
+const crumbs = breadcrumbs ?? getBreadcrumbs(path, locale);
+const sideNav = sectionNav?.length ? sectionNav : getSectionNav(path, locale);
+const hero = heroImage && isImageVisible(heroImage) ? images[heroImage] : undefined;
+// Coincide con el CSS: ancho completo en móvil y 48vw desde 900px.
+// Cada intervalo ofrece una sola resolución según el espacio de la cabecera.
+const heroWidths = [320, 480, 640, 800, 960, 1280];
+const heroVariants = hero ? await Promise.all(heroWidths.map(async (width, index) => {
+	const previous = heroWidths[index - 1] ?? 0;
+	const last = index === heroWidths.length - 1;
+	const media: string[] = [];
+	if (previous < 900) {
+		media.push(["(width < 900px)", ...(previous ? [`(width > ${previous}px)`] : []),
+			...(last ? [] : [`(width <= ${width}px)`])].join(" and "));
+	}
+	if (last || width / 0.48 >= 900) {
+		media.push(["(width >= 900px)", ...(previous ? [`(width > ${previous / 0.48}px)`] : []),
+			...(last ? [] : [`(width <= ${width / 0.48}px)`])].join(" and "));
+	}
+	const asset = await getImage({
+		src: hero.src,
+		width: Math.min(hero.src.width, width),
+		format: "webp",
+		quality: 82,
+	});
+	return { asset, media: media.join(", ") };
+})) : [];
+const heroAsset = heroVariants.at(-1)?.asset;
+
+let ogImage: string | undefined;
+if (image && image in images) {
+	const key = image as ImageKey;
+	if (isImageVisible(key)) {
+		const optimized = await getImage({ src: images[key].src, width: 1200, format: "jpeg" });
+		ogImage = (import.meta.env.PUBLIC_SITE_URL ?? "") + optimized.src;
+	}
+} else if (image) {
+	ogImage = image;
+}
+ogImage ??= "/img/social/portada.webp";
+
+/* Sin subpáginas: el menú lateral muestra los apartados (h2) de la propia página. */
+let body = await Astro.slots.render("default");
+let sideItems: NavLink[] = sideNav;
+if (sectionNav === undefined && sideNav.length === 0) {
+	const used = new Set<string>();
+	const slug = (text: string) =>
+		text.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "apartado";
+	const toc: NavLink[] = [];
+	body = body.replace(/<h2([^>]*)>([\s\S]*?)<\/h2>/g, (match, attrs: string, inner: string) => {
+		const text = inner.replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim();
+		if (!text) return match;
+		let id = attrs.match(/\sid="([^"]+)"/)?.[1];
+		if (!id) {
+			id = slug(text);
+			while (used.has(id)) id += "-2";
+			attrs += ` id="${id}"`;
+		}
+		used.add(id);
+		toc.push({ label: text.replace(/&amp;/g, "&").replace(/&#39;/g, "'").replace(/&quot;/g, '"'), href: `#${id}` });
+		return `<h2${attrs}>${inner}</h2>`;
+	});
+	sideItems = toc;
+}
+const hasSide = keepSide || sideItems.length > 0;
+---
+
+<Layout title={metaTitle ?? title} description={description} keywords={keywords} path={path} image={ogImage} locale={locale} header footer>
+	<Fragment slot="head">
+		{heroVariants.map(({ asset, media }) => <link rel="preload" as="image" href={asset.src} media={media} fetchpriority="high" />)}
+	</Fragment>
+	<main id="contenido">
+		<header class="hero with-image surface-dark relative bg-brand-black text-brand-pearl">
+			<div class="hero-text mx-auto w-full max-w-site-x px-6 pb-10 pt-28 sm:px-10 lg:px-12 lg:pb-14">
+				<Breadcrumbs items={crumbs} {locale} onDark class="mb-8" />
+				<div class="hero-copy">
+					<h1 class="hero-title max-w-[20ch] font-garamond !normal-case tracking-[-0.015em]" data-vt="hero" style={sharedTransition(path, "titulo")}>{title}</h1>
+					{eyebrow && !crumbs.some(crumb => crumb.label === eyebrow) && eyebrow !== title && (
+						<p class="mt-4 font-lato text-sm font-bold uppercase tracking-[0.16em] text-brand-accent">{eyebrow}</p>
+					)}
+					<span aria-hidden="true" class="mt-8 block h-px w-16 bg-brand-accent"></span>
+					{lead && <p class="mt-8 max-w-[52ch] text-lg leading-8 text-brand-pearl/80">{lead}</p>}
+				</div>
+			</div>
+			{hero && heroAsset ? (
+				<figure class:list={["hero-figure", { emblem: heroImage === "escudoCofradia" }]} data-vt="hero" style={sharedTransition(path, "foto")}>
+					<picture>
+						{heroVariants.map(({ asset, media }) => <source media={media} srcset={asset.src} />)}
+						<img {...heroAsset.attributes} src={heroAsset.src} alt={hero.alt[locale]}
+							loading="eager" fetchpriority="high" decoding="async"
+							class="hero-image" style={heroPosition ? `object-position: ${heroPosition}` : undefined} />
+					</picture>
+					<figcaption class="hero-caption">{hero.caption[locale]}</figcaption>
+				</figure>
+			) : (
+				/* Sin foto: el mismo hueco, con el escudo delineado como marca de agua. */
+				<div class="hero-figure hero-placeholder" aria-hidden="true">
+					<img src={branding.contorno.src} alt="" width="640" height="640" class="hero-watermark" />
+				</div>
+			)}
+		</header>
+
+		<div class="page-surface">
+		<div class:list={["mx-auto w-full max-w-site-x px-6 py-12 sm:px-10 sm:py-16 lg:px-12", { "lg:grid lg:grid-cols-[15rem_minmax(0,1fr)] lg:gap-12": hasSide }]}>
+			{
+				hasSide && (
+					<aside class="mb-10 lg:mb-0">
+						<SectionNav items={sideItems} locale={locale} minItems={1} class="lg:sticky lg:top-40" />
+					</aside>
+				)
+			}
+			<div class="page-body min-w-0 space-y-14" set:html={body} />
+		</div>
+		</div>
+	</main>
+</Layout>
+
+<style>
+	.page-body :global(h2), .page-body :global(section[id]) { scroll-margin-top: 8rem; }
+	/* Enlaces sueltos en el contenido (fuera de un bloque de texto): mismo estilo que los de ProseSection. */
+	.page-body :global(a:not([class])) { color: #991b1e; text-decoration: underline; text-underline-offset: 3px; }
+	:global(html.dark) .page-body :global(a:not([class])) { color: rgb(var(--brand-accent)); }
+	.page-surface[aria-busy="true"] .page-body { opacity: 0.55; transition: opacity 0.2s ease; }
+	.hero { border-bottom: 1px solid rgb(var(--line)); }
+	/* En oscuro el contenido va en gris elevado y la cabecera en negro; las tarjetas suben un escalón más. */
+	:global(.dark) .page-surface { background: rgb(35 35 35); --surface: 45 45 45; --surface-2: 56 56 56; --line: 70 70 70; --brand-accent: 245 106 102; }
+	.hero-title { font-size: clamp(2.6rem, 5.2vw, 5rem); line-height: 1; }
+	.hero.with-image .hero-title { font-size: clamp(2.5rem, 4.4vw, 4.6rem); }
+	/* Cabecera con imagen: ocupa toda la pantalla; foto a sangre. */
+	.hero.with-image { display: flex; flex-direction: column; min-height: 100vh; min-height: 100dvh; }
+	.hero.with-image .hero-text { flex: none; }
+	.hero-figure { position: relative; flex: 1 1 auto; min-height: 45svh; margin: 0; overflow: hidden; background: #232323; }
+	.hero-figure :global(picture), .hero-image { position: absolute; inset: 0; width: 100%; height: 100%; }
+	.hero-image { object-fit: cover; object-position: center 25%; }
+	.hero-figure.emblem { background: #e8e3d8; }
+	.hero-figure.emblem::before { display: none; }
+	.hero-placeholder {
+		display: grid; place-items: center;
+		background: radial-gradient(120% 90% at 70% 40%, #2a2a2a 0%, #1d1d1d 60%, #191919 100%);
+	}
+	.hero-watermark { position: relative; z-index: 2; width: min(62%, 22rem); height: auto; opacity: .09; }
+	.hero-figure.emblem .hero-image { object-fit: contain; padding: 2.5rem; }
+	/* Degradado hacia el texto para fundir la foto con el negro de la cabecera. */
+	.hero-figure::before {
+		content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+		background: linear-gradient(to bottom, #191919, transparent 22%);
+	}
+	.hero-caption {
+		position: absolute; z-index: 2; inset: auto 0 0 0; padding: 3.5rem 1.5rem 1.1rem;
+		font-size: 0.75rem; line-height: 1.25rem; color: rgb(244 242 239 / 0.85);
+		background: linear-gradient(to top, rgb(0 0 0 / 0.75), transparent);
+	}
+	@media (prefers-reduced-motion: no-preference) {
+		.hero-image { animation: hero-in 1.8s var(--ease-out-expo) both, hero-brightness 250ms ease-out both; }
+		.hero-copy { animation: hero-rise 1.1s var(--ease-out-expo) .1s both; }
+		/* Si se llega con View Transition, la transición ya presenta la cabecera (foto y título pueden venir de una tarjeta). */
+		:global(html.vt-arrival) .hero-image,
+		:global(html.vt-arrival) .hero-copy { animation: none; }
+	}
+	@keyframes hero-in { from { transform: scale(1.08); } }
+	@keyframes hero-brightness { from { filter: brightness(.55); } to { filter: brightness(1); } }
+	@keyframes hero-rise { from { opacity: 0; transform: translateY(1rem); } }
+	@media (min-width: 900px) {
+		/* El texto crece hacia abajo: la longitud de la entradilla no desplaza el título. */
+		.hero.with-image { justify-content: flex-start; }
+		.hero.with-image .hero-text { padding-top: clamp(10rem, 32svh, 20rem); padding-right: calc(48vw + 3rem); max-width: none; margin: 0; padding-left: max(3rem, calc((100vw - 71.25rem) / 2)); }
+		.hero-figure { position: absolute; top: var(--header-h, 4.5rem); right: 0; bottom: 0; width: 48vw; min-height: 0; }
+		.hero-figure::before { background: linear-gradient(to right, #191919, transparent 18%); }
+	}
+</style>
+
+<script>
+	import "../../scripts/partialNav";
+	import { onPage } from "../../scripts/onPage";
+
+	/* La foto empieza bajo el menú fijo, para que no quede detrás de él. */
+	onPage("content-page-hero", (signal) => {
+		const nav = document.getElementById("header-nav");
+		const hero = document.querySelector<HTMLElement>(".hero.with-image");
+		if (!nav || !hero) return;
+		const sync = () => window.scrollY < 10 && hero.style.setProperty("--header-h", `${nav.offsetHeight}px`);
+		sync();
+		const observer = new ResizeObserver(sync);
+		observer.observe(nav);
+		signal.addEventListener("abort", () => observer.disconnect());
+	});
+</script>

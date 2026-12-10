@@ -1,0 +1,55 @@
+---
+import ContentPage from "../../../components/page/ContentPage.astro";
+import Pending from "../../../components/page/Pending.astro";
+import Callout from "../../../components/page/Callout.astro";
+import Figure from "../../../components/page/Figure.astro";
+import { getLocale, getTranslations, type Locale } from "../../../lib/i18n";
+
+const locale: Locale = Astro.props.locale ?? getLocale(Astro.url.pathname);
+const translations = getTranslations(locale);
+const t = translations.lxxv.formacion;
+const h = "font-garamond font-semibold text-brand-black dark:text-brand-pearl !normal-case !text-2xl !leading-tight";
+const label = "font-lato text-xs font-bold uppercase tracking-[0.18em] text-brand-gold";
+---
+
+<ContentPage
+	title={t.title}
+	metaTitle={t.meta.title}
+	description={t.meta.description}
+	keywords={t.meta.keywords}
+	path="/lxxv-aniversario/formacion"
+	locale={locale}
+	eyebrow={t.eyebrow}
+	lead={t.lead}
+	heroImage="dolorosaIllanesPrimeraSalida1952"
+	image="dolorosaIllanesPrimeraSalida1952"
+>
+	<Callout variant="note">{translations.lxxv.common.programNote} {t.note}</Callout>
+	<ol class="list-none space-y-6 p-0">
+		{
+			t.talks.map((talk, i) => (
+				<li class="max-w-3xl rounded-md border border-line bg-surface p-6">
+					<p class={label}>{i + 1} / {t.talks.length} · {talk.reading}</p>
+					<h2 class={h + " mt-2"}>{talk.title}</h2>
+					<p class="mt-3 font-lato leading-7 text-brand-black/80 dark:text-brand-pearl/80">{talk.text}</p>
+					<dl class="mt-4 space-y-2 font-lato text-sm leading-6 text-brand-black/75 dark:text-brand-pearl/75">
+						<div>
+							<dt class="inline font-bold">{t.labels.speaker}: </dt>
+							<dd class="inline">{talk.speaker}</dd>
+						</div>
+						<div>
+							<dt class="inline font-bold">{t.labels.media}: </dt>
+							<dd class="inline">{talk.media}</dd>
+						</div>
+						<div>
+							<dt class="inline font-bold">{t.labels.date}: </dt>
+							<dd class="inline"><Pending locale={locale} inline /></dd>
+						</div>
+					</dl>
+				</li>
+			))
+		}
+	</ol>
+	<Pending locale={locale} missing={t.pendingMissing} />
+	<Figure image="capillaDoloresLienzoMater" locale={locale} />
+</ContentPage>

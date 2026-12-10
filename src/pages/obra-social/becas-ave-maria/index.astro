@@ -1,0 +1,35 @@
+---
+import ContentPage from "../../../components/page/ContentPage.astro";
+import ProseSection from "../../../components/page/ProseSection.astro";
+import Pending from "../../../components/page/Pending.astro";
+import { getLocale, getTranslations, type Locale } from "../../../lib/i18n";
+import { isLxxvVisible } from "../../../lib/lxxv";
+
+if (!isLxxvVisible()) return Astro.rewrite("/404");
+
+const locale: Locale = Astro.props.locale ?? getLocale(Astro.url.pathname);
+const translations = getTranslations(locale);
+const t = translations.obraSocial.becas;
+---
+
+<ContentPage
+	title={translations.nav.labels.becas}
+	metaTitle={t.meta.title}
+	description={t.meta.description}
+	keywords={t.meta.keywords}
+	path="/obra-social/becas-ave-maria"
+	locale={locale}
+	eyebrow={t.eyebrow}
+	lead={t.lead}
+>
+	<ProseSection title={t.what.title} paragraphs={t.what.paragraphs} />
+	<ProseSection title={t.covers.title}>
+		<Pending locale={locale} missing={t.covers.missing} />
+	</ProseSection>
+	<ProseSection title={t.how.title}>
+		<Pending locale={locale} missing={t.how.missing} />
+	</ProseSection>
+	<ProseSection title={t.delivered.title}>
+		<Pending locale={locale} missing={t.delivered.missing} />
+	</ProseSection>
+</ContentPage>

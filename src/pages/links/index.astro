@@ -1,5 +1,6 @@
 ---
-import Layout from "../../layouts/Layout.astro";
+import { branding } from "../../data/siteImages";
+import ContentPage from "../../components/page/ContentPage.astro";
 import IconFacebook from "../../components/icons/IconFacebook.astro";
 import IconInstagram from "../../components/icons/IconInstagram.astro";
 import IconEmail from "../../components/icons/IconEmail.astro";
@@ -18,17 +19,15 @@ const email = "admin@sepulcroydoloresmotril.es";
 const links = [
     {
         ...translations.links.items[0],
-        href: PUBLIC_GOOGLE_FORM_URL,
-        img: "/img/escudo_light.webp",
+        href: PUBLIC_GOOGLE_FORM_URL || `${basePath}/formulario`,
+        img: branding.light.src,
         external: true,
-        isNew: true,
     },
     {
         ...translations.links.items[1],
-        href: `${basePath}/eventos/ciclo-conferencias`,
-        img: "/img/og-image-conferencias.jpg",
+        href: `${basePath}/cofradia/historia/aniversarios/lxxv-cristo-yacente/conferencias-2024`,
+        img: "/img/social/og-image-conferencias.jpg",
         external: false,
-        isNew: false
     }, 
 ];
 
@@ -59,80 +58,29 @@ const rrss = [
     },
 ];
 ---
-<script>
-    
-</script>
-
-<Layout 
-    title={translations.links.meta.title}
-    description={translations.links.meta.description}
-    keywords={translations.links.meta.keywords}
-	locale={locale}
-	path="/links"
-	image=""
-    header
->
-    <main class="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:px-8 lg:py-1 mt-32">
-        <h1 class="text-4xl font-bold tracking-tight text-brand-red font-garamond uppercase sm:text-4xl text-center">{translations.links.title}</h1>
-        <ul class=" mt-8 grid grid-cols-1 gap-4 sm:gap-6 lg:grid-cols-2">
-            {links.map((link) => {
-                return (
-                    <li class="h-full">
-                        <article class="h-full">
-                            <a
-                                class="group flex h-full items-center gap-4 rounded-2xl border border-brand-black/10 px-4 py-2 shadow-sm bg-brand-pearl/80 dark:bg-brand-black/50 group-hover:bg-brand-red/15 dark:group-hover:bg-brand-red/40 transition hover:scale-105 bg-gradient-to-r from-brand-black/10 via-transparent to-transparent dark:from-brand-pearl/20 hover:via-brand-black/5 dark:hover:via-brand-pearl/10"
-                                href={link.href}
-                                target={link.external ? "_blank" : undefined}
-                                rel={link.external ? "noopener" : undefined}
-                            >
-                                <div class="flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-brand-black/10 dark:bg-brand-pearl/50 bg-brand-pearl text-brand-black/80 dark:border-brand-pearl/20 dark:text-brand-pearl/80">
-                                    <img
-                                        src={link.img}
-                                        alt={link.title}
-                                        loading="lazy"
-                                        class="h-full w-full object-cover"
-                                    />
-                                </div>
-                                <div class="flex-1 h-full flex flex-col items-start">
-                                    <div class="w-full flex flex-row justify-start items-center">
-
-                                        <h3 class="  text-lg font-medium text-brand-black group-hover:text-brand-black dark:text-brand-white dark:group-hover:text-brand-pearl">
-                                            {link.title}
-                                        </h3>
-                                        {link.isNew && (
-                                            <span class="ml-2 h-fit inline-flex items-center rounded-xl  bg-brand-red/80 px-2 py-1 text-[0.5rem] font-medium text-white">
-                                                {translations.links.newBadge}
-                                            </span>
-                                        )}
-                                    </div>
-                                    <p class="mt-1 text-xs text-brand-black/60 dark:text-brand-pearl/80 text-pretty">
-                                        {link.description}
-                                    </p>
-                                </div>
-                            </a>
-                        </article>
-                    </li>
-                );
-            })}
-            <li class="flex flex-row justify-around col-span-full p-4 mt-4">
-
-                {rrss.map((link) => {
-                    const Icon = link.icon;
-                    return (
-                        <a
-                            class="group flex items-center gap-4"
-                            href={link.href}
-                            target="_blank"
-                            rel="noopener"
-                            >
-                                <span class="flex flex-col justify-between items-center hover:scale-110 transition-transform duration-300 h-20">
-                                    <Icon size="42" title={link.title} />
-                                    <span class="text-sm text-brand-black/60 group-hover:text-brand-black/80 dark:text-brand-pearl/70 dark:group-hover:text-brand-pearl">{link.title}</span>
-                                </span>
-                        </a>    
-                    );
-                })}
-            </li>
-        </ul>
-    </main>
-</Layout>
+<ContentPage title={translations.links.title} metaTitle={translations.links.meta.title}
+	description={translations.links.meta.description} keywords={translations.links.meta.keywords}
+	path="/links" {locale} eyebrow={translations.links.eyebrow} sectionNav={[]}>
+	<ul class="divide-y divide-line border-y border-line">
+		{links.map(link => (
+			<li>
+				<a href={link.href} target={link.external ? "_blank" : undefined} rel={link.external ? "noopener" : undefined}
+					class="group flex items-center gap-4 py-6 sm:gap-8">
+					<img src={link.img} alt="" class="h-16 w-16 shrink-0 bg-brand-pearl object-cover sm:h-24 sm:w-24" />
+					<div class="min-w-0 flex-1">
+						<h2 class="font-garamond !text-2xl !normal-case group-hover:underline decoration-1 underline-offset-4 sm:!text-3xl">{link.title}</h2>
+						<p class="mt-2 max-w-[65ch] text-sm leading-6 text-brand-black/80 dark:text-brand-pearl/80">{link.description}</p>
+					</div>
+					<span aria-hidden="true" class="text-xl text-brand-accent">{link.external ? "↗" : "→"}</span>
+				</a>
+			</li>
+		))}
+	</ul>
+	<ul class="flex flex-wrap gap-x-8 gap-y-2">
+		{rrss.filter(link => link.href).map(({icon: Icon, ...link}) => (
+			<li><a class="inline-flex min-h-11 items-center gap-3 underline underline-offset-4" href={link.href} target={link.href.startsWith("mailto:") ? undefined : "_blank"} rel="noopener">
+				<Icon size="20" />{link.title}
+			</a></li>
+		))}
+	</ul>
+</ContentPage>

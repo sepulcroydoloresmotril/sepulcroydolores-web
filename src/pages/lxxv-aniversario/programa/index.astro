@@ -1,0 +1,40 @@
+---
+import ContentPage from "../../../components/page/ContentPage.astro";
+import Timeline from "../../../components/page/Timeline.astro";
+import Callout from "../../../components/page/Callout.astro";
+import { getLocale, getTranslations, localizedPath, type Locale } from "../../../lib/i18n";
+
+const locale: Locale = Astro.props.locale ?? getLocale(Astro.url.pathname);
+const translations = getTranslations(locale);
+const t = translations.lxxv.programa;
+const note = translations.lxxv.common.programNote;
+---
+
+<ContentPage
+	title={t.title}
+	metaTitle={t.meta.title}
+	description={t.meta.description}
+	keywords={t.meta.keywords}
+	path="/lxxv-aniversario/programa"
+	locale={locale}
+	eyebrow={t.eyebrow}
+	lead={t.lead}
+	heroImage="altarBendicionDolorosa1952"
+	image="altarBendicionDolorosa1952"
+>
+	<Callout variant="note">{note}</Callout>
+	{
+		t.axes.map((axis) => (
+			<section id={axis.id} aria-labelledby={`${axis.id}-title`}>
+				<h2 id={`${axis.id}-title`} class="font-garamond font-semibold text-brand-black dark:text-brand-pearl !normal-case !text-3xl !leading-tight">{axis.title}</h2>
+				<p class="mt-3 mb-8 max-w-3xl font-lato leading-7 text-brand-black/80 dark:text-brand-pearl/80">{axis.intro}</p>
+				<Timeline items={axis.items} />
+				{axis.href !== "/lxxv-aniversario/programa" && (
+					<p class="mt-6 font-lato text-sm">
+						<a href={localizedPath(axis.href, locale)}>{t.goTo}</a>
+					</p>
+				)}
+			</section>
+		))
+	}
+</ContentPage>

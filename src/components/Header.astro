@@ -1,64 +1,287 @@
 ---
-import Logo from "./Logo.astro";
+import { branding } from "../data/siteImages";
+import { getMainMenu, ctaPaths } from "../data/navigation";
 import { getLocale, getTranslations, localizedPath, type Locale } from "../lib/i18n";
 
 const { spacetop = false, locale: requestedLocale } = Astro.props;
 const locale: Locale = requestedLocale ?? getLocale(Astro.url.pathname);
 const translations = getTranslations(locale);
-const languagePath = localizedPath(Astro.url.pathname, locale === "en" ? "es" : "en");
+// Tras un rewrite (404 de páginas ocultas) Astro.url es /404: usamos la ruta pedida.
+const requestedPath = Astro.originPathname ?? Astro.url.pathname;
+const esHref = localizedPath(requestedPath, "es");
+const enHref = localizedPath(requestedPath, "en");
+const homeHref = localizedPath("/", locale);
+const joinHref = localizedPath(ctaPaths.join, locale);
+const menu = getMainMenu(locale);
+
+// The English labels and the anniversary entry need additional room on one line.
+const extraWidth = Number(locale === "en") + Number(menu.some(item => item.lxxv));
+// El menú de escritorio aparece siempre desde 1280 px. Con más entradas se aprieta el espaciado
+// y el botón "Hazte hermano" espera a pantallas más anchas (sigue en el menú de cada sección).
+const desktopWidth = 1280;
+const desktopNav = "xl:block";
+const desktopAction = ["xl:inline-flex", "min-[1440px]:inline-flex", "min-[1600px]:inline-flex"][extraWidth];
+const compactOnly = "xl:hidden";
+const tightNav = extraWidth > 0;
+
+const normalize = (path: string) => path.replace(/\/+$/, "") || "/";
+const current = normalize(requestedPath);
+const isExact = (href: string) => normalize(href) === current;
+const isSection = (href: string) => normalize(href) !== homeHref && normalize(href) !== "/" && current.startsWith(normalize(href) + "/");
 ---
 
-<header id="header-nav" class="fixed top-0 z-50 h-fit w-full px-4 py-2 text-brand-pearl transition-all duration-300 sm:px-6 sm:py-1">
-	<div class="mx-auto flex max-w-7xl items-center gap-2 sm:gap-4">
-		<a href={locale === "en" ? "/en" : "/"} class="flex min-w-0 flex-1 items-center justify-start gap-1">
-			<Logo class="logo-dark w-16 h-16 sm:w-24 sm:h-auto object-cover" isDark />
-			<Logo class="logo-light hidden w-16 h-16 sm:w-24 sm:h-auto object-cover" />
-			<span
-				class="header-title flex min-w-0 max-w-[42ch] flex-1 flex-col font-garamond uppercase leading-none text-brand-pearl">
-				<span class="truncate text-[0.56rem] font-medium tracking-[0.05em] min-[430px]:text-[0.65rem] sm:text-base md:text-lg">
-					{translations.brand.line1}
+<header id="header-nav" data-desktop-width={desktopWidth} class="fixed top-0 z-50 h-fit w-full px-4 py-2 text-brand-pearl sm:px-6 sm:py-1">
+	<div class="mx-auto max-w-[100rem]">
+		<div class="flex min-h-12 items-center gap-2 sm:gap-3">
+			<a href={homeHref} aria-label={`${translations.header.homeAria} · ${translations.brand.full}`} class="flex shrink-0 items-center gap-[5px]">
+				<!-- Conserva las imágenes cargadas al navegar para evitar un escudo vacío en la transición. -->
+				<span class="brand-mark" aria-hidden="true" transition:persist="nav-brand-mark">
+					<img class="logo-dark" src={branding.navDark.src} alt="" width="26" height="26" />
+					<img class="logo-light hidden" src={branding.navLight.src} alt="" width="26" height="26" />
 				</span>
-				<span class="mt-1 truncate text-[0.56rem] font-medium tracking-[0.05em] min-[430px]:text-[0.65rem] sm:text-base md:text-lg">
-					{translations.brand.line2}
+				<span class="header-title relative flex flex-col pl-[8px] font-garamond font-semibold tracking-[0.025em] text-brand-pearl">
+					<span>SEPULCRO</span>
+					<span>DOLORES</span>
 				</span>
-			</span>
-		</a>
+			</a>
 
-		<div class="ml-auto flex shrink-0 items-center gap-2 sm:gap-3">
-			<nav aria-label={translations.header.language} class="language-switch flex items-center rounded-full border border-brand-pearl/30 p-1 font-lato text-[0.62rem] font-bold uppercase tracking-[0.12em] text-brand-pearl sm:text-xs">
-				<a href={locale === "es" ? "/" : languagePath} class:list={["rounded-full px-2 py-1 transition-colors sm:px-2.5", { "bg-brand-pearl text-brand-black": locale === "es" }]} aria-current={locale === "es" ? "page" : undefined}>ES</a>
-				<a href={locale === "en" ? "/en" : languagePath} class:list={["rounded-full px-2 py-1 transition-colors sm:px-2.5", { "bg-brand-pearl text-brand-black": locale === "en" }]} aria-current={locale === "en" ? "page" : undefined}>EN</a>
+			<nav aria-label={translations.header.mainNav} class:list={["mr-4 hidden min-w-0 flex-1", desktopNav]}>
+				<ul class="flex items-center justify-end gap-x-0.5 whitespace-nowrap">
+					{
+						menu.map((item, index) => (
+							<li data-nav-item class:list={["nav-item relative", { "hidden": item.href === homeHref }]}>
+								<div class:list={["nav-row flex items-center rounded-full", { "nav-lxxv": item.lxxv }]}>
+									<a
+										href={item.href}
+										aria-current={isExact(item.href) ? "page" : undefined}
+										data-active={isSection(item.href) || isExact(item.href) ? "" : undefined}
+										class:list={["nav-link py-2 font-lato text-[0.68rem] font-bold uppercase", tightNav ? "tracking-[0.05em] min-[1440px]:tracking-[0.1em]" : "tracking-[0.1em]", " transition-colors hover:text-brand-accent focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent", item.children.length ? "rounded-l-full pl-1 pr-1" : tightNav ? "rounded-full px-2 min-[1440px]:px-3" : "rounded-full px-3"]}
+									>
+										{item.label}
+									</a>
+									{item.children.length > 0 && (
+										<button
+											type="button"
+											class="nav-toggle inline-flex h-8 w-5 items-center justify-center rounded-full text-brand-pearl/80 transition-colors hover:text-brand-accent focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent"
+											aria-expanded="false"
+											aria-controls={`dd-${item.key}`}
+											aria-label={`${translations.header.showSubmenu} ${item.label}`}
+										>
+											<svg class="h-3 w-3" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" /></svg>
+										</button>
+									)}
+								</div>
+								{item.children.length > 0 && (
+									<div id={`dd-${item.key}`} class:list={["dropdown absolute top-full z-[60] w-max min-w-[15rem] max-w-[22rem] whitespace-normal pt-2", index >= 6 ? "right-0" : "left-0"]}>
+										<ul class="dropdown-inner border border-white/10 border-t-2 border-t-brand-red bg-[#1f1f1f] p-2 shadow-[0_24px_48px_-16px_rgba(0,0,0,0.6)]">
+											{item.children.map((child) => (
+												<li>
+													<a
+														href={child.href}
+														aria-current={isExact(child.href) ? "page" : undefined}
+														class="block px-4 py-2.5 font-lato text-sm leading-5 text-brand-pearl/90 transition hover:bg-white/[0.06] hover:text-brand-pearl focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent aria-[current=page]:text-brand-accent"
+													>
+														{child.label}
+													</a>
+												</li>
+											))}
+										</ul>
+									</div>
+								)}
+							</li>
+						))
+					}
+				</ul>
 			</nav>
+			<div class="ml-auto flex shrink-0 items-center gap-2 sm:gap-3">
+				<a href={joinHref} class:list={["cta-join hidden h-9 items-center rounded-full bg-brand-red px-4 font-lato text-xs font-bold uppercase tracking-[0.12em] text-brand-pearl transition hover:bg-brand-red/90 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent", desktopAction]}>
+					{translations.nav.cta.join}
+				</a>
 
-			<button
-				id="theme-toggle"
-				type="button"
-				data-theme-dark={translations.header.theme.dark}
-				data-theme-light={translations.header.theme.light}
-				class="shrink-0 rounded-full border border-brand-pearl/45 px-3 py-2 text-[0.62rem] uppercase tracking-wide text-brand-pearl transition-colors hover:border-brand-pearl sm:px-4 sm:text-sm"
-				aria-pressed="false"
-			>
-				{translations.header.theme.dark}
-			</button>
+				<nav aria-label={translations.header.language} class="language-switch hidden h-9 items-center gap-0.5 rounded-full border border-brand-pearl/40 p-1 font-lato text-[0.68rem] font-bold uppercase tracking-[0.1em] text-brand-pearl sm:flex">
+					<a href={esHref} lang="es" hreflang="es" class:list={["flex h-7 items-center rounded-full px-2.5 transition-colors", { "bg-brand-pearl text-brand-black": locale === "es" }]} aria-current={locale === "es" ? "true" : undefined}>ES</a>
+					<a href={enHref} lang="en" hreflang="en" class:list={["flex h-7 items-center rounded-full px-2.5 transition-colors", { "bg-brand-pearl text-brand-black": locale === "en" }]} aria-current={locale === "en" ? "true" : undefined}>EN</a>
+				</nav>
+
+				<button
+					type="button"
+					data-theme-toggle
+					data-theme-dark={translations.header.theme.dark}
+					data-theme-light={translations.header.theme.light}
+					data-theme-icon
+					aria-label={translations.header.theme.dark}
+					title={translations.header.theme.dark}
+					class="theme-toggle-desktop hidden h-9 w-9 shrink-0 items-center justify-center rounded-full border border-brand-pearl/40 text-brand-pearl transition-colors hover:border-brand-pearl focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent sm:inline-flex"
+					aria-pressed="false"
+				>
+					<svg class="icon-moon h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" /></svg>
+					<svg class="icon-sun hidden h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" /></svg>
+				</button>
+
+				<button
+					id="menu-toggle"
+					type="button"
+					aria-expanded="false"
+					aria-controls="mobile-menu"
+					aria-label={translations.header.openMenu}
+					data-label-open={translations.header.openMenu}
+					data-label-close={translations.header.closeMenu}
+					class:list={["menu-toggle inline-flex h-9 w-9 items-center justify-center rounded-full border border-brand-pearl/45 text-brand-pearl transition-colors hover:border-brand-pearl focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent", compactOnly]}
+				>
+					<svg class="icon-open h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
+					<svg class="icon-close hidden h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+				</button>
+			</div>
 		</div>
+
+
+	</div>
+
+	<div id="mobile-menu" hidden class:list={["surface-dark absolute inset-x-0 top-full flex-col overflow-hidden border-t border-white/10 bg-brand-black text-brand-pearl shadow-2xl shadow-black/50", compactOnly]}>
+		<nav aria-label={translations.header.mainNav} class="mx-auto flex h-full w-full max-w-7xl flex-col px-4 sm:px-6">
+			<ul class="mobile-items min-h-0 flex-1 divide-y divide-brand-pearl/10 overflow-y-auto overscroll-contain py-2">
+				{
+					menu.map((item) => (
+						<li>
+							<div class="flex items-center">
+								<a
+									href={item.href}
+									aria-current={isExact(item.href) ? "page" : undefined}
+									class:list={["flex-1 py-4 font-lato text-lg font-bold uppercase [@media(max-height:700px)]:py-2.5 [@media(max-height:700px)]:text-base tracking-[0.1em] aria-[current=page]:text-brand-accent", item.lxxv ? "text-brand-gold" : "text-brand-pearl"]}
+								>
+									{item.label}
+								</a>
+								{item.children.length > 0 && (
+									<button
+										type="button"
+										data-sub-toggle
+										aria-expanded="false"
+										aria-controls={`m-${item.key}`}
+										aria-label={`${translations.header.showSubmenu} ${item.label}`}
+										class="inline-flex h-10 w-10 items-center justify-center rounded-full text-brand-pearl/80 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent"
+									>
+										<svg class="sub-chevron h-4 w-4 transition-transform" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" /></svg>
+									</button>
+								)}
+							</div>
+							{item.children.length > 0 && (
+								<ul id={`m-${item.key}`} hidden class="mb-3 ml-3 space-y-0.5 border-l border-brand-accent pl-3">
+									{item.children.map((child) => (
+										<li>
+											<a href={child.href} aria-current={isExact(child.href) ? "page" : undefined} class="block py-2.5 font-lato text-base leading-6 text-brand-pearl/80 aria-[current=page]:text-brand-accent">
+												{child.label}
+											</a>
+										</li>
+									))}
+								</ul>
+							)}
+						</li>
+					))
+				}
+			</ul>
+
+			<div class="flex shrink-0 flex-col gap-3 border-t border-brand-pearl/10 py-4">
+				<a href={joinHref} class="inline-flex h-11 items-center justify-center rounded-full bg-brand-red px-5 font-lato text-sm font-bold uppercase tracking-[0.12em] text-brand-pearl">
+					{translations.nav.cta.join}
+				</a>
+				<div class="flex items-center gap-3 sm:hidden">
+					<nav aria-label={translations.header.language} class="flex h-11 flex-1 items-center gap-1 rounded-full border border-brand-pearl/30 p-1 font-lato text-sm font-bold uppercase tracking-[0.12em]">
+						<a href={esHref} lang="es" hreflang="es" class:list={["flex h-full flex-1 items-center justify-center rounded-full", { "bg-brand-pearl text-brand-black": locale === "es" }]} aria-current={locale === "es" ? "true" : undefined}>ES</a>
+						<a href={enHref} lang="en" hreflang="en" class:list={["flex h-full flex-1 items-center justify-center rounded-full", { "bg-brand-pearl text-brand-black": locale === "en" }]} aria-current={locale === "en" ? "true" : undefined}>EN</a>
+					</nav>
+					<button
+						type="button"
+						data-theme-toggle
+						data-theme-dark={translations.header.theme.dark}
+						data-theme-light={translations.header.theme.light}
+						class="h-11 flex-1 rounded-full border border-brand-pearl/45 px-4 font-lato text-sm font-bold uppercase tracking-[0.12em] text-brand-pearl"
+						aria-pressed="false"
+					>
+						{translations.header.theme.dark}
+					</button>
+				</div>
+			</div>
+		</nav>
 	</div>
 </header>
 {spacetop ? <div class="mt-[100px]"/> : null}
 
 <style>
-	#header-nav.is-scrolled {
-		box-shadow:
-			0 5px 50px -5px rgba(0, 0, 0, 0.18),
-			0 0 0 1px rgba(255, 255, 255, 0.12);
-		background: rgba(25, 25, 25, 0.82);
-		backdrop-filter: blur(14px);
+	.brand-mark, .header-title { height: 26px; }
+	.brand-mark { width: 26px; }
+	.header-title { font-size: 16px; line-height: 13px; justify-content: space-between; }
+	.header-title > span { text-box: trim-both cap alphabetic; }
+	/* Raya roja de la marca: algo más alta que las dos líneas de texto. */
+	.header-title::before { content: ""; position: absolute; left: 0; top: -4px; bottom: -4px; width: 2px; background: #991b1e; }
+	/* DOLORES se espacia para ocupar el mismo ancho que SEPULCRO (el margen anula el espacio tras la última letra). */
+	.header-title > span:last-child { letter-spacing: 0.11em; margin-right: -0.11em; }
+	#header-nav { border-bottom: 1px solid rgb(244 242 239 / .12); --brand-accent: 242 84 90; }
+	.dropdown-inner { --brand-gold: 191 162 94; --brand-accent: 242 84 90; }
+
+	/* La superficie se funde con el scroll; el blur permanece en una capa propia
+	   para evitar el salto de backdrop-filter: none a blur(). */
+	#header-nav { isolation: isolate; }
+	#header-nav::before {
+		content: "";
+		position: absolute;
+		inset: 0;
+		z-index: -1;
+		pointer-events: none;
+		opacity: var(--header-surface-opacity, 0);
+		box-shadow: 0 10px 30px -18px rgba(0, 0, 0, 0.6);
+		background: rgba(20, 20, 20, 0.88);
+		backdrop-filter: saturate(140%) blur(16px);
+		-webkit-backdrop-filter: saturate(140%) blur(16px);
 	}
 
-	:global(html:not(.dark)) #header-nav.is-scrolled {
+	#header-nav.menu-open::before { opacity: 1; }
+
+	/* Sin scroll, la cabecera va sobre la imagen oscura del hero. */
+	#header-nav:not(.is-scrolled) {
+		--brand-gold: 191 162 94;
+	}
+
+	/* Sección activa: texto pleno y un filete rojo bajo la etiqueta. */
+	.nav-link { position: relative; }
+	.nav-link::after {
+		content: ""; position: absolute; left: 50%; bottom: 2px; height: 2px; width: 0;
+		background: #c8282c; transform: translateX(-50%);
+		transition: width .35s var(--ease-out-expo);
+	}
+	.nav-link[data-active]::after, .nav-link:hover::after { width: 1.1rem; }
+	.nav-link[data-active] { color: #f4f2ef; }
+
+	/* LXXV: sin cápsula; texto dorado con un rombo delante. */
+	.nav-lxxv .nav-link { display: inline-flex; align-items: center; gap: .45rem; }
+	.nav-lxxv .nav-link::before {
+		content: ""; width: 5px; height: 5px; flex: none;
+		background: currentColor; transform: rotate(45deg);
+	}
+	.nav-lxxv .nav-link::after { background: rgb(var(--brand-gold)); }
+
+	.nav-lxxv .nav-link {
+		color: rgb(var(--brand-gold));
+	}
+
+	.dropdown {
+		display: none;
+	}
+
+	.nav-item.is-open > .dropdown {
+		display: block;
+	}
+
+	.nav-item.is-open .nav-toggle svg {
+		transform: rotate(180deg);
+	}
+
+	:global(html:not(.dark)) #header-nav.is-scrolled { --brand-accent: 153 27 30; border-bottom-color: rgb(25 25 25 / .1); }
+	:global(html:not(.dark)) #header-nav.is-scrolled.menu-open { --brand-accent: 242 84 90; }
+	:global(html:not(.dark)) #header-nav::before {
 		box-shadow:
-			0 5px 50px -5px rgba(0, 0, 0, 0.12),
+			0 4px 18px -8px rgba(0, 0, 0, 0.12),
 			0 0 0 1px rgba(25, 25, 25, 0.1);
-		background: rgba(244, 242, 239, 0.92);
+		background: rgba(244, 242, 239, 0.97);
 	}
 
 	:global(html:not(.dark)) #header-nav.is-scrolled .logo-dark {
@@ -70,12 +293,20 @@ const languagePath = localizedPath(Astro.url.pathname, locale === "en" ? "es" : 
 	}
 
 	:global(html:not(.dark)) #header-nav.is-scrolled .header-title,
-	:global(html:not(.dark)) #header-nav.is-scrolled #theme-toggle,
-	:global(html:not(.dark)) #header-nav.is-scrolled .language-switch {
+	:global(html:not(.dark)) #header-nav.is-scrolled .theme-toggle-desktop,
+	:global(html:not(.dark)) #header-nav.is-scrolled .language-switch,
+	:global(html:not(.dark)) #header-nav.is-scrolled .menu-toggle,
+	:global(html:not(.dark)) #header-nav.is-scrolled .nav-link,
+	:global(html:not(.dark)) #header-nav.is-scrolled .nav-toggle {
 		color: #191919;
 	}
 
-	:global(html:not(.dark)) #header-nav.is-scrolled #theme-toggle {
+	:global(html:not(.dark)) #header-nav.is-scrolled .nav-link[data-active] { color: #191919; }
+	:global(html:not(.dark)) #header-nav.is-scrolled .nav-lxxv .nav-link { color: #725b28; }
+	:global(html:not(.dark)) #header-nav.is-scrolled .nav-link:not(.nav-lxxv .nav-link):hover { color: #991b1e; }
+
+	:global(html:not(.dark)) #header-nav.is-scrolled .theme-toggle-desktop,
+	:global(html:not(.dark)) #header-nav.is-scrolled .menu-toggle {
 		border-color: rgba(25, 25, 25, 0.35);
 	}
 
@@ -84,46 +315,197 @@ const languagePath = localizedPath(Astro.url.pathname, locale === "en" ? "es" : 
 		background: rgba(25, 25, 25, 0.04);
 	}
 
-	:global(html:not(.dark)) #header-nav.is-scrolled .language-switch a[aria-current="page"] {
+	:global(html:not(.dark)) #header-nav.is-scrolled .language-switch a[aria-current="true"] {
 		background: #191919;
 		color: #f4f2ef;
 	}
+
+	/* El menú móvil abierto siempre es oscuro: la barra superior también. */
+	:global(html:not(.dark)) #header-nav.menu-open::before {
+		background: rgba(25, 25, 25, 0.95);
+	}
+
+	:global(html:not(.dark)) #header-nav.is-scrolled.menu-open .logo-dark {
+		display: block;
+	}
+
+	:global(html:not(.dark)) #header-nav.is-scrolled.menu-open .logo-light {
+		display: none;
+	}
+
+	:global(html:not(.dark)) #header-nav.is-scrolled.menu-open .header-title,
+	:global(html:not(.dark)) #header-nav.is-scrolled.menu-open .menu-toggle {
+		color: #f4f2ef;
+	}
+
+	:global(html:not(.dark)) #header-nav.is-scrolled.menu-open .menu-toggle {
+		border-color: rgba(244, 242, 239, 0.45);
+	}
+
+	/* Menú móvil: se despliega desde la cabecera al abrirse; se cierra sin animación. */
+	@media (prefers-reduced-motion: no-preference) {
+		#mobile-menu:not([hidden]) { animation: menu-in 240ms var(--ease-out-expo); }
+	}
+	@media (prefers-reduced-motion: reduce) {
+		#mobile-menu:not([hidden]) { animation: menu-fade 150ms ease-out; }
+	}
+	@keyframes menu-in { from { clip-path: inset(0 0 100% 0); } }
+	@keyframes menu-fade { from { opacity: 0; } }
 </style>
 
-<script is:inline>
-	const storageKey = "theme";
-	const root = document.documentElement;
-	const button = document.getElementById("theme-toggle");
-	const header = document.getElementById("header-nav");
-	const themeLabels = {
-		dark: button?.dataset.themeDark ?? "",
-		light: button?.dataset.themeLight ?? "",
-	};
+<script is:inline data-astro-rerun>
+	(() => {
+		const storageKey = "theme";
+		const root = document.documentElement;
+		const header = document.getElementById("header-nav");
+		const themeButtons = Array.from(document.querySelectorAll("[data-theme-toggle]"));
+		// Con ClientRouter este script se ejecuta en cada página: los escuchadores de window y document
+		// se retiran antes del cambio de página para no acumularse.
+		const pageListeners = new AbortController();
+		const signal = pageListeners.signal;
+		document.addEventListener("astro:before-swap", () => pageListeners.abort(), { once: true });
 
-	const updateHeader = () => {
-		header?.classList.toggle("is-scrolled", window.scrollY > 24);
-	};
+		const updateHeader = () => {
+			header?.classList.toggle("is-scrolled", window.scrollY > 24);
+			header?.style.setProperty("--header-surface-opacity", String(Math.min(Math.max(window.scrollY, 0) / 64, 1)));
+		};
 
-	const applyTheme = (theme) => {
-		root.classList.toggle("dark", theme === "dark");
-		localStorage.setItem(storageKey, theme);
-		if (button) {
+		const applyTheme = (theme) => {
 			const isDark = theme === "dark";
-			button.setAttribute("aria-pressed", String(isDark));
-			button.textContent = isDark ? themeLabels.light : themeLabels.dark;
-		}
-		updateHeader();
-	};
+			root.classList.toggle("dark", isDark);
+			try {
+				localStorage.setItem(storageKey, theme);
+			} catch (_) {}
+			themeButtons.forEach((button) => {
+				button.setAttribute("aria-pressed", String(isDark));
+				const label = isDark ? button.dataset.themeLight : button.dataset.themeDark;
+				if (button.hasAttribute("data-theme-icon")) {
+					button.setAttribute("aria-label", label);
+					button.setAttribute("title", label);
+					button.querySelector(".icon-moon")?.classList.toggle("hidden", isDark);
+					button.querySelector(".icon-sun")?.classList.toggle("hidden", !isDark);
+				} else {
+					button.textContent = label;
+				}
+			});
+			updateHeader();
+		};
 
-	const stored = localStorage.getItem(storageKey);
-	applyTheme(stored || "dark");
-	updateHeader();
-	window.addEventListener("scroll", updateHeader, { passive: true });
-
-	if (button) {
-		button.addEventListener("click", () => {
-			const next = root.classList.contains("dark") ? "light" : "dark";
-			applyTheme(next);
+		let stored = null;
+		try {
+			stored = localStorage.getItem(storageKey);
+		} catch (_) {}
+		applyTheme(stored || "dark");
+		window.addEventListener("scroll", updateHeader, { passive: true, signal });
+		// Al pulsar, el tema cambia de una vez; con View Transitions, como un fundido de toda la página.
+		// Tema pendiente: con clics muy seguidos, el fundido aún no lo ha aplicado.
+		let pendingTheme = null;
+		const switchTheme = (theme) => {
+			pendingTheme = theme;
+			root.classList.add("theme-switching");
+			const finish = () => {
+				if (pendingTheme !== theme) return;
+				pendingTheme = null;
+				void getComputedStyle(root).color;
+				root.classList.remove("theme-switching");
+			};
+			if (document.startViewTransition) {
+				const transition = document.startViewTransition(() => applyTheme(theme));
+				// Pulsar varias veces seguidas interrumpe el fundido anterior: no es un error.
+				transition.ready.catch(() => {});
+				transition.finished.catch(() => {}).finally(finish);
+			} else {
+				applyTheme(theme);
+				finish();
+			}
+		};
+		themeButtons.forEach((button) => {
+			button.addEventListener("click", () => {
+				const currentTheme = pendingTheme ?? (root.classList.contains("dark") ? "dark" : "light");
+				switchTheme(currentTheme === "dark" ? "light" : "dark");
+			}, { signal });
 		});
-	}
+
+		// Desplegables de escritorio: hover y botón (teclado). Sin JS, los enlaces de sección siguen funcionando.
+		const items = Array.from(document.querySelectorAll("[data-nav-item]"));
+		const setOpen = (item, open) => {
+			item.classList.toggle("is-open", open);
+			item.querySelector(".nav-toggle")?.setAttribute("aria-expanded", String(open));
+		};
+		const closeAll = (except) => {
+			items.forEach((item) => {
+				if (item !== except) setOpen(item, false);
+			});
+		};
+		items.forEach((item) => {
+			if (!item.querySelector(".dropdown")) return;
+			item.addEventListener("mouseenter", () => {
+				closeAll(item);
+				setOpen(item, true);
+			});
+			item.addEventListener("mouseleave", () => {
+				if (!item.matches(":focus-within")) setOpen(item, false);
+			});
+			item.querySelector(".nav-toggle")?.addEventListener("click", () => {
+				const open = !item.classList.contains("is-open");
+				closeAll(item);
+				setOpen(item, open);
+			});
+			item.addEventListener("focusout", (event) => {
+				if (!item.contains(event.relatedTarget)) setOpen(item, false);
+			});
+		});
+		document.addEventListener("click", (event) => {
+			if (!event.target.closest?.("[data-nav-item]")) closeAll();
+		}, { signal });
+
+		// Menú móvil.
+		const menuButton = document.getElementById("menu-toggle");
+		const panel = document.getElementById("mobile-menu");
+		const setMenu = (open) => {
+			if (!menuButton || !panel) return;
+			panel.hidden = !open;
+			panel.style.display = open ? "flex" : "";
+			// El menú ocupa toda la altura disponible bajo la cabecera.
+			if (open && header) panel.style.height = `${window.innerHeight - header.getBoundingClientRect().bottom}px`;
+			// Bloquea el scroll dejando el hueco de la barra (sin desplazamiento horizontal).
+			if (open) document.documentElement.style.setProperty("--scrollbar-gap", `${window.innerWidth - document.documentElement.clientWidth}px`);
+			document.documentElement.classList.toggle("menu-locked", open);
+			menuButton.setAttribute("aria-expanded", String(open));
+			menuButton.setAttribute("aria-label", open ? menuButton.dataset.labelClose : menuButton.dataset.labelOpen);
+			menuButton.querySelector(".icon-open")?.classList.toggle("hidden", open);
+			menuButton.querySelector(".icon-close")?.classList.toggle("hidden", !open);
+			header?.classList.toggle("menu-open", open);
+		};
+		menuButton?.addEventListener("click", () => setMenu(panel.hidden));
+		window.addEventListener("resize", () => {
+			if (panel && !panel.hidden && header) panel.style.height = `${window.innerHeight - header.getBoundingClientRect().bottom}px`;
+		}, { signal });
+		panel?.querySelectorAll("[data-sub-toggle]").forEach((button) => {
+			button.addEventListener("click", () => {
+				const target = document.getElementById(button.getAttribute("aria-controls"));
+				const open = button.getAttribute("aria-expanded") !== "true";
+				button.setAttribute("aria-expanded", String(open));
+				button.querySelector(".sub-chevron")?.classList.toggle("rotate-180", open);
+				if (target) target.hidden = !open;
+			});
+		});
+		window.matchMedia(`(min-width: ${header.dataset.desktopWidth}px)`).addEventListener("change", (event) => {
+			if (event.matches) setMenu(false);
+		}, { signal });
+
+		document.addEventListener("keydown", (event) => {
+			if (event.key !== "Escape") return;
+			const openItem = items.find((item) => item.classList.contains("is-open"));
+			if (openItem) {
+				const hadFocus = openItem.contains(document.activeElement);
+				closeAll();
+				if (hadFocus) openItem.querySelector(".nav-toggle")?.focus();
+			}
+			if (panel && !panel.hidden) {
+				setMenu(false);
+				menuButton?.focus();
+			}
+		}, { signal });
+	})();
 </script>

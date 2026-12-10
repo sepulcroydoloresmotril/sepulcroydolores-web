@@ -1,0 +1,44 @@
+---
+import ContentPage from "../../../components/page/ContentPage.astro";
+import CardGrid from "../../../components/page/CardGrid.astro";
+import ProseSection from "../../../components/page/ProseSection.astro";
+import { formatAlbumDate, getAlbums } from "../../../data/galeria";
+import { getLocale, getTranslations, type Locale } from "../../../lib/i18n";
+
+const locale: Locale = Astro.props.locale ?? getLocale(Astro.url.pathname);
+const translations = getTranslations(locale);
+const t = translations.actualidad.galeria;
+const albums = getAlbums();
+---
+
+<ContentPage
+	title={translations.nav.labels.galeria}
+	metaTitle={t.meta.title}
+	description={t.meta.description}
+	keywords={t.meta.keywords}
+	path="/actualidad/galeria"
+	locale={locale}
+	eyebrow={t.eyebrow}
+	lead={t.lead}
+	heroImage="pasoVirgen2006"
+	image="pasoVirgen2006"
+>
+	<CardGrid
+		locale={locale}
+		items={albums.map((album) => ({
+			title: album.title[locale],
+			summary: album.description?.[locale],
+			href: `/actualidad/galeria/${album.id}`,
+			image: album.cover ?? album.images[0],
+			eyebrow: [formatAlbumDate(album.date, locale), `${album.images.length} ${t.photos}`].filter(Boolean).join(" · "),
+		}))}
+	/>
+
+	<ProseSection id="mas" title={t.pendingTitle} />
+</ContentPage>
+
+<script is:inline data-astro-rerun define:vars={{ ids: albums.map((album) => album.id) }}>
+	// Los álbumes estaban antes en esta misma página con un ancla (#id): se lleva al álbum.
+	const id = decodeURIComponent(location.hash.slice(1));
+	if (ids.includes(id)) location.replace(`${location.pathname.replace(/\/$/, "")}/${id}`);
+</script>

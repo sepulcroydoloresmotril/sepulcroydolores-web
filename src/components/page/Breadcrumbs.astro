@@ -1,0 +1,34 @@
+---
+import type { NavLink } from "../../data/navigation";
+import { getTranslations, type Locale } from "../../lib/i18n";
+
+interface Props {
+	items: NavLink[];
+	locale: Locale;
+	/** Colores para fondo oscuro (cabecera de página). */
+	onDark?: boolean;
+	class?: string;
+}
+
+const { items, locale, onDark = false, class: className = "" } = Astro.props;
+const t = getTranslations(locale);
+---
+
+{
+	items.length > 1 && (
+		<nav aria-label={t.nav.breadcrumbs} class={className}>
+			<ol class:list={["flex flex-wrap items-center gap-x-2 gap-y-1 font-lato text-xs uppercase tracking-[0.14em]", onDark ? "text-brand-pearl/70" : "text-brand-black/70 dark:text-brand-pearl/60"]}>
+				{items.map((item, index) => (
+					<li class="flex items-center gap-2">
+						{index > 0 && <span aria-hidden="true" class="text-brand-accent">/</span>}
+						{item.current ? (
+							<span aria-current="page" class:list={["font-bold", onDark ? "text-brand-pearl" : "text-brand-black dark:text-brand-pearl"]}>{item.label}</span>
+						) : (
+							<a href={item.href} class="transition hover:text-brand-accent focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent">{item.label}</a>
+						)}
+					</li>
+				))}
+			</ol>
+		</nav>
+	)
+}

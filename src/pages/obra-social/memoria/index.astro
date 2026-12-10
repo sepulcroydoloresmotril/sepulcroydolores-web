@@ -1,0 +1,32 @@
+---
+import ContentPage from "../../../components/page/ContentPage.astro";
+import ProseSection from "../../../components/page/ProseSection.astro";
+import Pending from "../../../components/page/Pending.astro";
+import { getLocale, getTranslations, type Locale } from "../../../lib/i18n";
+import { isLxxvVisible } from "../../../lib/lxxv";
+
+const locale: Locale = Astro.props.locale ?? getLocale(Astro.url.pathname);
+const translations = getTranslations(locale);
+const t = translations.obraSocial.memoria;
+const page = isLxxvVisible() ? t.lxxv : t.generic;
+---
+
+<ContentPage
+	title={translations.nav.labels.memoria}
+	metaTitle={page.meta.title}
+	description={page.meta.description}
+	keywords={page.meta.keywords}
+	path="/obra-social/memoria"
+	locale={locale}
+	eyebrow={page.eyebrow}
+	lead={page.lead}
+>
+	<ProseSection title={t.cuentas.title} paragraphs={[t.cuentas.text]}>
+		<Pending locale={locale} missing={t.cuentas.missing} />
+	</ProseSection>
+	{isLxxvVisible() && (
+		<ProseSection title={t.becas.title} paragraphs={[t.becas.text]}>
+			<Pending locale={locale} missing={t.becas.missing} />
+		</ProseSection>
+	)}
+</ContentPage>

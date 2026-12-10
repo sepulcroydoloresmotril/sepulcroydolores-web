@@ -1,0 +1,29 @@
+---
+import ContentPage from "../../../components/page/ContentPage.astro";
+import ProseSection from "../../../components/page/ProseSection.astro";
+import Pending from "../../../components/page/Pending.astro";
+import { getLocale, getTranslations, localizedPath, type Locale } from "../../../lib/i18n";
+import { isLxxvVisible } from "../../../lib/lxxv";
+
+const locale: Locale = Astro.props.locale ?? getLocale(Astro.url.pathname);
+const translations = getTranslations(locale);
+const t = translations.obraSocial.campanas;
+const page = isLxxvVisible() ? t.lxxv : t.generic;
+---
+
+<ContentPage
+	title={translations.nav.labels.campanas}
+	metaTitle={page.meta.title}
+	description={page.meta.description}
+	keywords={page.meta.keywords}
+	path="/obra-social/campanas"
+	locale={locale}
+	eyebrow={page.eyebrow}
+	lead={page.lead}
+>
+	{page.sections.map((section) => <ProseSection title={section.title} paragraphs={section.paragraphs} />)}
+	<p><a href={localizedPath("/cofradia/grupo-joven", locale)}>{t.grupoJoven}</a></p>
+	<ProseSection title={t.agenda.title}>
+		<Pending locale={locale} missing={t.agenda.missing} />
+	</ProseSection>
+</ContentPage>

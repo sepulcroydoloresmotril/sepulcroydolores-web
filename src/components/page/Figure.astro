@@ -1,0 +1,135 @@
+---
+import PhotoViewer from "./PhotoViewer.astro";
+import { getTranslations } from "../../lib/i18n";
+import { Image, Picture, getImage } from "astro:assets";
+import { images, type ImageKey } from "../../data/images";
+import { isImageVisible } from "../../lib/images";
+import type { Locale } from "../../lib/i18n";
+
+interface Props {
+	/** Clave del registro src/data/images.ts. */
+	image: ImageKey;
+	locale: Locale;
+	/** Sustituye al pie del registro. `false` oculta el pie. */
+	caption?: string | false;
+	/** Oculta el crédito pequeño (no recomendado salvo que ya aparezca en otro sitio). */
+	hideCredit?: boolean;
+	class?: string;
+	loading?: "lazy" | "eager";
+	/** Atributo sizes; por defecto columna de lectura. */
+	sizes?: string;
+	widths?: number[];
+	/** Clase para la proporción, p. ej. "aspect-[4/5]"; sin ella respeta la proporción original. */
+	aspect?: string;
+	/** Clase object-position, p. ej. "object-top". */
+	position?: string;
+	/**
+	 * inline (por defecto): la imagen no pasa de su tamaño real ni de una medida editorial
+	 * (más estrecha si es vertical), con el pie al lado en las verticales.
+	 * fill: ocupa la celda que le dé el contenedor (galerías, cuadrículas).
+	 */
+	size?: "inline" | "fill";
+}
+
+const {
+	image,
+	locale,
+	caption,
+	hideCredit = false,
+	class: className = "",
+	loading = "lazy",
+	sizes,
+	widths = [480, 768, 1024, 1440],
+	aspect,
+	position = "object-center",
+	size = aspect ? "fill" : "inline",
+} = Astro.props;
+
+const viewerText = getTranslations(locale).actualidad.galeria;
+const visible = isImageVisible(image);
+const entry = images[image];
+const text = caption === undefined ? entry.caption[locale] : caption;
+const isSvg = entry.src.format === "svg";
+const large = isSvg ? entry.src.src : (await getImage({ src: entry.src, width: Math.min(entry.src.width, 1920), format: "webp" })).src;
+const ratio = entry.src.height / entry.src.width;
+const orientation = ratio > 1.08 ? "portrait" : ratio < 0.92 ? "landscape" : "square";
+
+/* Medida máxima: nunca más que la resolución real (evita ampliar fotos antiguas pequeñas). */
+/* Horizontales con el pie debajo; las panorámicas (muy alargadas) algo más anchas para no quedar bajas. */
+const editorialCap = orientation === "landscape" ? (ratio < 0.62 ? 36 : 32) : { portrait: 20, square: 24 }[orientation];
+const maxWidth = size === "inline" && !isSvg ? `min(${editorialCap}rem, ${entry.src.width}px)` : undefined;
+const defaultSizes = size === "inline" ? `(min-width: 768px) ${editorialCap * 16}px, 100vw` : "(min-width: 1024px) 720px, 100vw";
+const imgClass = ["block h-auto w-full", aspect ? `${aspect} object-cover ${position}` : ""].join(" ");
+const sideCaption = size === "inline" && !isSvg && orientation !== "landscape" && !!text;
+---
+
+{
+	visible && (
+		<figure class:list={["figure-block m-0", className]} data-orientation={orientation} data-photo-gallery>
+			<div class:list={["fig-inner", { "fig-side": sideCaption }]} style={maxWidth ? `--fig-max: ${maxWidth}` : undefined}>
+				<a href={large} class="fig-media album-thumb block overflow-hidden rounded-[3px] bg-surface-2"
+					data-large={large} data-alt={entry.alt[locale]} data-caption={text || ""} data-credit={hideCredit ? "" : entry.credit}
+					aria-label={`${viewerText.openPhoto}: ${entry.alt[locale]}`}>
+
+					{isSvg ? (
+						<Image src={entry.src} alt={entry.alt[locale]} loading={loading} class={imgClass} />
+					) : (
+						<Picture
+							src={entry.src}
+							alt={entry.alt[locale]}
+							formats={["avif", "webp"]}
+							widths={widths}
+							sizes={sizes ?? defaultSizes}
+							loading={loading}
+							decoding="async"
+							class={imgClass}
+						/>
+					)}
+				</a>
+				{(text || !hideCredit) && (
+					<figcaption class="fig-caption font-lato">
+						<span aria-hidden="true" class="fig-rule"></span>
+						<span class="fig-caption-body">
+							{text && <span class="fig-text text-brand-black/75 dark:text-brand-pearl/75">{text}</span>}
+							{!hideCredit && <span class="fig-credit text-muted">{entry.credit}</span>}
+						</span>
+					</figcaption>
+				)}
+			</div>
+			<PhotoViewer {locale} />
+		</figure>
+	)
+}
+
+<style>
+	.fig-media { cursor: zoom-in; }
+	.fig-media:focus-visible { outline: 2px solid rgb(var(--brand-accent)); outline-offset: 4px; }
+	.fig-inner { max-width: var(--fig-max, none); }
+	/* Pie como el de la portada: rayita roja, descripción y crédito en versalitas espaciadas. */
+	.fig-caption { margin-top: 1rem; display: flex; align-items: flex-start; gap: 0.75rem; }
+	.fig-rule { flex: none; width: 2rem; height: 1px; margin-top: 0.75rem; background: rgb(var(--brand-accent)); }
+	.fig-caption-body { min-width: 0; }
+	.fig-text { display: block; max-width: 62ch; font-size: 0.875rem; line-height: 1.5rem; }
+	.fig-credit {
+		display: block; font-size: 0.7rem; line-height: 1.1rem;
+		text-transform: uppercase; letter-spacing: 0.16em;
+	}
+	.fig-text + .fig-credit { margin-top: 0.4rem; }
+	/* Solo crédito: igual que el pie de la portada (tamaño y alineación con la rayita). */
+	.fig-credit:only-child { font-size: 0.75rem; line-height: 1.5rem; }
+	/* En rejillas de fotos cada figura ocupa una sola celda: así van de dos en dos o de tres
+	   en tres, en lugar de apilarse a todo el ancho. */
+	/* Verticales y cuadradas: pie al lado, como en un catálogo, solo si la figura tiene sitio.
+	   Si no, va debajo con el mismo ancho que la foto (lo limita .fig-inner). */
+	.figure-block:has(.fig-side) { container-type: inline-size; }
+	@container (min-width: 36rem) {
+		.fig-side {
+			max-width: none;
+			display: grid; grid-template-columns: minmax(0, var(--fig-max)) minmax(11rem, 15rem);
+			align-items: end; gap: 1.75rem;
+		}
+		.fig-side .fig-media { width: 100%; }
+		.fig-side .fig-caption { margin-top: 0; flex-direction: column; gap: 0.9rem; }
+		.fig-side .fig-rule { margin-top: 0; }
+	}
+</style>

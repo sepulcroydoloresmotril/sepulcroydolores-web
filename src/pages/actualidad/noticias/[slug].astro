@@ -1,0 +1,12 @@
+---
+import { getNewsBySlug } from "../../../data/news";
+import { getLocale, type Locale } from "../../../lib/i18n";
+import Detalle from "./_Detalle.astro";
+
+const locale: Locale = getLocale(Astro.url.pathname);
+// getNewsBySlug ya excluye las noticias del LXXV si la variable está apagada.
+const item = getNewsBySlug(Astro.params.slug ?? "");
+if (!item) return Astro.rewrite("/404");
+---
+
+<Detalle item={item} locale={locale} />

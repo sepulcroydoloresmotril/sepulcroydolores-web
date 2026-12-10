@@ -1,0 +1,34 @@
+---
+import { ctaPaths } from "../../data/navigation";
+import { getTranslations, localizedPath, type Locale } from "../../lib/i18n";
+
+type CtaKey = keyof typeof ctaPaths;
+
+interface Props {
+	locale: Locale;
+	/** Botones a mostrar y su orden. Por defecto: join, collaborate, contact. */
+	show?: CtaKey[];
+	class?: string;
+}
+
+const { locale, show = ["join", "collaborate", "contact"], class: className = "" } = Astro.props;
+const t = getTranslations(locale);
+---
+
+<div class:list={["flex flex-wrap items-center gap-x-6 gap-y-2", className]}>
+	{
+		show.map((key, index) => (
+			<a
+				href={localizedPath(ctaPaths[key], locale)}
+				class:list={[
+					"inline-flex items-center justify-center min-h-11 py-2 font-lato text-base font-bold transition focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent focus-visible:ring-offset-2",
+					index === 0
+						? "rounded-md bg-brand-red px-5 text-brand-pearl hover:bg-[#7d1518]"
+						: "text-brand-accent underline underline-offset-4 dark:text-brand-accent",
+				]}
+			>
+				{t.nav.cta[key]}
+			</a>
+		))
+	}
+</div>
