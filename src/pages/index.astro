@@ -5,6 +5,7 @@ import { images, type ImageKey } from '../data/images';
 import { isImageVisible } from '../lib/images';
 import Layout from '../layouts/Layout.astro';
 import { getLocale, getTranslations, type Locale } from '../lib/i18n';
+import RompedorHome from '../themes/rompedor/Home.astro';
 
 const PUBLIC_GOOGLE_FORM_URL = import.meta.env.PUBLIC_GOOGLE_FORM_URL;
 const locale: Locale = Astro.props.locale ?? getLocale(Astro.url.pathname);
@@ -30,6 +31,7 @@ const todayLinks = [
 ].map((link) => ({ ...link, external: link.href.startsWith("http"), photo: isImageVisible(link.image) ? images[link.image] : undefined }));
 ---
 
+{Astro.locals.theme === "rompedor" ? <RompedorHome {locale} {registrationUrl} {missionPhotos} /> : (
 <Layout
 	title={translations.home.meta.title}
 	description={translations.home.meta.description}
@@ -202,6 +204,7 @@ const todayLinks = [
 
 	</main>
 </Layout>
+)}
 
 <script>
 	import { onPage } from "../scripts/onPage";

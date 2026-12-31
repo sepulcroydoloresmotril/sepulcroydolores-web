@@ -13,8 +13,11 @@ interface Props {
 
 const { locale, show = ["join", "collaborate", "contact"], class: className = "" } = Astro.props;
 const t = getTranslations(locale);
+// El theme Rompedor ya cierra cada página con estos enlaces (src/themes/rompedor/Footer.astro).
+const isRompedor = Astro.locals.theme === "rompedor";
 ---
 
+{!isRompedor && (
 <div class:list={["flex flex-wrap items-center gap-x-6 gap-y-2", className]}>
 	{
 		show.map((key, index) => (
@@ -32,3 +35,4 @@ const t = getTranslations(locale);
 		))
 	}
 </div>
+)}

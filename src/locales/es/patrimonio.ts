@@ -10,7 +10,7 @@ const translations = {
 		"lead": "Lo que la cofradía ha reunido, encargado y conservado desde 1931: los pasos y retablos, el ajuar, las obras dedicadas a ella y los documentos que explican su historia.",
 		"intro": [
 			"La cofradía actual perdió casi todo su patrimonio entre 1936 y 1938. Lo que hoy se conserva se ha reunido desde 1948 con el esfuerzo de los hermanos.",
-			"Esta sección recoge ese patrimonio y la memoria del que se perdió. Cuando falta un dato, la página lo indica."
+			"Esta sección recoge ese patrimonio y la memoria del que se perdió."
 		],
 		"cards": [
 			{
@@ -54,6 +54,11 @@ const translations = {
 		],
 		"rebuildTitle": "La reconstrucción",
 		"rebuildLead": "Desde 1948 la cofradía ha ido recuperando su patrimonio con el esfuerzo de sus hermanos.",
+		"borriquitaTitle": "La antigua imagen de la Borriquita",
+		"borriquitaParagraphs": [
+			"En 1966 la cofradía adquirió una imagen procesional de Jesús en su Entrada Triunfal en Jerusalén, a lomos de una borriquita. La cofradía la cedió a la hermandad de la Borriquita, que le dio culto en la capilla del colegio del Santo Rosario y la procesionó cada Domingo de Ramos.",
+			"Cuando en 2013 la hermandad de la Borriquita bendijo una nueva imagen de su titular, la antigua volvió a la cofradía, que sigue siendo su propietaria. En enero de 2014 la Junta de Gobierno acordó cederla a la parroquia de San José de Válor, en la Alpujarra granadina, con la condición de que reciba culto público y procesione cada Domingo de Ramos. Allí se venera desde el 20 de enero de 2014."
+		],
 		"timeline": [
 			{
 				"date": "1948",
@@ -175,10 +180,10 @@ const translations = {
 		"pendingMissing": "medidas, materiales y nombres de los hermanos que diseñaron el trono",
 		"historyTitle": "Antecedentes: las urnas de 1753 y de 1906",
 		"historyParagraphs": [
-			"Estas urnas no son el paso actual. Pertenecen a la historia del Santo Entierro de Motril, anterior a la cofradía actual.",
-			"En 1753 el cabildo municipal acordó entregar seiscientos reales de vellón para ayuda de costa de la procesión. Como ese año no se había celebrado, los organizadores pidieron emplear el dinero en construir un nuevo sepulcro para el Cristo Yacente. El paso de la urna necesitaba entonces una remodelación urgente por su gran deterioro. El texto prueba que a mediados del siglo XVIII ya había un Yacente en su urna procesional.",
+			"Estas urnas pertenecen a la historia del Santo Entierro de Motril, anterior a la cofradía actual.",
+			"En 1753 el cabildo municipal acordó entregar seiscientos reales de vellón para ayuda de costa de la procesión. Como ese año no se había celebrado, los organizadores pidieron emplear el dinero en construir un nuevo sepulcro para el Cristo Yacente. El paso de la urna necesitaba entonces una remodelación urgente por su gran deterioro. A mediados del siglo XVIII ya había, por tanto, un Yacente en su urna procesional.",
 			"En la procesión de 1903 la marquesa de Esquilache, al ver el deterioro del sepulcro de Cristo, promovió una suscripción popular para una nueva urna y aportó quinientas pesetas. La nueva urna se estrenó en 1906.",
-			"La cofradía actual, fundada en 1931, recibió esa tradición como herencia devocional. En 1932, en su primera salida, el paso del Sepulcro salió \"retocado y exornado\", según la prensa local."
+			"La cofradía actual, fundada en 1931, recibió esa tradición como herencia devocional. En 1932 el paso del Sepulcro salió \"retocado y exornado\", según la prensa local."
 		],
 		"galleryTitle": "El paso a lo largo del tiempo"
 	},
@@ -194,7 +199,7 @@ const translations = {
 		"historyTitle": "Del paso salvado en 1936 a la reforma de 1989",
 		"historyParagraphs": [
 			"Nuestra Señora de los Dolores, de Antonio Illanes, salió por primera vez el 11 de abril de 1952 bajo palio. Lo hizo sobre el paso de la antigua dolorosa, que se había salvado del incendio por estar en el almacén de un hermano, y con las vestiduras bordadas de la imagen desaparecida, conservadas durante años en la casa de su antigua camarera.",
-			"En 1989 se empezó a reformar el paso de la Virgen. La reforma se encargó al mismo taller sevillano de Hijos de Juan Fernández que había hecho las escenas del paso de la urna. Los informes de la cofradía de 2006 y de 2019 la describen como aún incompleta."
+			"En 1989 se empezó a reformar el paso de la Virgen. La reforma se encargó al mismo taller sevillano de Hijos de Juan Fernández que había hecho las escenas del paso de la urna."
 		],
 		"stateTitle": "Estado actual y proyectos",
 		"facts": [
@@ -234,7 +239,7 @@ const translations = {
 		"ligeroTitle": "El retablo de Manuel González Ligero (1960)",
 		"ligeroParagraphs": [
 			"El 31 de enero de 1960 se bendijo el nuevo retablo de los titulares. Es obra del escultor motrileño Manuel González Ligero, en madera con talla dorada y policromía que imita jaspes.",
-			"El informe histórico de la cofradía lo describe como un sobresaliente ejemplo de retablo neobarroco, costeado por la cofradía para paliar el aspecto desolado del templo parroquial. La carta de 2006 lo fecha en 1959: se construyó en 1959 y se bendijo en 1960.",
+			"El informe histórico de la cofradía lo describe como un sobresaliente ejemplo de retablo neobarroco, costeado por la cofradía para paliar el aspecto desolado del templo parroquial. Se empezó a construir en 1959 y se bendijo en 1960.",
 			"El altar se concibió para acoger a ambos titulares: bajo la Virgen se dispuso una hornacina cerrada con un cristal para albergar el cuerpo de Nuestro Padre Jesús. Este espacio dejó de utilizarse cuando se hizo la actual capilla del Santo Sepulcro y hoy permanece tapado."
 		],
 		"ligeroPendingMissing": "fotografía actual del retablo y medidas",
@@ -372,7 +377,7 @@ const translations = {
 				"composerBio": "Mario Iglesias Sánchez nació en Córdoba en 2004, en una familia con raíces en Almuñécar. Estudia Composición en el Conservatorio Superior de Música \"Rafael Orozco\" de Córdoba, se formó en la Banda de Música \"Nuestra Señora de la Estrella\" de Córdoba y colabora como trombonista con la Banda de Música \"Las Golondrinas\" de Vélez-Málaga. En octubre de 2024 estrenó en Motril su segunda obra para la ciudad, \"Petalá a la Reina de Capuchinos\", dedicada a la Divina Pastora.",
 				"year": "2024",
 				"dedication": "\"A Nuestra Señora de los Dolores de la Cofradía del Santo Sepulcro y Nuestra Señora de los Dolores de Motril\"",
-				"text": "El compositor cordobés la dedicó a la titular y a la cofradía. Su estreno estaba previsto al paso de la Virgen por la carrera oficial del Viernes Santo de 2024, con la Banda de Música de Alquife, pero la lluvia obligó a recoger los pasos y no pudo interpretarse aquel día. La partitura la define como marcha fúnebre, con indicación de negra a 100.",
+				"text": "El compositor cordobés la dedicó a la titular y a la cofradía. Su estreno estaba previsto al paso de la Virgen por la carrera oficial del Viernes Santo de 2024, con la Banda de Música Alquife-Hueneja-Lanteira, pero la lluvia obligó a recoger los pasos y no pudo interpretarse aquel día. La partitura la define como marcha fúnebre, con indicación de negra a 100.",
 				"score": "partituraTusDolorosas",
 				"mediaUrl": ""
 			}
@@ -427,7 +432,7 @@ const translations = {
 		},
 		"eyebrow": "Fuentes documentales",
 		"lead": "Documentos digitalizados que ayudan a entender la herencia devocional de la que procede la cofradía.",
-		"intro": "Estos documentos no son de la cofradía actual. Son fuentes impresas y de archivo sobre sus antecedentes y sobre la pérdida del patrimonio. Cada imagen lleva su pie y su crédito.",
+		"intro": "Fuentes impresas y de archivo sobre los antecedentes de la cofradía y sobre la pérdida del patrimonio. Cada imagen lleva su pie y su crédito.",
 		"docs": [
 			{
 				"image": "exordioEscolanoPortada1671",
@@ -447,7 +452,7 @@ const translations = {
 			{
 				"image": "revistaAlmeria1912",
 				"title": "Revista de la Sociedad de Estudios Almerienses (1912)",
-				"text": "Artículo de J. Ortiz del Barco sobre el cardenal Belluga. Sus notas citan las letras de agregación a San Juan de Letrán de 28 de enero de 1740 y el rescripto de la Cofradía de los Dolores de 20 de mayo de 1740."
+				"text": "Artículo de J. Ortiz del Barco sobre el cardenal Belluga. Sus notas citan las letras de agregación a San Juan de Letrán de 28 de enero de 1740 y el rescripto de la Cofradía de los Dolores de 20 de enero de 1740."
 			},
 			{
 				"image": "oracionFunebreBelluga1743",

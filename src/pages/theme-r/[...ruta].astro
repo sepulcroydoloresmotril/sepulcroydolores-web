@@ -1,0 +1,7 @@
+---
+/**
+ * Solo declara /theme-r/* como ruta de la web: sin ella, el alojamiento la trataría como inexistente
+ * y respondería siempre con estado 404. src/middleware.ts sirve la página real antes de llegar aquí.
+ */
+return Astro.rewrite("/404");
+---

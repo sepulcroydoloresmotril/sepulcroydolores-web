@@ -8,6 +8,16 @@ import organoHistoricoSrc from "../assets/images/cofradia/sede-canonica/organo-h
 import retabloNazarenoHistoricoSrc from "../assets/images/cofradia/sede-canonica/retablo-nazareno-historico.jpg";
 import iglesiaInteriorArchivoSrc from "../assets/images/cofradia/sede-canonica/interior-archivo-alhambra.webp";
 import iglesiaPlazaEspanaSrc from "../assets/images/cofradia/sede-canonica/iglesia-plaza-espana.webp";
+import roblesEstevezSrc from "../assets/images/cofradia/hermanos-mayores/joaquin-robles-estevez.webp";
+import valdiviesoGonzalezSrc from "../assets/images/cofradia/hermanos-mayores/fernando-valdivieso-gonzalez.webp";
+import posadasEstevezSrc from "../assets/images/cofradia/hermanos-mayores/francisco-posadas-estevez.webp";
+import blascoRojasSrc from "../assets/images/cofradia/hermanos-mayores/francisco-blasco-rojas.webp";
+import valdiviesoAmateSrc from "../assets/images/cofradia/hermanos-mayores/juan-luis-valdivieso-amate.webp";
+import ortegaMorenoSrc from "../assets/images/cofradia/hermanos-mayores/abraham-ortega-moreno.webp";
+import jimenezArtilloFernandoSrc from "../assets/images/cofradia/hermanos-mayores/fernando-jimenez-artillo.webp";
+import jimenezArtilloCarmenSrc from "../assets/images/cofradia/hermanos-mayores/maria-del-carmen-jimenez-artillo.webp";
+import jeronimoMirandaSrc from "../assets/images/cofradia/hermanos-mayores/jose-joaquin-jeronimo-miranda.webp";
+import correaGaleoteSrc from "../assets/images/cofradia/hermanos-mayores/david-correa-galeote.webp";
 import type { ImageMetadata } from "astro";
 import type { Localized } from "./types";
 
@@ -25,6 +35,11 @@ export interface ImageEntry {
 	focus?: string;
 	/** "contain": en tarjetas se muestra entera, sin recortar (dibujos, documentos). */
 	fit?: "cover" | "contain";
+	/**
+	 * Fecha del pie en el tema Rompedor ("1952-04-01", "1935", "1935c", "1931-1936"). Por defecto sale del
+	 * nombre del archivo; `false` la quita (logotipos, carteles o nombres con un año que no es el de la foto).
+	 */
+	date?: string | false;
 }
 
 import dolorosaAntiguaAltar1930Src from "../assets/images/historia/archivo/1930c_ntra-sra-dolores-antigua-desaparecida-1936.webp";
@@ -97,6 +112,7 @@ import espigas2026RegresoSrc from "../assets/images/cultos/corpus-christi/espiga
 import claustral2026Src from "../assets/images/cultos/corpus-christi/claustral2026.webp";
 import cruzCofradiaSrc from "../assets/images/identidad/cruz-cofradia.webp";
 import logoColorSrc from "../assets/images/identidad/logoColor.webp";
+import logoColorOscuroSrc from "../assets/images/identidad/logoColorOscuro.webp";
 import logoUnaTintaSrc from "../assets/images/identidad/logoUnaTinta.webp";
 import logoContornoSrc from "../assets/images/identidad/logoContorno.webp";
 import logoLeyendaSrc from "../assets/images/identidad/logoLeyenda.webp";
@@ -106,6 +122,7 @@ import yacenteEstudio2Src from "../assets/images/titulares/cristo-yacente/yacent
 import yacenteEstudio3Src from "../assets/images/titulares/cristo-yacente/yacenteEstudio3.webp";
 import yacenteEstudio4Src from "../assets/images/titulares/cristo-yacente/yacenteEstudio4.webp";
 import yacenteAntiguo1Src from "../assets/images/historia/archivo/yacenteAntiguo1.webp";
+import yacenteFotografiaAntiguaSrc from "../assets/images/historia/archivo/yacente-fotografia-antigua.webp";
 import yacenteViaCrucisSrc from "../assets/images/titulares/cristo-yacente/yacenteViaCrucis.webp";
 import yacenteRx1Src from "../assets/images/titulares/cristo-yacente/restauracion/yacenteRx1.webp";
 import yacenteRx2Src from "../assets/images/titulares/cristo-yacente/restauracion/yacenteRx2.webp";
@@ -167,6 +184,7 @@ import yacenteRestauracion07Src from "../assets/images/titulares/cristo-yacente/
 import yacenteRestauracion08Src from "../assets/images/titulares/cristo-yacente/restauracion/2009_yacente-restauracion-08.webp";
 import logoLxxvSrc from "../assets/images/identidad/logo-lxxv-aniversario-2027.webp";
 import retratoSanchezMesaSrc from "../assets/images/historia/escultores/retrato-domingo-sanchez-mesa.webp";
+import retratoIsraelCornejoSrc from "../assets/images/historia/escultores/retrato-israel-cornejo.webp";
 import illanesTrabajando1930Src from "../assets/images/historia/escultores/1930c_antonio-illanes-trabajando.webp";
 import dibujoCapillaDolores1929Src from "../assets/images/cofradia/sede-canonica/1929_capilla-dolores-dibujo-garrido.webp";
 import capillaDoloresInteriorSrc from "../assets/images/historia/belluga/capilla-dolores-belluga-interior-antes-1936.webp";
@@ -326,7 +344,7 @@ export const images = {
 	yacenteRestaurado2009: {
 		src: yacenteRestaurado2009Src,
 		alt: { es: "El Cristo Yacente restaurado, expuesto en una capilla de Sevilla", en: "The restored Cristo Yacente, on display in a chapel in Seville" },
-		caption: { es: "El Cristo Yacente tras su restauración, expuesto en la capilla de la Quinta Angustia de la Magdalena de Sevilla, 21 de marzo de 2009. El fondo no corresponde a la Iglesia Mayor de Motril.", en: "The Cristo Yacente after its restoration, on display in the Quinta Angustia chapel of the Magdalena church in Seville, 21 March 2009. The background is not the Iglesia Mayor of Motril." },
+		caption: { es: "El Cristo Yacente tras su restauración, expuesto en la capilla de la Quinta Angustia de la Magdalena de Sevilla, 21 de marzo de 2009.", en: "The Cristo Yacente after its restoration, on display in the Quinta Angustia chapel of the Magdalena church in Seville, 21 March 2009." },
 		credit: "Fotografía: A. Ortega Moreno, J. J. Fijo León y A. Fernández García / Cofradía",
 	},
 	escudoCofradia: {
@@ -376,6 +394,12 @@ export const images = {
 		src: logoColorSrc,
 		alt: { es: "Símbolo de la cofradía a color", en: "The brotherhood's symbol in colour" },
 		caption: { es: "Símbolo de la cofradía en su versión principal a color.", en: "The brotherhood's symbol, main colour version." },
+		credit: "Cofradía del Santo Sepulcro y Nuestra Señora de los Dolores",
+	},
+	logoColorOscuro: {
+		src: logoColorOscuroSrc,
+		alt: { es: "Símbolo de la cofradía a color sobre fondo oscuro", en: "The brotherhood's symbol in colour on a dark background" },
+		caption: { es: "Símbolo de la cofradía a color, en su versión sobre fondo oscuro.", en: "The brotherhood's symbol in colour, dark-background version." },
 		credit: "Cofradía del Santo Sepulcro y Nuestra Señora de los Dolores",
 	},
 	logoUnaTinta: {
@@ -432,6 +456,13 @@ export const images = {
 		alt: { es: "El Cristo Yacente sobre un paño rojo", en: "The Cristo Yacente on a red cloth" },
 		caption: { es: "Fotografía antigua del Cristo Yacente sobre un paño rojo.", en: "Old photograph of the Cristo Yacente on a red cloth." },
 		credit: "Archivo de la Cofradía",
+	},
+	yacenteFotografiaAntigua: {
+		src: yacenteFotografiaAntiguaSrc,
+		alt: { es: "El Cristo Yacente de cuerpo entero sobre una tarima con almohadones, en blanco y negro", en: "Full-length view of the Cristo Yacente on a low platform with cushions, in black and white" },
+		caption: { es: "Fotografía antigua del Cristo Yacente, obra de Domingo Sánchez Mesa.", en: "Old photograph of the Cristo Yacente, by Domingo Sánchez Mesa." },
+		credit: "Archivo de la Cofradía",
+		focus: "2% center",
 	},
 	yacenteViaCrucis: {
 		src: yacenteViaCrucisSrc,
@@ -672,8 +703,78 @@ export const images = {
 	rubinoHerrera: {
 		src: rubinoHerreraSrc,
 		alt: { es: "Retrato de Francisco Rubiño Herrera", en: "Portrait of Francisco Rubiño Herrera" },
-		caption: { es: "D. Francisco Rubiño Herrera, depositario en 1935 y Hermano de Honor en 1961.", en: "Francisco Rubiño Herrera, treasurer in 1935 and Honorary Brother in 1961." },
+		caption: { es: "D. Francisco Rubiño Herrera, depositario en 1935, hermano mayor entre 1947 y 1961 y Hermano de Honor en 1961.", en: "Francisco Rubiño Herrera, treasurer in 1935, Hermano Mayor from 1947 to 1961 and Honorary Brother in 1961." },
 		credit: "Archivo de la Cofradía",
+	},
+	roblesEstevez: {
+		src: roblesEstevezSrc,
+		alt: { es: "Retrato de Joaquín Robles Estévez", en: "Portrait of Joaquín Robles Estévez" },
+		caption: { es: "Joaquín Robles Estévez, hermano mayor entre 1961 y 1966.", en: "Joaquín Robles Estévez, Hermano Mayor from 1961 to 1966." },
+		credit: "Archivo de la Cofradía",
+		date: false,
+	},
+	valdiviesoGonzalez: {
+		src: valdiviesoGonzalezSrc,
+		alt: { es: "Retrato de Fernando Valdivieso González", en: "Portrait of Fernando Valdivieso González" },
+		caption: { es: "Fernando Valdivieso González, hermano mayor entre 1966 y 1974.", en: "Fernando Valdivieso González, Hermano Mayor from 1966 to 1974." },
+		credit: "Archivo de la Cofradía",
+		date: false,
+	},
+	posadasEstevez: {
+		src: posadasEstevezSrc,
+		alt: { es: "Retrato de Francisco Posadas Estévez", en: "Portrait of Francisco Posadas Estévez" },
+		caption: { es: "Francisco Posadas Estévez, hermano mayor entre 1975 y 1988.", en: "Francisco Posadas Estévez, Hermano Mayor from 1975 to 1988." },
+		credit: "Archivo de la Cofradía",
+		date: false,
+	},
+	blascoRojas: {
+		src: blascoRojasSrc,
+		alt: { es: "Retrato de Francisco Blasco Rojas", en: "Portrait of Francisco Blasco Rojas" },
+		caption: { es: "Francisco Blasco Rojas, hermano mayor entre 1988 y 1997.", en: "Francisco Blasco Rojas, Hermano Mayor from 1988 to 1997." },
+		credit: "Archivo de la Cofradía",
+		date: false,
+	},
+	valdiviesoAmate: {
+		src: valdiviesoAmateSrc,
+		alt: { es: "Retrato de Juan Luis Valdivieso Amate", en: "Portrait of Juan Luis Valdivieso Amate" },
+		caption: { es: "Juan Luis Valdivieso Amate, hermano mayor entre 1997 y 2005.", en: "Juan Luis Valdivieso Amate, Hermano Mayor from 1997 to 2005." },
+		credit: "Archivo de la Cofradía",
+		date: false,
+	},
+	ortegaMoreno: {
+		src: ortegaMorenoSrc,
+		alt: { es: "Retrato de Abraham Ortega Moreno", en: "Portrait of Abraham Ortega Moreno" },
+		caption: { es: "Abraham Ortega Moreno, hermano mayor entre 2005 y 2010.", en: "Abraham Ortega Moreno, Hermano Mayor from 2005 to 2010." },
+		credit: "Archivo de la Cofradía",
+		date: false,
+	},
+	jimenezArtilloFernando: {
+		src: jimenezArtilloFernandoSrc,
+		alt: { es: "Retrato de Fernando Jiménez Artillo", en: "Portrait of Fernando Jiménez Artillo" },
+		caption: { es: "Fernando Jiménez Artillo, hermano mayor entre 2010 y 2015.", en: "Fernando Jiménez Artillo, Hermano Mayor from 2010 to 2015." },
+		credit: "Archivo de la Cofradía",
+		date: false,
+	},
+	jimenezArtilloCarmen: {
+		src: jimenezArtilloCarmenSrc,
+		alt: { es: "Retrato de María del Carmen Jiménez Artillo", en: "Portrait of María del Carmen Jiménez Artillo" },
+		caption: { es: "María del Carmen Jiménez Artillo, hermana mayor entre 2015 y 2019.", en: "María del Carmen Jiménez Artillo, Hermana Mayor from 2015 to 2019." },
+		credit: "Archivo de la Cofradía",
+		date: false,
+	},
+	jeronimoMiranda: {
+		src: jeronimoMirandaSrc,
+		alt: { es: "Retrato de José Joaquín Jerónimo Miranda", en: "Portrait of José Joaquín Jerónimo Miranda" },
+		caption: { es: "José Joaquín Jerónimo Miranda, hermano mayor entre 2019 y 2021.", en: "José Joaquín Jerónimo Miranda, Hermano Mayor from 2019 to 2021." },
+		credit: "Archivo de la Cofradía",
+		date: false,
+	},
+	correaGaleote: {
+		src: correaGaleoteSrc,
+		alt: { es: "Retrato de David Correa Galeote", en: "Portrait of David Correa Galeote" },
+		caption: { es: "David Correa Galeote, hermano mayor desde 2022.", en: "David Correa Galeote, Hermano Mayor since 2022." },
+		credit: "Archivo de la Cofradía",
+		date: false,
 	},
 	charla2024a: {
 		src: charla2024aSrc,
@@ -736,7 +837,7 @@ export const images = {
 	caridadProcesion2026: {
 		src: caridadProcesion2026Src,
 		alt: { es: "La Virgen de la Caridad en la nave de la Iglesia Mayor", en: "The Virgin of Charity in the nave of the Iglesia Mayor" },
-		caption: { es: "21 de marzo de 2026: la Virgen de la Caridad recorre la nave de la Iglesia Mayor a hombros de los jóvenes de la cofradía.", en: "21 March 2026: the Virgin of Charity is carried down the nave of the Iglesia Mayor by the brotherhood's young members." },
+		caption: { es: "21 de marzo de 2026: la Virgen de la Caridad recorre la nave de la Iglesia Mayor.", en: "21 March 2026: the Virgin of Charity is carried down the nave of the Iglesia Mayor." },
 		credit: "Archivo de la Cofradía",
 	},
 	corpus2019: {
@@ -748,7 +849,7 @@ export const images = {
 	custodiaAdoracion: {
 		src: custodiaAdoracionSrc,
 		alt: { es: "La custodia de la Iglesia Mayor entre cirios", en: "The monstrance of the Iglesia Mayor between candles" },
-		caption: { es: "La custodia de la Iglesia Mayor expuesta para la adoración eucarística.", en: "The monstrance of the Iglesia Mayor exposed for Eucharistic adoration." },
+		caption: { es: "La custodia de la Iglesia Mayor.", en: "The monstrance of the Iglesia Mayor." },
 		credit: "Parroquia de la Encarnación",
 	},
 	lapidaBelluga: {
@@ -1041,6 +1142,7 @@ export const images = {
 	},
 	logoLxxv: {
 		src: logoLxxvSrc,
+		date: false,
 		alt: { es: "Logotipo del LXXV aniversario: Nuestra Señora de los Dolores, 1952-2027", en: "Logo of the 75th anniversary: Nuestra Señora de los Dolores, 1952-2027" },
 		caption: { es: "Logotipo del LXXV aniversario de Nuestra Señora de los Dolores (1952-2027).", en: "Logo of the 75th anniversary of Nuestra Señora de los Dolores (1952-2027)." },
 		credit: "Archivo de la Cofradía",
@@ -1049,13 +1151,19 @@ export const images = {
 	retratoSanchezMesa: {
 		src: retratoSanchezMesaSrc,
 		alt: { es: "Retrato de Domingo Sánchez Mesa, imaginero", en: "Portrait of the sculptor Domingo Sánchez Mesa" },
-		caption: { es: "Domingo Sánchez Mesa, autor del Cristo Yacente (1948). La obra que sostiene en la fotografía no es el titular de Motril.", en: "Domingo Sánchez Mesa, sculptor of the Cristo Yacente (1948). The work he holds in the photograph is not the Motril image." },
+		caption: { es: "Domingo Sánchez Mesa, autor del Cristo Yacente (1948).", en: "Domingo Sánchez Mesa, sculptor of the Cristo Yacente (1948)." },
 		credit: "Archivo de la Cofradía",
+	},
+	retratoIsraelCornejo: {
+		src: retratoIsraelCornejoSrc,
+		alt: { es: "Israel Cornejo Sánchez policromando una imagen en su taller", en: "Israel Cornejo Sánchez painting a sculpture in his workshop" },
+		caption: { es: "Israel Cornejo Sánchez, autor de María Santísima de la Caridad (2024), en su taller.", en: "Israel Cornejo Sánchez, sculptor of María Santísima de la Caridad (2024), in his workshop." },
+		credit: "",
 	},
 	illanesTrabajando1930: {
 		src: illanesTrabajando1930Src,
 		alt: { es: "Antonio Illanes trabajando con una modelo en su taller", en: "Antonio Illanes working with a model in his studio" },
-		caption: { es: "Antonio Illanes, autor de Nuestra Señora de los Dolores (1951), trabajando con una modelo, hacia 1930. No muestra la imagen de Motril.", en: "Antonio Illanes, sculptor of Nuestra Señora de los Dolores (1951), working with a model, around 1930. It does not show the Motril image." },
+		caption: { es: "Antonio Illanes, autor de Nuestra Señora de los Dolores (1951), trabajando con una modelo, hacia 1930.", en: "Antonio Illanes, sculptor of Nuestra Señora de los Dolores (1951), working with a model, around 1930." },
 		credit: "Archivo de la Cofradía",
 	},
 	dibujoCapillaDolores1929: {
@@ -1081,7 +1189,7 @@ export const images = {
 	capillaDoloresReconstruccion: {
 		src: capillaDoloresReconstruccionSrc,
 		alt: { es: "Esquema de la disposición de cuadros y reliquias de la capilla según el inventario de 1737", en: "Diagram of the arrangement of paintings and relics in the chapel according to the 1737 inventory" },
-		caption: { es: "Esquema moderno que reconstruye la disposición de cuadros y reliquias de la capilla según el inventario de 1737. No es un plano antiguo.", en: "Modern diagram reconstructing the arrangement of paintings and relics in the chapel according to the 1737 inventory. It is not an old plan." },
+		caption: { es: "Esquema moderno que reconstruye la disposición de cuadros y reliquias de la capilla según el inventario de 1737.", en: "Modern diagram reconstructing the arrangement of paintings and relics in the chapel according to the 1737 inventory." },
 		credit: "López-Guadalupe, Imafronte 17 (CC BY-SA 4.0)",
 	},
 	iglesiaMayorExteriorAntes1938: {
@@ -1353,7 +1461,7 @@ export const images = {
 	revistaAlmeria1912: {
 		src: revistaAlmeria1912Src,
 		alt: { es: "Artículo \"Opiniones sobre Sexi. Belluga\" de J. Ortiz del Barco, Revista de la Sociedad de Estudios Almerienses", en: "Article \"Opiniones sobre Sexi. Belluga\" by J. Ortiz del Barco, Revista de la Sociedad de Estudios Almerienses" },
-		caption: { es: "Artículo de J. Ortiz del Barco (marzo de 1912). Sus notas citan las letras de agregación a San Juan de Letrán (28 de enero de 1740) y el rescripto de la Cofradía de los Dolores (20 de mayo de 1740).", en: "Article by J. Ortiz del Barco (March 1912). Its notes cite the letters of aggregation to St John Lateran (28 January 1740) and the rescript of the Cofradía de los Dolores (20 May 1740)." },
+		caption: { es: "Artículo de J. Ortiz del Barco (marzo de 1912). Sus notas citan las letras de agregación a San Juan de Letrán (28 de enero de 1740) y el rescripto de la Cofradía de los Dolores (20 de enero de 1740).", en: "Article by J. Ortiz del Barco (March 1912). Its notes cite the letters of aggregation to St John Lateran (28 January 1740) and the rescript of the Cofradía de los Dolores (20 January 1740)." },
 		credit: "Revista de la Sociedad de Estudios Almerienses, t. III; Biblioteca de la Diputación de Almería (dominio público)",
 	},
 	partituraReinaEncarnacion: {

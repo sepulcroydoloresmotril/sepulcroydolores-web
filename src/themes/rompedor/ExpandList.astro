@@ -1,0 +1,136 @@
+---
+/**
+ * Listado tipográfico que se abre por filas: el título ocupa todo el ancho y debajo se descubren
+ * su texto y su foto, que llega hasta el borde de la pantalla.
+ *
+ * Con ratón hay siempre una fila abierta y todas miden lo mismo al abrirse: cuando una se abre,
+ * otra se cierra a la vez y la altura total no cambia, así nada se escapa de debajo del puntero.
+ * Con teclado se abre la fila enfocada. En táctil cada fila tiene su botón y se abre sin cerrar
+ * las demás; el título enlazado navega al primer toque.
+ */
+import { Picture } from "astro:assets";
+import ImagePlaceholder from "../../components/page/ImagePlaceholder.astro";
+import type { ImageEntry } from "../../data/images";
+import type { Locale } from "../../lib/i18n";
+import { sharedTransition } from "../../lib/viewTransitions";
+import { getThemeTexts } from "./texts";
+import { keepRanges } from "./title";
+
+export interface ExpandItem {
+	title: string;
+	/** Uno o varios párrafos. */
+	text?: string | string[];
+	/** Línea pequeña en rojo sobre el texto (p. ej. el cargo de un ponente). */
+	kicker?: string;
+	/** Ya localizado. Sin enlace, la fila solo se abre. */
+	href?: string;
+	/** Ruta española, para que la foto viaje a la cabecera de la página enlazada. */
+	path?: string;
+	photo?: ImageEntry;
+	position?: string;
+	fit?: "cover" | "contain";
+}
+
+interface Props {
+	items: ExpandItem[];
+	locale: Locale;
+	/** Identificador único en la página. */
+	id: string;
+	class?: string;
+}
+
+const { items, locale, id, class: className = "" } = Astro.props;
+const t = getThemeTexts(locale);
+const withPhotos = items.some((item) => item.photo);
+const transition = (path: string) => sharedTransition(path, "foto")?.replace("view-transition-name", "--r-vt");
+---
+
+<div class:list={["r-list-box", className]}>
+	<ul class="r-list" data-expand-list>
+		{items.map((item, index) => {
+			const external = item.href?.startsWith("http");
+			return (
+				<li class:list={["r-row", { "is-open": index === 0, "is-link": item.href }]} data-row>
+					<div class="r-row-head">
+						<h3 class="r-row-title">
+							{item.href ? <a class="r-row-link" href={item.href} target={external ? "_blank" : undefined} rel={external ? "noopener" : undefined}>{keepRanges(item.title)}</a> : keepRanges(item.title)}
+						</h3>
+						{item.href && <svg class="r-row-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d={external ? "M6 18 18 6M8 6h10v10" : "M3 12h17M14 5l7 7-7 7"} /></svg>}
+						<button type="button" class="r-row-toggle" aria-expanded={index === 0 ? "true" : "false"} aria-controls={`${id}-${index}`} aria-label={`${t.show}: ${item.title}`}>
+							<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16" /><path class="r-plus" d="M12 4v16" /></svg>
+						</button>
+					</div>
+					<div class="r-row-panel" id={`${id}-${index}`}>
+						<div class="r-row-clip"><div class="r-row-in">
+							<div class="r-row-body">
+								{item.kicker && <p class="r-row-kicker">{item.kicker}</p>}
+								{item.text && [item.text].flat().map((paragraph) => <p>{paragraph}</p>)}
+							</div>
+							{withPhotos && (
+								<div class:list={["r-row-photo", { "is-contain": (item.fit ?? item.photo?.fit) === "contain" }]}>
+									{item.photo ? (
+										<Picture
+											src={item.photo.src}
+											alt=""
+											formats={["avif", "webp"]}
+											widths={[480, 800, 1200, 1600]}
+											sizes="(min-width: 900px) 62vw, 100vw"
+											loading="lazy"
+											style={item.position ?? item.photo.focus ? `object-position: ${item.position ?? item.photo.focus}` : undefined}
+											pictureAttributes={{ "data-vt": "card", style: item.path && !external ? transition(item.path) : undefined }}
+										/>
+									) : (
+										<ImagePlaceholder class="h-full w-full" />
+									)}
+								</div>
+							)}
+						</div></div>
+					</div>
+				</li>
+			);
+		})}
+	</ul>
+</div>
+
+<script>
+	import { onPage } from "../../scripts/onPage";
+
+	onPage("rompedor-expand-list", (signal) => {
+		const mouse = matchMedia("(hover: hover) and (pointer: fine)");
+
+		document.querySelectorAll<HTMLElement>("[data-expand-list]").forEach((list) => {
+			const rows = [...list.querySelectorAll<HTMLElement>("[data-row]")];
+			const rowOf = (target: EventTarget | null) => (target as Element | null)?.closest<HTMLElement>("[data-row]") ?? undefined;
+			const setOpen = (row: HTMLElement, open: boolean) => {
+				row.classList.toggle("is-open", open);
+				row.querySelector(".r-row-toggle")?.setAttribute("aria-expanded", String(open));
+			};
+			const openOnly = (row: HTMLElement) => rows.forEach((item) => setOpen(item, item === row));
+
+			// Espera a que el puntero se detenga un instante: al cruzar el listado no se abre todo a su paso.
+			let timer = 0;
+			list.addEventListener("pointerover", (event) => {
+				if (event.pointerType !== "mouse") return;
+				const row = rowOf(event.target);
+				clearTimeout(timer);
+				if (row && !row.classList.contains("is-open")) timer = window.setTimeout(() => openOnly(row), 80);
+			}, { signal });
+			list.addEventListener("pointerleave", () => clearTimeout(timer), { signal });
+
+			list.addEventListener("focusin", (event) => {
+				const row = rowOf(event.target);
+				if (row && mouse.matches && (event.target as Element).matches(":focus-visible")) openOnly(row);
+			}, { signal });
+
+			list.addEventListener("click", (event) => {
+				if (!(event.target as Element).closest(".r-row-toggle")) return;
+				const row = rowOf(event.target);
+				if (!row) return;
+				if (mouse.matches) openOnly(row);
+				else setOpen(row, !row.classList.contains("is-open"));
+			}, { signal });
+
+			signal.addEventListener("abort", () => clearTimeout(timer));
+		});
+	});
+</script>

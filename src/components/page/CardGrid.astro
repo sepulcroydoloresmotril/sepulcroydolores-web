@@ -7,6 +7,7 @@ import { isLxxvVisible } from "../../lib/lxxv";
 import { isHiddenPath } from "../../lib/hiddenPages";
 import { localizeHref, type Locale } from "../../lib/i18n";
 import { sharedTransition } from "../../lib/viewTransitions";
+import ExpandList from "../../themes/rompedor/ExpandList.astro";
 
 export interface CardItem {
 	title: string;
@@ -48,10 +49,32 @@ const withPhotos = shown.some((item) => item.image && isImageVisible(item.image)
 const placeholderClass = imageClass.split(/\s+/).filter((c) => !c.startsWith("object-")).join(" ") + " w-full";
 const objectPosition = (position?: string) =>
 	position ? ({ top: "center top", center: "center", bottom: "center bottom" } as Record<string, string>)[position] ?? position : undefined;
+// Theme Rompedor: los accesos a subpáginas son un listado que se abre; lo fechado (noticias, álbumes) sigue en rejilla.
+const asList = Astro.locals.theme === "rompedor" && shown.length > 1 && shown.every((item) => !item.eyebrow);
+// "Hazte hermano" ya cierra todas las páginas del theme.
+const listed = shown.filter((item) => item.href !== "/cofradia/hazte-hermano");
 ---
 
 {
-	shown.length > 0 && (
+	asList ? (
+		<ExpandList
+			id={`lista-${shown[0].href.replace(/[^a-z0-9]+/gi, "-")}`}
+			locale={locale}
+			class={className}
+			items={listed.map((item) => {
+				const photo: ImageEntry | undefined = item.image && isImageVisible(item.image) ? images[item.image] : undefined;
+				return {
+					title: item.title,
+					text: item.summary,
+					href: !item.linkLxxv || isLxxvVisible() ? localizeHref(item.href, locale) : undefined,
+					path: item.href,
+					photo,
+					position: objectPosition(item.position ?? photo?.focus),
+					fit: item.fit,
+				};
+			})}
+		/>
+	) : shown.length > 0 && (
 		<ul class:list={["grid list-none gap-x-8 gap-y-10 p-0", grid, className]}>
 			{shown.map((item) => {
 				const entry: ImageEntry | undefined = item.image && isImageVisible(item.image) ? images[item.image] : undefined;

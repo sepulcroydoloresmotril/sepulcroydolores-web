@@ -1,0 +1,5 @@
+/* Misma capa que las utilidades de Tailwind: como en v3, decide la especificidad y luego el orden. */
+@layer utilities {
+.card:focus-visible:not(._) { outline: 2px solid rgb(var(--brand-accent)); outline-offset: 6px; border-radius: 3px; }
+
+}

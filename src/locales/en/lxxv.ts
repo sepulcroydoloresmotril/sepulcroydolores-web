@@ -6,7 +6,7 @@ const translations: typeof esLxxv = {
 	common: {
 		programNote:
 			"Planned programme according to the Memoria de actos (programme of events) for the 75th anniversary, pending approval by the ecclesiastical authority. Dates and events may change.",
-		pendingDate: "Date to be confirmed",
+		pendingDate: "[PEND] Date to be confirmed",
 		seeProgram: "See the full programme",
 		pendingHours: "times of the events",
 		pendingPlace: "venue",
@@ -114,7 +114,7 @@ const translations: typeof esLxxv = {
 					{ date: "3 April 2027", title: "Solemn opening Mass of the anniversary", text: "The culmination of the three days of besamanos, in the canonical seat." },
 					{ date: "Third Sunday of each month", title: "Brotherhood Masses and Corona Dolorosa", text: "Recitation of the Corona Dolorosa in the hour before the brotherhood's monthly Eucharist." },
 					{ date: "30 May 2027", title: "Public recitation of the Corona Dolorosa", text: "A simple walk around the parish, with a visit to the church of La Victoria." },
-					{ date: "15 to 18 September 2027", title: "Extraordinary triduum", text: "Spiritual preparation for the extraordinary procession, around the solemnity of Our Lady of Sorrows." },
+					{ date: "15 to 17 September 2027", title: "Extraordinary triduum", text: "Spiritual preparation for the extraordinary procession, around the solemnity of Our Lady of Sorrows." },
 					{ date: "21 February", title: "Eucharist for the soul of Cardinal Belluga", text: "Close to the date of his death (22 February 1743); it is intended to be repeated every year." },
 					{ date: "7 April 2028", title: "Closing Mass", text: "Eucharist of thanksgiving on the Friday of Sorrows." },
 				],
@@ -137,10 +137,10 @@ const translations: typeof esLxxv = {
 				intro: "Four Christian formation talks based on the Gospel, with audiovisual pieces.",
 				href: "/lxxv-aniversario/formacion",
 				items: [
-					{ date: "Date to be confirmed", title: "Mary at the foot of the cross: model of faith", text: "Fray Antonio Martín Blanco, O.A.R." },
-					{ date: "Date to be confirmed", title: "Mary's Magnificat: a school of prayer", text: "Rev. Fr Alberto Sedano Rodríguez." },
-					{ date: "Date to be confirmed", title: "Mary at Cana: charity attentive to others", text: "Rev. Fr José Ignacio Martínez Garzón." },
-					{ date: "Date to be confirmed", title: "Mary, an example of brotherhood", text: "Rev. Fr Alejandro Anguís Rodríguez." },
+					{ date: "[PEND] Date to be confirmed", title: "Mary at the foot of the cross: model of faith", text: "Fray Antonio Martín Blanco, O.A.R." },
+					{ date: "[PEND] Date to be confirmed", title: "Mary's Magnificat: a school of prayer", text: "Rev. Fr Alberto Sedano Rodríguez." },
+					{ date: "[PEND] Date to be confirmed", title: "Mary at Cana: charity attentive to others", text: "Rev. Fr José Ignacio Martínez Garzón." },
+					{ date: "[PEND] Date to be confirmed", title: "Mary, an example of brotherhood", text: "Rev. Fr Alejandro Anguís Rodríguez." },
 				],
 			},
 			{
@@ -161,8 +161,8 @@ const translations: typeof esLxxv = {
 				href: "/lxxv-aniversario/conferencias",
 				items: [
 					{ date: "June 2027", title: "Presentation of the poster for the extraordinary procession", text: "After approval by the ecclesiastical authority." },
-					{ date: "Date to be confirmed", title: "Lecture cycle", text: "Belluga, the brotherhood's historical background and Our Lady of Sorrows in Andalusia." },
-					{ date: "Date to be confirmed", title: "Exhibition \"Stabat Mater Dolorosa\"", text: "In collaboration with Motril Town Council, as the crowning event of the celebration." },
+					{ date: "[PEND] Date to be confirmed", title: "Lecture cycle", text: "Belluga, the brotherhood's historical background and Our Lady of Sorrows in Andalusia." },
+					{ date: "[PEND] Date to be confirmed", title: "Exhibition \"Stabat Mater Dolorosa\"", text: "In collaboration with Motril Town Council, as the crowning event of the celebration." },
 					{ date: "After the anniversary", title: "Commemorative publication", text: "It will gather the historical, artistic and personal contributions of the anniversary." },
 				],
 			},
@@ -173,7 +173,7 @@ const translations: typeof esLxxv = {
 				href: "/lxxv-aniversario/publicaciones",
 				items: [
 					{ date: "Friday of Sorrows 2028", title: "25th edition of the Stabat Mater", text: "Agreed with the town council, it will be exceptional, with a choir and musical accompaniment." },
-					{ date: "Date to be confirmed", title: "Documentary on the Stabat Mater", text: "In collaboration with Telemotril." },
+					{ date: "[PEND] Date to be confirmed", title: "Documentary on the Stabat Mater", text: "In collaboration with Telemotril." },
 				],
 			},
 			{
@@ -233,10 +233,10 @@ const translations: typeof esLxxv = {
 			},
 			{
 				id: "triduo",
-				date: "15 to 18 September 2027",
+				date: "15 to 17 September 2027",
 				title: "Extraordinary triduum",
 				paragraphs: [
-					"The extraordinary triduum is planned from 15 to 18 September 2027, around the date on which the brotherhood celebrates the solemnity of Our Lady of Sorrows. Priests of the diocese will be invited to reflect on the Virgin Mary, and a worship altar presided over by the image will be set up.",
+					"The extraordinary triduum is planned from 15 to 17 September 2027, around the date on which the brotherhood celebrates the solemnity of Our Lady of Sorrows. Priests of the diocese will be invited to reflect on the Virgin Mary, and a worship altar presided over by the image will be set up.",
 					"The triduum will serve as spiritual preparation for the extraordinary procession, which is planned subject to ecclesiastical authorisation.",
 				],
 			},
@@ -328,7 +328,7 @@ const translations: typeof esLxxv = {
 				reading: "Gospel of John, Jn 2:1-11",
 				text: "Mary will be contemplated at the wedding at Cana, where she notices that the wine has run out and tells Jesus. Her example inspires us to recognise the needs of those around us and to help them with delicacy and respect for their dignity.",
 				speaker: "Rev. Fr José Ignacio Martínez Garzón, parish priest of La Encarnación and chaplain of the brotherhood",
-				media: "An audiovisual piece with the missionary testimony of José Morales Maladondo, a White Father from Motril, of the Society of Missionaries of Africa.",
+				media: "An audiovisual piece with the missionary testimony of José Morales Maldonado, a White Father from Motril, of the Society of Missionaries of Africa.",
 			},
 			{
 				title: "Mary, an example of brotherhood",
@@ -399,7 +399,7 @@ const translations: typeof esLxxv = {
 		factsTitle: "Dates and venue",
 		facts: {
 			date: "Dates",
-			dateValue: "Around February, as the crowning event of the celebration (date to be confirmed)",
+			dateValue: "Around February, as the crowning event of the celebration ([PEND] date to be confirmed)",
 			place: "Venue",
 			organizer: "In collaboration with",
 			organizerValue: "Motril Town Council",

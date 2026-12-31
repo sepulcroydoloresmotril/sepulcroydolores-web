@@ -130,10 +130,10 @@ export const albums: Album[] = [
 	{
 		id: "capilla-2005",
 		title: { es: "La capilla del Cristo", en: "The Christ's chapel" },
-		date: "2005",
+		date: "2005-2010",
 		description: {
-			es: "Boceto, montaje y bendición del retablo de mármol de la capilla del Santo Sepulcro, el 17 de junio de 2005.",
-			en: "Sketch, assembly and blessing of the marble altarpiece of the Santo Sepulcro's chapel, 17 June 2005.",
+			es: "Boceto, montaje y bendición del retablo de mármol de la capilla del Santo Sepulcro, el 17 de junio de 2005, y placa homenaje a los fundadores, de 2010.",
+			en: "Sketch, assembly and blessing of the marble altarpiece of the Santo Sepulcro's chapel, 17 June 2005, and the 2010 plaque in honour of the founders.",
 		},
 		cover: "capilla2005",
 		images: ["bocetoCapilla", "obraCapilla", "capilla2005", "placa2010"],

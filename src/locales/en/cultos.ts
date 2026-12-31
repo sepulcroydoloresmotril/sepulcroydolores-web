@@ -297,7 +297,7 @@ const translations = {
 				"title": "Corpus Christi in Motril",
 				"paragraphs": [
 					"Corpus Christi is the solemnity on which the Church publicly adores Jesus Christ present in the Eucharist. In Motril the churches close their doors to celebrate a single Mass in the Iglesia Mayor de la Encarnación, attended by the City Council and all the city's brotherhoods: sacramental, penitential and Marian.",
-					"After Mass the procession of the monstrance goes out, led by the parish cross and followed by the brotherhoods with their banners. The faithful line the way as the Blessed Sacrament passes, and brotherhoods and individuals set up altars along the route. The brotherhood helps the parish to organise the procession and sets up its own altar, presided over by images of the Child Jesus and the Virgin and with a painting of the triumph of the Eucharist. The monstrance's float usually carries the silver candlesticks of the Royal Chapel of the Dolores, which survived the explosion of 1938."
+					"After Mass the procession of the monstrance goes out, led by the parish cross and followed by the brotherhoods with their banners. The faithful line the way as the Blessed Sacrament passes, and brotherhoods and individuals set up altars along the route. The brotherhood helps the parish to organise the procession and on various occasions has set up its own altar, such as that of 2026, presided over by images of the Child Jesus and the Virgin and with a painting of the triumph of the Eucharist. The monstrance's float usually carries the silver candlesticks of the Royal Chapel of the Dolores, which survived the explosion of 1938."
 				]
 			},
 			{

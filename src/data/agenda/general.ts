@@ -11,7 +11,7 @@ const misaTercerDomingo = (date: string): AgendaEvent => ({
 
 /** Eventos generales de la cofradía (siempre visibles). Sin horas: se añadirán cuando estén confirmadas. */
 export const generalEvents: AgendaEvent[] = [
-	// Terceros domingos. Julio y agosto omitidos: pendiente de confirmar.
+	// Terceros domingos. En julio y agosto no hay misa de hermandad.
 	...[
 		"2026-12-20",
 		"2027-01-17",
@@ -24,6 +24,9 @@ export const generalEvents: AgendaEvent[] = [
 		"2027-10-17",
 		"2027-11-21",
 		"2027-12-19",
+		"2028-01-16",
+		"2028-02-20",
+		"2028-03-19",
 	].map(misaTercerDomingo),
 	{
 		id: "stabat-mater-2027",

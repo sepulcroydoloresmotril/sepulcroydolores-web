@@ -1,5 +1,6 @@
 ---
 import ContentPage from "../../../../components/page/ContentPage.astro";
+import ProseFigure from "../../../../components/page/ProseFigure.astro";
 import ProseSection from "../../../../components/page/ProseSection.astro";
 import Figure from "../../../../components/page/Figure.astro";
 import ImageGallery from "../../../../components/page/ImageGallery.astro";
@@ -9,6 +10,8 @@ const locale: Locale = Astro.props.locale ?? getLocale(Astro.url.pathname);
 const translations = getTranslations(locale);
 const t = translations.patrimonio;
 const page = t.retablos;
+/* En /theme-r/ las fotos siguen las reglas de ProseFigure; el diseño actual no cambia. */
+const rompedor = Astro.locals.theme === "rompedor";
 ---
 
 <ContentPage heroImage="doloresRetablo"
@@ -22,6 +25,18 @@ const page = t.retablos;
 	lead={page.lead}
 	image="retabloAntiguaVirgen1935" 
 >
+	{rompedor ? (
+		<>
+			<ProseFigure title={page.ligeroTitle} paragraphs={page.ligeroParagraphs} {locale} photos={["doloresRetablo", "retabloUrnaAntiguo"]} />
+			<ProseFigure title={page.marmolTitle} paragraphs={page.marmolParagraphs} {locale} photos={["bocetoCapilla", "obraCapilla", "capilla2005"]} />
+			<section aria-labelledby="memoria" class="space-y-10">
+				<ProseSection id="memoria" title={page.memoryTitle} paragraphs={[page.memoryIntro]} />
+				<ProseFigure title={page.virgenTitle} paragraphs={page.virgenParagraphs} level={3} {locale} photos={["retabloAntiguaVirgen1935", "dolorosaAntiguaCandeleria"]} />
+				<ProseFigure title={page.capillaTitle} paragraphs={page.capillaParagraphs} level={3} {locale} photos={["dibujoCapillaDolores1929", "capillaDoloresInterior"]} />
+			</section>
+		</>
+	) : (
+	<>
 	<ProseSection title={page.ligeroTitle} paragraphs={page.ligeroParagraphs} />
 	<ImageGallery images={["doloresRetablo", "retabloUrnaAntiguo"]} locale={locale} />
 	<ProseSection title={page.marmolTitle} paragraphs={page.marmolParagraphs} />
@@ -34,4 +49,6 @@ const page = t.retablos;
 		<ProseSection title={page.capillaTitle} paragraphs={page.capillaParagraphs} level={3} />
 		<ImageGallery images={["dibujoCapillaDolores1929", "capillaDoloresInterior"]} locale={locale} />
 	</section>
+	</>
+	)}
 </ContentPage>

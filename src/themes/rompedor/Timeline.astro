@@ -1,0 +1,63 @@
+---
+/**
+ * Cronología del theme Rompedor: en la columna de la fecha solo va el año, perfilado y enorme; el día y
+ * el mes, en rojo bajo el título. Las fechas sin año ("Cuaresma") ocupan la columna, macizas y más pequeñas.
+ */
+import type { TimelineItem } from "../../components/page/Timeline.astro";
+import { Picture } from "astro:assets";
+import { images } from "../../data/images";
+import { keepRanges, keepShortWords } from "./title";
+
+interface Props {
+	items: TimelineItem[];
+	class?: string;
+}
+
+const { items, class: className = "" } = Astro.props;
+
+/** Años de la fecha: "1948" da uno, "1951-1952" dos y "Cuaresma" ninguno. */
+const yearsOf = (date: string) => [...new Set(date.match(/\b\d{4}\b/g) ?? [])];
+/** Un intervalo ("1951-1952") y no una enumeración ("1907, 1911 y 1930"). */
+const isRange = (date: string) => /\d{4}\s*[–-]\s*\d{4}/.test(date);
+
+/**
+ * Lo que la fecha dice además del año: "29 de noviembre de 1719" da "29 de noviembre". Si hay varios años
+ * con mes, o sin el año no se entiende ("Hasta 2022"), se devuelve la fecha entera.
+ */
+function dayOf(date: string): string {
+	const rest = date.replace(/,?\s*(?:\bde\s+)?\b\d{4}\b/g, "").trim();
+	if (!rest || /^(?:[\s,–-]|\by\b|\band\b)+$/.test(rest)) return "";
+	return yearsOf(date).length > 1 || /^(?:hasta|desde|until|since)$/i.test(rest) ? date : rest;
+}
+
+const entries = items.map((item) => {
+	const years = yearsOf(item.date);
+	return { ...item, years, day: years.length > 0 ? dayOf(item.date) : "", isList: years.length > 1 && !isRange(item.date) };
+});
+---
+
+<ol class:list={["r-timeline", className]}>
+	{entries.map((item) => (
+		<li class:list={{ "has-photo": item.image }}>
+			{item.years.length > 0 ? (
+				<p class="r-timeline-date is-year">
+					<span class="sr-only">{item.date}</span>
+					{/* Cada cifra va en una casilla del mismo ancho: la fuente no trae cifras tabulares y el 1 mide la mitad. */}
+					<span class:list={["r-years", { "is-list": item.isList, "starts-wide": !item.years[0].startsWith("1") }]} aria-hidden="true">{item.years.map((year) => <span>{[...year].map((digit) => <i>{digit}</i>)}</span>)}</span>
+				</p>
+			) : (
+				<p class="r-timeline-date is-long">{keepRanges(keepShortWords(item.date))}</p>
+			)}
+			{item.image && (
+				<Picture src={images[item.image].src} alt="" formats={["avif", "webp"]} widths={[200, 400, 560]} sizes="200px" loading="lazy" decoding="async" class="r-timeline-photo" pictureAttributes={{ class: "r-timeline-photo-box" }} />
+			)}
+			<div>
+				<h3>{item.title}</h3>
+				{/* Oculto a los lectores de pantalla, que ya han leído la fecha completa. */}
+				{item.day && <p class="r-timeline-day" aria-hidden="true">{keepRanges(item.day)}</p>}
+				{item.text && [item.text].flat().map((paragraph) => <p>{paragraph}</p>)}
+				{item.tags && item.tags.length > 0 && <p class="r-timeline-tags">{item.tags.join(" · ")}</p>}
+			</div>
+		</li>
+	))}
+</ol>

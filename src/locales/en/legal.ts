@@ -16,7 +16,7 @@ const translations = {
 					"Nature: nonprofit religious organisation, with its canonical seat at the Iglesia Mayor de Nuestra Señora de la Encarnación in Motril (Granada).",
 					"Tax ID (CIF): G18252254.",
 					"Address: Calle Comedias, 14, Motril, Granada, Spain.",
-					"Email: admin@sepulcroydoloresmotril.es.",
+					"Email: secretaria@sepulcroydoloresmotril.es.",
 					"Website: sepulcroydoloresmotril.es.",
 				],
 			},
@@ -65,7 +65,7 @@ const translations = {
 				paragraphs: [
 					"Cofradía del Santo Sepulcro y Nuestra Señora de los Dolores de Motril, tax ID (CIF) G18252254.",
 					"Address: Calle Comedias, 14, Motril, Granada, Spain.",
-					"Email: admin@sepulcroydoloresmotril.es.",
+					"Email: secretaria@sepulcroydoloresmotril.es.",
 				],
 			},
 			{
@@ -91,7 +91,7 @@ const translations = {
 			{
 				title: "Your rights",
 				paragraphs: [
-					"You may exercise your rights of access, rectification, erasure, objection, restriction of processing and portability by writing to admin@sepulcroydoloresmotril.es and stating the right you wish to exercise. If you believe your rights have not been respected, you may lodge a complaint with the Spanish Data Protection Agency (www.aepd.es).",
+					"You may exercise your rights of access, rectification, erasure, objection, restriction of processing and portability by writing to secretaria@sepulcroydoloresmotril.es and stating the right you wish to exercise. If you believe your rights have not been respected, you may lodge a complaint with the Spanish Data Protection Agency (www.aepd.es).",
 				],
 			},
 			{

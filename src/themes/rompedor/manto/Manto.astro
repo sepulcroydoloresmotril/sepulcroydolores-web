@@ -1,0 +1,328 @@
+---
+/**
+ * "El manto" (/theme-r/manto y /theme-r/en/manto): el diseño del manto con la rejilla del cartel impreso, para
+ * elegir los cuadritos que se quieren donar. El dibujo y los gestos están en viewer.ts; las casillas y el precio,
+ * en src/lib/manto/cuadritos.ts; las zonas predefinidas, en src/lib/manto/zonas.ts; lo que ya tiene dueño y el
+ * ranking, en src/lib/manto/registro.ts.
+ */
+import Layout from "../../../layouts/Layout.astro";
+import geometry from "../../../data/manto/geometria.json";
+import bordado from "../../../assets/images/patrimonio/manto/bordado.webp";
+import type { ImageEntry } from "../../../data/images";
+import { getTranslations, localizedPath, type Locale } from "../../../lib/i18n";
+import { PRICE, cellsOf } from "../../../lib/manto/cuadritos";
+import { canReserve, ranking, takenZones } from "../../../lib/manto/registro";
+import { PRESET_GROUPS, offerOf, type PresetId } from "../../../lib/manto/zonas";
+import PageHero from "../PageHero.astro";
+import { crossPath } from "./cross";
+import { euros, mantoTexts, presetName } from "./texts";
+
+interface Props {
+	locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = mantoTexts[locale];
+const price = euros(PRICE, locale);
+const photo: ImageEntry = { src: bordado, alt: { es: mantoTexts.es.photoAlt, en: mantoTexts.en.photoAlt }, caption: { es: "", en: "" }, credit: "", focus: "center" };
+const crumbs = [
+	{ label: getTranslations(locale).nav.labels.home, href: localizedPath("/", locale) },
+	{ label: t.crumb, href: localizedPath("/manto", locale), current: true },
+];
+const [taken, donations] = await Promise.all([takenZones(), ranking()]);
+/** Zonas predefinidas, con lo que cuesta lo que queda libre; el visor lo pone al día. */
+const takenCells = cellsOf(taken);
+const tile = (id: PresetId) => {
+	const { free, amount } = offerOf(id, takenCells);
+	return { id, name: presetName(id, locale), price: free.length ? euros(amount, locale) : t.taken, isGone: free.length === 0 };
+};
+const presetGroups = PRESET_GROUPS.map(({ group, ids }) => ({
+	title: t.presetGroup[group],
+	tiles: ids.map(tile),
+	isSmall: group === "medallions",
+}));
+/** Puestos a la vista; el resto se despliega. */
+const TOP = 10;
+const rankingParts = [donations.slice(0, TOP), donations.slice(TOP)];
+Astro.response.headers.set("Cache-Control", "private, no-store");
+---
+
+<Layout title={t.metaTitle} description={t.description} keywords={t.keywords} image="/img/social/portada.webp" {locale} header footer>
+	<Fragment slot="head">
+		{["0_0", "1_0"].map((tile) => <link rel="preload" as="image" href={`${geometry.tiles}/0/${tile}.webp`} />)}
+	</Fragment>
+	<main id="contenido">
+		<PageHero title={t.title} lead={t.lead} meta={t.price(price)} {crumbs} {locale} path="/manto" {photo} />
+
+		<section class="r-manto" aria-labelledby="cuadritos" data-manto data-locale={locale} data-open={canReserve ? "" : undefined} data-taken={JSON.stringify(taken)}>
+			<div class="r-manto-head">
+				<h2 id="cuadritos">{t.gridTitle}</h2>
+			</div>
+
+			<div class="r-manto-board">
+				<div class="r-manto-stage" data-stage tabindex="0" role="application" aria-label={t.viewerLabel} aria-describedby="manto-teclas">
+					<canvas data-base aria-hidden="true"></canvas>
+					<canvas data-marks aria-hidden="true"></canvas>
+					<noscript><p>{t.noScript}</p></noscript>
+				</div>
+				<p id="manto-teclas" class="sr-only">{t.helpKeys}</p>
+				<div class="r-manto-bar">
+					<div class="r-manto-tools" role="group" aria-label={t.tools}>
+						<button type="button" data-tool="area" aria-pressed="false">{t.area}</button>
+						<button type="button" data-tool="move" aria-pressed="false">{t.move}</button>
+					</div>
+					<div class="r-manto-status">
+						<p data-readout role="status"></p>
+						<p data-help></p>
+					</div>
+					<div class="r-manto-zoom">
+						<button type="button" data-zoom="out" aria-label={t.zoomOut} title={t.zoomOut}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16" /></svg></button>
+						<button type="button" data-zoom="in" aria-label={t.zoomIn} title={t.zoomIn}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M12 4v16" /></svg></button>
+						<button type="button" data-zoom="fit" aria-label={t.fit} title={t.fit}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5" /></svg></button>
+					</div>
+				</div>
+			</div>
+
+			<div class="r-manto-side">
+				<ul class="r-manto-key">
+					<li><span class="r-manto-swatch is-free" aria-hidden="true"></span>{t.free}</li>
+					<li><span class="r-manto-swatch is-mine" aria-hidden="true"></span>{t.mine}</li>
+					<li><span class="r-manto-swatch is-taken" aria-hidden="true"><svg viewBox="-20 -20 140 140"><path d={crossPath} /></svg></span>{t.taken} <span data-taken-count></span></li>
+				</ul>
+				<div class="r-manto-scroll" data-scroll>
+					{presetGroups.map(({ title, tiles, isSmall }, index) => (
+						<details class="r-manto-presets" name="manto-zonas" open={index === 0}>
+							<summary>
+								<h3>{title}</h3>
+								<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16" /><path class="r-plus" d="M12 4v16" /></svg>
+							</summary>
+							<div class:list={["r-manto-tiles", isSmall && "is-small"]} role="group" aria-label={title}>
+								{tiles.map(({ id, name, price: amount, isGone }) => (
+									<button type="button" data-preset={id} aria-pressed="false" disabled={isGone}>
+										<span>{isSmall ? <><span class="sr-only">{name}</span><span aria-hidden="true">{id.slice(9)}</span></> : name}</span>
+										<span data-price>{amount}</span>
+										{isSmall && <svg viewBox="0 0 100 100" aria-hidden="true"><path d={crossPath} /></svg>}
+									</button>
+								))}
+							</div>
+						</details>
+					))}
+					<h3 data-zones-title hidden>{t.selected}</h3>
+					<ul class="r-manto-zones" data-zones></ul>
+				</div>
+				<div class="r-manto-sum">
+					<p class="r-manto-total" data-total>{euros(0, locale)}</p>
+					<p data-count>{t.none}</p>
+					<div class="r-manto-actions">
+						<button type="button" class="r-btn r-btn-big" data-reserve disabled>{t.reserve(2)}</button>
+						<button type="button" class="r-manto-clear" data-clear hidden>{t.clear}</button>
+					</div>
+					<p class="r-manto-message" data-message role="status">{canReserve ? "" : t.closed}</p>
+				</div>
+			</div>
+		</section>
+
+		<section class="r-manto-design r-split">
+			<h2>{t.designTitle}</h2>
+			<div>{t.design.map((paragraph) => <p>{paragraph}</p>)}</div>
+		</section>
+
+		<section class="r-manto-ranking r-split" data-ranking>
+			<h2>{t.rankingTitle}</h2>
+			<div>
+				{donations.length === 0 && <p>{t.rankingEmpty}</p>}
+				{rankingParts.map((part, index) => {
+					if (!part.length) return null;
+					const rows = (
+						<ol start={index * TOP + 1}>
+							{part.map(({ name, cells, amount }, row) => (
+								<li>
+									<span class="r-manto-place" aria-hidden="true">{index * TOP + row + 1}</span>
+									<span class="r-manto-donor">{name ?? t.anonymous}</span>
+									<span class="r-manto-given">{t.count(cells)}</span>
+									<strong>{euros(amount, locale)}</strong>
+								</li>
+							))}
+						</ol>
+					);
+					return index ? <details><summary>{t.rankingRest(part.length)}</summary>{rows}</details> : rows;
+				})}
+			</div>
+		</section>
+	</main>
+</Layout>
+
+<script>
+	import { onPage } from "../../../scripts/onPage";
+	import { startViewer } from "./viewer";
+
+	onPage("manto", (signal) => {
+		const root = document.querySelector<HTMLElement>("[data-manto]");
+		if (!root) return;
+		startViewer(root, signal);
+		// Al apartar cuadritos, el ranking se vuelve a pedir a la propia página.
+		root.addEventListener("manto:donated", async () => {
+			try {
+				const page = await (await fetch(location.pathname, { signal })).text();
+				const fresh = new DOMParser().parseFromString(page, "text/html").querySelector("[data-ranking]");
+				if (fresh) document.querySelector("[data-ranking]")?.replaceWith(fresh);
+			} catch { /* Se verá al recargar. */ }
+		}, { signal });
+	});
+</script>
+
+<style is:global>
+	/* El papel es siempre blanco, como el cartel impreso, también en modo oscuro. */
+	.r-manto { --paper: #fff; --paper-ink: rgb(14 14 14); scroll-margin-top: -2rem; display: grid; background: var(--bg-alt); }
+	.dark .r-manto { --red: rgb(194 43 48); }
+	.theme-r .r-manto :is(h2, h3, p, ul) { margin: 0; }
+	.theme-r .r-manto ul { padding: 0; list-style: none; }
+	.theme-r .r-manto h2, .theme-r .r-manto-design h2 { font-family: var(--display); font-weight: 900; font-size: clamp(2.75rem, 4.45vw, 4rem); line-height: .95; text-transform: uppercase; color: var(--red); text-wrap: balance; }
+	.r-manto-head { padding: 2.5rem var(--gutter) 1.5rem; }
+
+	.r-manto-board { display: flex; flex-direction: column; min-width: 0; background: var(--paper); }
+	.r-manto-stage { position: relative; height: min(calc(100vw + 1rem), 72svh); min-height: 20rem; overflow: hidden; background: var(--paper); color: var(--paper-ink); cursor: crosshair; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; }
+	.r-manto-stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+	.r-manto-stage noscript p { padding: 2rem; }
+	.r-manto-stage[data-cursor="move"] { cursor: grab; }
+	.r-manto-stage[data-cursor="moving"] { cursor: grabbing; }
+	html.theme-r .r-manto-stage:focus-visible { outline: 4px solid rgb(153 27 30); outline-offset: -4px; }
+
+	.r-manto-bar { display: flex; flex-wrap: wrap; align-items: stretch; min-height: 3.25rem; background: var(--panel); color: var(--on-panel); }
+	.r-manto-bar button { min-width: 3.25rem; min-height: 3.25rem; transition: background-color .2s, color .2s; }
+	.r-manto-tools { display: flex; }
+	.r-manto-tools button { padding: 0 1.1rem; font-family: var(--display); font-weight: 700; font-size: 1.25rem; line-height: 1; letter-spacing: .04em; text-transform: uppercase; white-space: nowrap; }
+	.r-manto-bar button[aria-pressed="true"] { background: rgb(var(--red-rgb)); color: var(--on-red); }
+	@media (hover: hover) { .r-manto-bar button:not([aria-pressed="true"], :disabled):hover { background: var(--on-panel); color: var(--panel); } }
+	.r-manto-bar button:disabled { opacity: .35; }
+	html.theme-r .r-manto-bar :focus-visible { outline-color: var(--panel-red); outline-offset: -3px; }
+	/* La casilla señalada; cuando no hay ninguna, qué se puede hacer. */
+	/* Los dos textos ocupan el mismo sitio: al cambiar de uno a otro la barra no cambia de alto ni mueve el manto. */
+	.r-manto-status { flex: 1; display: grid; align-items: center; min-width: 0; padding: .3rem 1rem; line-height: 1.25; font-variant-numeric: tabular-nums; }
+	.r-manto-status p { grid-area: 1 / 1; font-size: 1rem; }
+	/* Sin alto propio, centrado: un texto más largo tampoco puede cambiar el alto de la barra. */
+	.r-manto-status [data-readout] { display: flex; align-items: center; height: 0; }
+	.r-manto-status [data-readout]:not(:empty) + [data-help] { visibility: hidden; }
+	.r-manto-zoom { display: flex; margin-left: auto; }
+	.r-manto-zoom button { display: grid; place-items: center; }
+	.r-manto-zoom svg { width: 1.5rem; height: 1.5rem; fill: none; stroke: currentColor; stroke-width: 2.5; }
+
+	.r-manto-side { display: flex; flex-direction: column; gap: 1.25rem; min-height: 0; padding: 1.5rem var(--gutter) 0; }
+	.r-manto-key { display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; }
+	.r-manto-key li { display: flex; align-items: center; gap: .5rem; }
+	/* Muestras: el mismo dibujo que lleva cada cuadrito en la rejilla (ver viewer.ts). */
+	.r-manto-swatch { flex: none; display: grid; width: 1.375rem; height: 1.375rem; background: rgb(14 14 14); box-shadow: inset 0 0 0 1px #fff, 0 0 0 1px rgb(14 14 14); }
+	.r-manto-swatch.is-mine { background: #fff; box-shadow: inset 0 0 0 3px rgb(153 27 30); }
+	.r-manto-swatch.is-taken { background: rgb(153 27 30); box-shadow: none; }
+	.r-manto-swatch svg { fill: #fff; }
+
+	/* Zonas predefinidas: casillas en tres columnas, izquierda, centro y derecha, como en el manto. */
+	.r-manto-scroll { display: grid; align-content: start; }
+	.r-manto-scroll > h3 { padding: 1.25rem 0 .6rem; }
+	.theme-r .r-manto-scroll h3 { font-family: var(--display); font-weight: 800; font-size: 1.5rem; line-height: 1; text-transform: uppercase; }
+	/* Acordeón: al abrir un apartado se cierra el que estuviera abierto. */
+	.r-manto-presets { interpolate-size: allow-keywords; border-top: 1px solid rgb(var(--line)); }
+	.r-manto-presets:last-of-type { border-bottom: 1px solid rgb(var(--line)); }
+	.r-manto-presets summary { display: flex; align-items: center; justify-content: space-between; min-height: 3rem; list-style: none; cursor: pointer; transition: color .2s; }
+	.r-manto-presets summary::-webkit-details-marker { display: none; }
+	.r-manto-presets summary:hover { color: var(--red-text); }
+	.r-manto-presets summary svg { flex: none; width: 1.5rem; height: 1.5rem; margin-right: .25rem; fill: none; stroke: currentColor; stroke-width: 2.5; }
+	.r-manto-presets[open] .r-plus { transform: scaleY(0); }
+	.r-manto-presets .r-manto-tiles { margin-bottom: 1rem; }
+	@media (prefers-reduced-motion: no-preference) {
+		.r-manto-presets::details-content { height: 0; overflow: clip; transition: height .35s var(--slide), content-visibility .35s allow-discrete; }
+		.r-manto-presets[open]::details-content { height: auto; }
+	}
+	.r-manto-tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; padding: 1px; background: rgb(var(--line)); }
+	.r-manto-tiles.is-small { grid-template-columns: repeat(7, minmax(0, 1fr)); }
+	.r-manto-tiles button { display: flex; flex-direction: column; justify-content: space-between; gap: .25rem; min-height: 4.25rem; padding: .5rem .65rem; background: var(--bg-alt); text-align: left; line-height: 1.15; font-weight: 500; transition: background-color .2s, color .2s; }
+	.r-manto-tiles.is-small button { min-height: 3.5rem; padding: .5rem .2rem; align-items: center; }
+	.r-manto-tiles.is-small button > :first-child { font-family: var(--display); font-weight: 800; font-size: 1.375rem; line-height: 1; }
+	.r-manto-tiles [data-price] { font-weight: 400; font-size: .9375rem; line-height: 1.1; font-variant-numeric: tabular-nums; }
+	@media (hover: hover) { .r-manto-tiles button:not([aria-pressed="true"], :disabled):hover { background: var(--ink); color: var(--bg); } }
+	/* Elegida: como "Tu selección" en la rejilla. */
+	.r-manto-tiles button[aria-pressed="true"] { background: #fff; color: rgb(14 14 14); box-shadow: inset 0 0 0 3px rgb(153 27 30); }
+	.r-manto-tiles button:disabled { background: rgb(153 27 30); color: #fff; cursor: not-allowed; }
+	/* Medallón con dueño: la cruz de la rejilla en vez del precio, que no cabe escrito. */
+	.r-manto-tiles svg { display: none; width: 1.125rem; height: 1.125rem; fill: currentColor; }
+	.r-manto-tiles.is-small button:disabled svg { display: block; }
+	.r-manto-tiles.is-small button:disabled [data-price] { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+	html.theme-r .r-manto-tiles :focus-visible { outline-offset: 0; position: relative; z-index: 1; }
+
+	.r-manto-zones:empty { display: none; }
+	.r-manto-zones li { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: .25rem .5rem; border-top: 1px solid rgb(var(--line)); }
+	.r-manto-zones li:last-child { border-bottom: 1px solid rgb(var(--line)); }
+	.r-manto-zones [data-show] { min-height: 2.75rem; padding: .35rem 0; text-align: left; font-size: 1rem; line-height: 1.25; }
+	.r-manto-zones [data-show]:hover { color: var(--red-text); text-decoration: underline; text-underline-offset: .2em; }
+	.r-manto-zones span { font-weight: 500; font-variant-numeric: tabular-nums; }
+	.r-manto-zones [data-remove] { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; margin-right: -.75rem; }
+	.r-manto-zones [data-remove]:hover { color: var(--red-text); }
+	.r-manto-zones svg { width: 1.125rem; height: 1.125rem; fill: none; stroke: currentColor; stroke-width: 2.5; }
+
+	/* En móvil el total acompaña mientras se elige. */
+	.r-manto-sum { position: sticky; bottom: 0; z-index: 2; margin: auto calc(var(--gutter) * -1) 0; padding: 1rem var(--gutter) max(1.25rem, env(safe-area-inset-bottom)); background: var(--bg-alt); border-top: var(--rule) solid var(--ink); }
+	.theme-r .r-manto-total { font-family: var(--display); font-weight: 900; font-size: clamp(3.5rem, 6vw, 5.5rem); line-height: .9; font-variant-numeric: lining-nums tabular-nums; }
+	.r-manto-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1.5rem; margin-top: 1rem; }
+	.r-manto-actions .r-btn { flex: 1 0 auto; }
+	.r-manto-actions .r-btn:disabled { background: rgb(var(--line)); color: var(--mute); cursor: not-allowed; }
+	.r-manto-clear { min-height: 2.75rem; font-weight: 500; text-decoration: underline; text-underline-offset: .25em; }
+	.r-manto-clear:hover { color: var(--red-text); }
+	.r-manto-clear[hidden] { display: none; }
+	.r-manto-message:not(:empty) { margin-top: .85rem !important; font-weight: 500; }
+
+	.r-manto-design { padding: 4.5rem var(--gutter) clamp(4rem, 6vw, 5.5rem); }
+	.theme-r .r-manto-design p { margin: 0; }
+	.theme-r .r-manto-design p + p { margin-top: 1.25rem; }
+
+	.r-manto-ranking { padding: 0 var(--gutter) clamp(4rem, 6vw, 5.5rem); }
+	.theme-r .r-manto-ranking h2 { margin: 0; font-family: var(--display); font-weight: 900; font-size: clamp(2.75rem, 4.45vw, 4rem); line-height: .95; text-transform: uppercase; color: var(--red); }
+	.theme-r .r-manto-ranking :is(ol, p) { margin: 0; padding: 0; list-style: none; }
+	.r-manto-ranking li { display: grid; grid-template-columns: 3.5rem minmax(0, 1fr) auto; align-items: center; gap: 0 1rem; padding: .85rem 0; border-top: 1px solid rgb(var(--line)); }
+	.r-manto-ranking ol:first-child li:first-child { border-top: var(--rule) solid var(--ink); }
+	.r-manto-ranking li:last-child { border-bottom: 1px solid rgb(var(--line)); }
+	.r-manto-place { grid-row: span 2; font-family: var(--display); font-weight: 900; font-size: 3rem; line-height: .9; color: var(--red); font-variant-numeric: lining-nums tabular-nums; }
+	.r-manto-donor { font-weight: 500; font-size: 1.25rem; line-height: 1.25; overflow-wrap: anywhere; }
+	.r-manto-given { grid-column: 2; color: var(--mute); }
+	.r-manto-ranking strong { grid-area: 1 / 3 / 3 / 4; font-family: var(--display); font-weight: 800; font-size: 2.25rem; line-height: 1; font-variant-numeric: lining-nums tabular-nums; }
+	.r-manto-ranking summary { padding: 1rem 0; font-weight: 500; text-decoration: underline; text-underline-offset: .25em; cursor: pointer; }
+	.r-manto-ranking summary:hover { color: var(--red-text); }
+
+	@media (min-width: 900px) {
+		/* Manto y selección llenan juntos la pantalla, bajo la cabecera. */
+		.r-manto { grid-template: auto minmax(0, 1fr) / minmax(0, 1fr) clamp(22rem, 34vw, 34rem); height: max(38rem, calc(100svh - var(--header))); }
+		.r-manto-board { grid-area: 1 / 1 / 3 / 2; }
+		.r-manto-stage { flex: 1; height: auto; min-height: 0; }
+		.r-manto-head { grid-area: 1 / 2; padding: 1.75rem var(--gutter) 1.25rem 1.75rem; }
+		.theme-r .r-manto h2 { font-size: clamp(2.25rem, 3.4vw, 3.25rem); }
+		.r-manto-side { grid-area: 2 / 2; padding: 0 var(--gutter) 0 1.75rem; }
+		.r-manto-key { gap: .4rem 1.25rem; }
+		.r-manto-scroll { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-gutter: stable; padding-right: .75rem;
+			/* Se difumina por el lado en el que queda contenido, como la cronología. */
+			--before: 0px; --after: 0px; -webkit-mask-image: linear-gradient(transparent, #000 var(--before), #000 calc(100% - var(--after)), transparent); mask-image: linear-gradient(transparent, #000 var(--before), #000 calc(100% - var(--after)), transparent); }
+		.r-manto-sum { position: static; margin: 0; padding: .85rem 0 1.25rem; }
+		.theme-r .r-manto-total { font-size: clamp(3.5rem, 5vw, 4.5rem); }
+		.r-manto-design, .r-manto-ranking { grid-template-columns: 19rem minmax(0, 1fr); }
+	}
+	/* Ventana baja: el manto se queda quieto y el panel corre con la página, con el total pegado abajo. */
+	@media (min-width: 900px) and (max-height: 859px) {
+		.r-manto { grid-template-rows: auto 1fr; height: auto; min-height: calc(100svh - var(--header)); }
+		.r-manto-board { position: sticky; top: var(--header); align-self: start; height: calc(100svh - var(--header)); min-height: 24rem; }
+		.r-manto-scroll { flex: none; overflow: visible; padding-right: 0; -webkit-mask-image: none; mask-image: none; }
+		.r-manto-sum { position: sticky; margin-top: auto; }
+	}
+	/* Con el total pegado abajo, lo que recibe el foco no puede quedar debajo. */
+	@media (max-width: 899px), (max-height: 859px) {
+		.r-manto-scroll :is(button, summary) { scroll-margin-block: calc(var(--header) + 1rem) 17rem; }
+	}
+	/* Barra estrecha: la ayuda, en su propia línea. */
+	@media (min-width: 900px) and (max-width: 1199px) {
+		.r-manto-status { order: -1; flex: 1 0 100%; min-height: 3rem; border-bottom: 1px solid var(--panel-mute); }
+	}
+	@media (max-width: 479px) {
+		.r-manto-tools button { padding: 0 .8rem; font-size: 1.125rem; }
+		.r-manto-bar button { min-width: 2.9rem; }
+		/* La casilla que se toca se lee encima de los botones. */
+		.r-manto-status { order: -1; flex: 1 0 100%; min-height: 3.25rem; padding: .4rem var(--gutter); border-bottom: 1px solid var(--panel-mute); }
+	}
+	@media (forced-colors: active) { .r-manto-swatch { forced-color-adjust: none; } .r-manto-bar button[aria-pressed="true"] { outline: 3px solid Highlight; outline-offset: -3px; } }
+</style>

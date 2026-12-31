@@ -16,7 +16,7 @@ const translations = {
 					"Naturaleza: entidad religiosa sin ánimo de lucro, con sede canónica en la Iglesia Mayor de Nuestra Señora de la Encarnación de Motril (Granada).",
 					"CIF: G18252254.",
 					"Domicilio: Calle Comedias, 14, Motril, Granada, España.",
-					"Correo electrónico: admin@sepulcroydoloresmotril.es.",
+					"Correo electrónico: secretaria@sepulcroydoloresmotril.es.",
 					"Sitio web: sepulcroydoloresmotril.es.",
 				],
 			},
@@ -65,7 +65,7 @@ const translations = {
 				paragraphs: [
 					"Cofradía del Santo Sepulcro y Nuestra Señora de los Dolores de Motril, CIF G18252254.",
 					"Domicilio: Calle Comedias, 14, Motril, Granada, España.",
-					"Correo electrónico: admin@sepulcroydoloresmotril.es.",
+					"Correo electrónico: secretaria@sepulcroydoloresmotril.es.",
 				],
 			},
 			{
@@ -91,7 +91,7 @@ const translations = {
 			{
 				title: "Sus derechos",
 				paragraphs: [
-					"Puede ejercer los derechos de acceso, rectificación, supresión, oposición, limitación del tratamiento y portabilidad escribiendo a admin@sepulcroydoloresmotril.es e indicando el derecho que desea ejercer. Si considera que no se han respetado sus derechos, puede presentar una reclamación ante la Agencia Española de Protección de Datos (www.aepd.es).",
+					"Puede ejercer los derechos de acceso, rectificación, supresión, oposición, limitación del tratamiento y portabilidad escribiendo a secretaria@sepulcroydoloresmotril.es e indicando el derecho que desea ejercer. Si considera que no se han respetado sus derechos, puede presentar una reclamación ante la Agencia Española de Protección de Datos (www.aepd.es).",
 				],
 			},
 			{

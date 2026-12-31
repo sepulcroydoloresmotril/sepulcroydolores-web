@@ -10,7 +10,7 @@ const translations = {
 		"lead": "What the brotherhood has gathered, commissioned and preserved since 1931: the processional floats and altarpieces, the processional treasures, the works dedicated to it and the documents that explain its history.",
 		"intro": [
 			"The present brotherhood lost almost all of its heritage between 1936 and 1938. What survives today has been gathered since 1948 through the efforts of its members.",
-			"This section records that heritage and the memory of what was lost. Where information is missing, the page says so."
+			"This section records that heritage and the memory of what was lost."
 		],
 		"cards": [
 			{
@@ -54,6 +54,11 @@ const translations = {
 		],
 		"rebuildTitle": "The rebuilding",
 		"rebuildLead": "Since 1948 the brotherhood has been recovering its heritage through the effort of its members.",
+		"borriquitaTitle": "The former image of the Borriquita",
+		"borriquitaParagraphs": [
+			"In 1966 the brotherhood acquired a processional image of Jesus' Triumphal Entry into Jerusalem, riding a donkey. The brotherhood lent it to the brotherhood of the Borriquita, which venerated it in the chapel of the Santo Rosario school, and carried it in procession every Palm Sunday.",
+			"When in 2013 the Borriquita brotherhood blessed a new image of its titular, the old one returned to the brotherhood, which still owns it. In January 2014 the Governing Board agreed to lend it to the parish of San José in Válor, in the Alpujarra of Granada, on condition that it receives public worship and is carried in procession every Palm Sunday. It has been venerated there since 20 January 2014."
+		],
 		"timeline": [
 			{
 				"date": "1948",
@@ -175,10 +180,10 @@ const translations = {
 		"pendingMissing": "dimensions, materials and the names of the members who designed the throne",
 		"historyTitle": "Earlier urns: 1753 and 1906",
 		"historyParagraphs": [
-			"These urns are not the present float. They belong to the history of Motril's Santo Entierro, before the present brotherhood.",
-			"In 1753 the city council agreed to give six hundred reales de vellón towards the costs of the procession. Since the procession had not been held that year, the organisers asked to use the money to build a new sepulchre for the Cristo Yacente. The urn float urgently needed remodelling because of its serious deterioration. The text shows that by the mid-18th century there was already a Yacente in a processional urn.",
+			"These urns belong to the history of Motril's Santo Entierro, before the present brotherhood.",
+			"In 1753 the city council agreed to give six hundred reales de vellón towards the costs of the procession. Since the procession had not been held that year, the organisers asked to use the money to build a new sepulchre for the Cristo Yacente. The urn float urgently needed remodelling because of its serious deterioration. By the mid-18th century, then, there was already a Yacente in a processional urn.",
 			"At the 1903 procession the Marchioness of Esquilache, seeing the state of Christ's sepulchre, promoted a public subscription for a new urn and gave five hundred pesetas herself. The new urn was first used in 1906.",
-			"The present brotherhood, founded in 1931, received that tradition as a devotional inheritance. In 1932, at its first procession, the float of the Sepulchre went out \"retouched and adorned\", according to the local press."
+			"The present brotherhood, founded in 1931, received that tradition as a devotional inheritance. In 1932 the float of the Sepulchre went out \"retouched and adorned\", according to the local press."
 		],
 		"galleryTitle": "The float over time"
 	},
@@ -194,7 +199,7 @@ const translations = {
 		"historyTitle": "From the float saved in 1936 to the reform of 1989",
 		"historyParagraphs": [
 			"Nuestra Señora de los Dolores, by Antonio Illanes, first processed under a canopy on 11 April 1952. She did so on the float of the former image, which had escaped the fire because it was in a member's warehouse, and wearing the embroidered garments of the lost image, kept for years in the house of its former camarera (the woman who dressed and cared for the image).",
-			"In 1989 work began to reform the Virgin's float. It was commissioned from the same Seville workshop, Hijos de Juan Fernández, which had made the scenes for the urn float. The brotherhood's reports of 2006 and 2019 describe it as still incomplete."
+			"In 1989 work began to reform the Virgin's float. It was commissioned from the same Seville workshop, Hijos de Juan Fernández, which had made the scenes for the urn float."
 		],
 		"stateTitle": "Present state and projects",
 		"facts": [
@@ -234,7 +239,7 @@ const translations = {
 		"ligeroTitle": "The altarpiece by Manuel González Ligero (1960)",
 		"ligeroParagraphs": [
 			"On 31 January 1960 the new altarpiece for the titular images was blessed. It is the work of the Motril sculptor Manuel González Ligero, in wood with gilded carving and polychromy imitating jasper.",
-			"The brotherhood's historical report calls it an outstanding example of a neo-Baroque altarpiece, paid for by the brotherhood to ease the bare look of the parish church. The 2006 letter dates it to 1959: it was built in 1959 and blessed in 1960.",
+			"The brotherhood's historical report calls it an outstanding example of a neo-Baroque altarpiece, paid for by the brotherhood to ease the bare look of the parish church. Work on it began in 1959 and it was blessed in 1960.",
 			"The altar was conceived to accommodate both titular images: beneath the Virgin, a glass-fronted recess was provided to hold the body of Nuestro Padre Jesús. This space ceased to be used when the present chapel of the Santo Sepulcro was created and is now covered over."
 		],
 		"ligeroPendingMissing": "present-day photograph of the altarpiece and dimensions",
@@ -372,7 +377,7 @@ const translations = {
 				"composerBio": "Mario Iglesias Sánchez was born in Córdoba in 2004 into a family with roots in Almuñécar. He studies Composition at the \"Rafael Orozco\" Conservatory in Córdoba, trained in the \"Nuestra Señora de la Estrella\" band of Córdoba and plays trombone with the \"Las Golondrinas\" band of Vélez-Málaga. In October 2024 he premiered in Motril his second work for the city, \"Petalá a la Reina de Capuchinos\", dedicated to the Divina Pastora.",
 				"year": "2024",
 				"dedication": "\"To Nuestra Señora de los Dolores of the Cofradía del Santo Sepulcro y Nuestra Señora de los Dolores of Motril\"",
-				"text": "The Córdoba composer dedicated it to the titular image and to the brotherhood. Its premiere was planned as the Virgin passed the official route on Good Friday 2024, with the Alquife Band, but rain forced the floats back to the church and it could not be played that day. The score describes it as a funeral march, at crotchet = 100.",
+				"text": "The Córdoba composer dedicated it to the titular image and to the brotherhood. Its premiere was planned as the Virgin passed the official route on Good Friday 2024, with the Alquife-Hueneja-Lanteira Band, but rain forced the floats back to the church and it could not be played that day. The score describes it as a funeral march, at crotchet = 100.",
 				"score": "partituraTusDolorosas",
 				"mediaUrl": ""
 			}
@@ -427,7 +432,7 @@ const translations = {
 		},
 		"eyebrow": "Documentary sources",
 		"lead": "Digitised documents that help explain the devotional inheritance from which the brotherhood comes.",
-		"intro": "These documents do not belong to the present brotherhood. They are printed and archival sources on its antecedents and on the loss of its heritage. Each image carries its caption and credit.",
+		"intro": "Printed and archival sources on the brotherhood's antecedents and on the loss of its heritage. Each image carries its caption and credit.",
 		"docs": [
 			{
 				"image": "exordioEscolanoPortada1671",
@@ -447,7 +452,7 @@ const translations = {
 			{
 				"image": "revistaAlmeria1912",
 				"title": "Revista de la Sociedad de Estudios Almerienses (1912)",
-				"text": "Article by J. Ortiz del Barco on Cardinal Belluga. Its notes cite the letters of aggregation to St John Lateran of 28 January 1740 and the rescript of the Cofradía de los Dolores of 20 May 1740."
+				"text": "Article by J. Ortiz del Barco on Cardinal Belluga. Its notes cite the letters of aggregation to St John Lateran of 28 January 1740 and the rescript of the Cofradía de los Dolores of 20 January 1740."
 			},
 			{
 				"image": "oracionFunebreBelluga1743",

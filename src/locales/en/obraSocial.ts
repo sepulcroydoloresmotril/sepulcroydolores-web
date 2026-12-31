@@ -124,8 +124,8 @@ const translations = {
 		navidad: {
 			title: "The Youth Group's Christmas campaign",
 			paragraphs: [
-				"From Christmas 2027, and every year after that, the brotherhood's Youth Group runs a solidarity campaign to collect non-perishable food, hygiene products and basic necessities for Jesús Abandonado, and encourages volunteering at the institution.",
-				"Members, devotees, families and collaborators are invited to take part. The charity of Christmas is meant to last all year.",
+				"From Christmas 2027, and every year after that, the brotherhood's Youth Group will run a solidarity campaign to collect non-perishable food, hygiene products and basic necessities for Jesús Abandonado, and will encourage volunteering at the institution.",
+				"Members, devotees, families and collaborators will be invited to take part. The charity of Christmas is meant to last all year.",
 			],
 			link: "Meet the Youth Group",
 		},
@@ -144,8 +144,8 @@ const translations = {
 				{
 					title: "The Youth Group's Christmas campaign",
 					paragraphs: [
-						"From Christmas 2027, and every year after that, the Youth Group runs a solidarity campaign for Jesús Abandonado. Non-perishable food, hygiene products and basic necessities are collected, and people are encouraged to volunteer at the institution.",
-						"Members, devotees, families and collaborators of the brotherhood take part.",
+						"From Christmas 2027, and every year after that, the Youth Group will run a solidarity campaign for Jesús Abandonado. Non-perishable food, hygiene products and basic necessities will be collected, and people will be encouraged to volunteer at the institution.",
+						"Members, devotees, families and collaborators of the brotherhood will take part.",
 					],
 				},
 			],
@@ -174,7 +174,7 @@ const translations = {
 				{
 					title: "The Youth Group's Christmas campaign",
 					paragraphs: [
-						"From Christmas 2027, and every year after that, the Youth Group runs a Christmas solidarity campaign for Jesús Abandonado: non-perishable food, hygiene products and basic necessities, together with the promotion of volunteering. Members, devotees, families and collaborators take part.",
+						"From Christmas 2027, and every year after that, the Youth Group will run a Christmas solidarity campaign for Jesús Abandonado: non-perishable food, hygiene products and basic necessities, together with the promotion of volunteering. Members, devotees, families and collaborators will take part.",
 					],
 				},
 				{

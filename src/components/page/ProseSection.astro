@@ -7,15 +7,17 @@ interface Props {
 	id?: string;
 	/** Nivel del encabezado (por defecto 2). */
 	level?: 2 | 3;
+	/** Párrafos a dos columnas en pantallas anchas (la sección ocupa todo el ancho). */
+	columns?: boolean;
 	class?: string;
 }
 
-const { title, paragraphs = [], id, level = 2, class: className = "" } = Astro.props;
+const { title, paragraphs = [], id, level = 2, columns = false, class: className = "" } = Astro.props;
 const Heading = `h${level}` as "h2" | "h3";
 const headingId = id && title ? `${id}-title` : undefined;
 ---
 
-<section id={id} aria-labelledby={headingId} class:list={["prose-section max-w-3xl", className]}>
+<section id={id} aria-labelledby={headingId} class:list={["prose-section", columns ? "prose-columns" : "max-w-3xl", className]}>
 	{
 		title && (
 			<Heading
@@ -30,12 +32,22 @@ const headingId = id && title ? `${id}-title` : undefined;
 		)
 	}
 	<div class:list={["space-y-5 font-lato text-base leading-8 text-brand-black/80 dark:text-brand-pearl/80 sm:text-lg sm:leading-8", { "mt-5": title }]}>
-		{paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+		{columns ? (
+			<div class="prose-cols">{paragraphs.map((paragraph) => <p>{paragraph}</p>)}</div>
+		) : (
+			paragraphs.map((paragraph) => <p>{paragraph}</p>)
+		)}
 		<slot />
 	</div>
 </section>
 
 <style is:global>
+	/* Texto a dos columnas desde lg; la figura del slot queda debajo, a todo el ancho. */
+	@media (min-width: 1024px) {
+		.prose-columns .prose-cols { column-count: 2; column-gap: 3.5rem; }
+	}
+	.prose-columns .prose-cols > p { break-inside: avoid-column; }
+	.prose-columns .prose-cols > p + p { margin-top: 1.25rem; }
 	.prose-section a {
 		color: #991b1e;
 		text-decoration: underline;

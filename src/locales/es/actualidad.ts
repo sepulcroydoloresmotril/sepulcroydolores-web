@@ -111,7 +111,7 @@ const translations = {
 			keywords: "galería, fotografías, archivo histórico, Santo Entierro, Motril, cofradía",
 		},
 		eyebrow: "Archivo fotográfico",
-		lead: "Álbumes de fotografías por año o acto. Comenzamos con el archivo histórico de la cofradía.",
+		lead: "Álbumes de fotografías por año o acto.",
 		photos: "fotografías",
 		externalLink: "Ver álbum completo",
 		pendingTitle: "Más álbumes",

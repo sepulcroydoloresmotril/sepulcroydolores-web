@@ -30,6 +30,7 @@ const cards = page.cards.map((c) => ({ ...c, image: c.image as ImageKey | undefi
 	<ProseSection title={page.rebuildTitle} paragraphs={[page.rebuildLead]}>
 		<Timeline items={page.timeline} />
 	</ProseSection>
+	<ProseSection id="borriquita" title={page.borriquitaTitle} paragraphs={page.borriquitaParagraphs} />
 	<ProseSection title={page.cardsTitle}>
 		<CardGrid items={cards} locale={locale} columns={2} />
 	</ProseSection>

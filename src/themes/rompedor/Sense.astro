@@ -1,0 +1,21 @@
+---
+/** "El sentido del aniversario" (LXXV): título y lectura como en el resto de páginas, y la foto de la bendición a sangre por la derecha. */
+import Figure from "../../components/page/Figure.astro";
+import type { Locale } from "../../lib/i18n";
+
+interface Props {
+	locale: Locale;
+	title: string;
+	paragraphs: string[];
+}
+
+const { locale, title, paragraphs } = Astro.props;
+---
+
+<section class="r-sense" aria-labelledby="sentido">
+	<div class="r-sense-text">
+		<h2 id="sentido">{title}</h2>
+		<div>{paragraphs.map((text) => <p>{text}</p>)}</div>
+	</div>
+	<Figure image="altarBendicionDolorosa1952" locale={locale} size="fill" sizes="(min-width: 900px) 30vw, 100vw" widths={[480, 696]} />
+</section>

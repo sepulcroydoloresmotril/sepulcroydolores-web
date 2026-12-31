@@ -23,8 +23,9 @@ const nav = getTranslations(locale).nav.labels;
 	heroImage="iglesiaMayorExterior"
 	image="iglesiaMayorExterior"
 >
-	<ProseSection id="resumen" title={page.summary.title} paragraphs={page.summary.paragraphs} />
-	<Figure image="primeraSalidaYacente1948" locale={locale} class="max-w-3xl" />
+	<ProseSection id="resumen" title={page.summary.title} paragraphs={page.summary.paragraphs} columns>
+		<Figure image="primeraSalidaYacente1948" locale={locale} captionSide="right" class="text-width-figure !mt-10" />
+	</ProseSection>
 	<section aria-labelledby="recorre">
 		<h2 id="recorre" class="mb-6 font-garamond font-semibold text-brand-black dark:text-brand-pearl !normal-case !text-3xl sm:!text-4xl !leading-tight">{page.explore.title}</h2>
 		<CardGrid
@@ -40,3 +41,9 @@ const nav = getTranslations(locale).nav.labels;
 		/>
 	</section>
 </ContentPage>
+
+<style is:global>
+	/* Tema Rompedor: la foto, dentro del apartado y al mismo ancho que el texto. */
+	html.theme-r .prose-section > div > .text-width-figure { max-width: 68ch; }
+	html.theme-r .prose-section > div > .text-width-figure .fig-inner { max-width: none; }
+</style>

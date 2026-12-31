@@ -13,9 +13,9 @@ const englishConferencesTranslations = {
 	background: {
 		title: "Background",
 		paragraphs: [
-			"Last March, our Cofradía del Santo Sepulcro y Nuestra Señora de los Dolores joyfully celebrated the beginning of the 75th anniversary of Domingo Sánchez Mesa's carving of the Recumbent Christ. This marked the revival of Motril's Holy Week after the Spanish Civil War and the return of penitential processions.",
-			"To mark this important anniversary, our brotherhood is organizing three formation sessions on popular religiosity, art and history.",
-			"We therefore invite you to these talks, which connect the different facets of our brotherhood and of the other brotherhoods in our city. Together, we will explore our evangelizing role, the contribution of Holy Burial brotherhoods to art history and our place in Motril's historical and artistic context.",
+			"In March 2023, our Cofradía del Santo Sepulcro y Nuestra Señora de los Dolores joyfully celebrated the beginning of the 75th anniversary of Domingo Sánchez Mesa's carving of the Recumbent Christ. This marked the revival of Motril's Holy Week after the Spanish Civil War and the return of penitential processions.",
+			"To mark this important anniversary, our brotherhood organized three formation sessions on popular religiosity, art and history.",
+			"These talks connected the different facets of our brotherhood and of the other brotherhoods in our city. Together, we explored our evangelizing role, the contribution of Holy Burial brotherhoods to art history and our place in Motril's historical and artistic context.",
 		],
 		imageAlt: "Nuestro Padre Jesús en su Santo Sepulcro",
 	},
@@ -63,8 +63,8 @@ const englishConferencesTranslations = {
 				id: 1,
 				title: "Brotherhoods and confraternities: forming ourselves in evangelization",
 				description: [
-					"This talk will explore the Pastoral Letter on popular piety issued by the bishops of southern Spain in June 2023, which highlights the importance of popular religiosity in Christian life.",
-					"Our speaker will reflect on the importance of turning devotion to our sacred images into a school of Christian commitment and a seed of evangelization in today's society.",
+					"This talk explored the Pastoral Letter on popular piety issued by the bishops of southern Spain in June 2023, which highlights the importance of popular religiosity in Christian life.",
+					"Our speaker reflected on the importance of turning devotion to our sacred images into a school of Christian commitment and a seed of evangelization in today's society.",
 				],
 				date: "January 19, 2024",
 				time: "19:30",
@@ -77,7 +77,7 @@ const englishConferencesTranslations = {
 				title: "The Brotherhood of Charity of the Holy Sepulchre of Motril and its 1816 statutes",
 				description: [
 					"This lecture will reveal previously unpublished information about the foundation of our organization. It will present research documenting the existence of a Holy Burial organization at the beginning of the 19th century, including its 1816 statutes.",
-					"It will also examine the most important events in our brotherhood's history from that point onward.",
+					"It also examined the most important events in our brotherhood's history from that point onward.",
 				],
 				date: "February 2, 2024",
 				time: "19:30",
@@ -91,8 +91,8 @@ const englishConferencesTranslations = {
 				description: [
 					"Holy Burial brotherhoods are a cornerstone of Spanish religious life, as depictions of the Passion of Our Lord are among the most common forms of religious art.",
 					"This is because the ceremony of the Descent from the Cross lies at the origin of today's processional displays, recalling the earliest celebration of the Redeemer's Easter.",
-					"We will explore the artistic importance of depicting Christ's body resting on the cold stone of the Sepulchre as a high point of Spanish religious imagery, from Jacopo Florentino's striking sculptural group and Gregorio Fernández's majestic carvings to the modern works of Sánchez-Mesa and Prados López.",
-					"The speaker will also explain the symbols and signs connected to this iconography.",
+					"We explored the artistic importance of depicting Christ's body resting on the cold stone of the Sepulchre as a high point of Spanish religious imagery, from Jacopo Florentino's striking sculptural group and Gregorio Fernández's majestic carvings to the modern works of Sánchez-Mesa and Prados López.",
+					"The speaker also explained the symbols and signs connected to this iconography.",
 				],
 				date: "February 9, 2024",
 				time: "19:30",

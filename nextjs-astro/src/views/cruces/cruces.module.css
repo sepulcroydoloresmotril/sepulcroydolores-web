@@ -1,0 +1,18 @@
+@reference "../../app/globals.css";
+
+/* Misma capa que las utilidades de Tailwind: como en v3, decide la especificidad y luego el orden. */
+@layer utilities {
+.btnQty:not(._) {
+    @apply inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-current text-xl text-brand-accent hover:bg-brand-red hover:text-white dark:text-brand-accent dark:hover:bg-brand-red dark:hover:text-white;
+}
+
+.cruces:not(._) input:not(._)::-webkit-outer-spin-button,
+.cruces:not(._) input:not(._)::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+.cruces:not(._) input[type=number]:not(._) {
+    -moz-appearance: textfield;
+}
+
+}

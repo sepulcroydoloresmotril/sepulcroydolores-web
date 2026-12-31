@@ -1,7 +1,6 @@
 ---
 import ContentPage from "../../../../components/page/ContentPage.astro";
-import Figure from "../../../../components/page/Figure.astro";
-import ImageGallery from "../../../../components/page/ImageGallery.astro";
+import ProseFigure from "../../../../components/page/ProseFigure.astro";
 import ProseSection from "../../../../components/page/ProseSection.astro";
 import { getLocale, getTranslations, localizeHref, type Locale } from "../../../../lib/i18n";
 
@@ -22,19 +21,21 @@ const page = t.dolores;
 	heroImage="iglesiaMayorLinterna1930"
 	image="iglesiaMayorLinterna1930"
 >
-	<ProseSection id="capilla" title={page.capilla.title} paragraphs={page.capilla.paragraphs} />
-	<Figure image="dibujoCapillaDolores1929" locale={locale} class="max-w-3xl" />
-	<ProseSection id="interior" title={page.capilla.interior.title} paragraphs={page.capilla.interior.paragraphs} level={3} />
-	<ImageGallery images={["capillaDoloresInterior", "capillaDoloresLienzoMater"]} locale={locale} />
-	<Figure image="capillaDoloresReconstruccion" locale={locale} class="max-w-3xl" />
-	<ProseSection paragraphs={[page.capilla.fin]} />
-	<ImageGallery images={["iglesiaTrasExplosion1938", "crucero1938"]} locale={locale} />
+	<ProseFigure id="capilla" title={page.capilla.title} paragraphs={page.capilla.paragraphs} {locale}
+		figures={[{ image: "dibujoCapillaDolores1929", before: page.capilla.paragraphs.length }]} />
 
-	<ProseSection id="letran" title={page.letran.title} paragraphs={page.letran.paragraphs} />
-	<Figure image="revistaAlmeria1912" locale={locale} class="max-w-3xl" />
+	<ProseFigure id="interior" title={page.capilla.interior.title} paragraphs={[...page.capilla.interior.paragraphs, page.capilla.fin]} level={3} {locale}
+		figures={[
+			{ image: "capillaDoloresInterior", pair: "capillaDoloresLienzoMater", before: page.capilla.interior.paragraphs.length + 1 },
+			{ image: "capillaDoloresReconstruccion", column: true, before: page.capilla.interior.paragraphs.length + 1 },
+			{ image: "iglesiaTrasExplosion1938", pair: "crucero1938", before: page.capilla.interior.paragraphs.length + 1 },
+		]} />
+
+	<ProseFigure id="letran" title={page.letran.title} paragraphs={page.letran.paragraphs} {locale}
+		figures={[{ image: "revistaAlmeria1912", before: page.letran.paragraphs.length }]} />
 
 	<ProseSection>
 		<p><a href={localizeHref("/cofradia/historia/cardenal-belluga", locale)}>{page.historyLink}</a></p>
 	</ProseSection>
-	<p class="max-w-3xl font-lato text-sm leading-6 text-brand-black/70 dark:text-brand-pearl/60">{page.sources}</p>
+	<p class="page-sources max-w-3xl font-lato text-sm leading-6 text-brand-black/70 dark:text-brand-pearl/60">{page.sources}</p>
 </ContentPage>

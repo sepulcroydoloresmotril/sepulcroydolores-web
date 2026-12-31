@@ -1,0 +1,12 @@
+/* Misma capa que las utilidades de Tailwind: como en v3, decide la especificidad y luego el orden. */
+@layer utilities {
+.timelineDot:not(._) {
+	left: calc(-1.5rem - 0.375rem - 0.5px);
+}
+@media (min-width: 640px) {
+	.timelineDot:not(._) {
+		left: calc(-2rem - 0.375rem - 0.5px);
+	}
+}
+
+}

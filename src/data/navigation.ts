@@ -81,7 +81,6 @@ export const navTree: NavNode[] = [
 					{ key: "sedeParroquia", href: "/cofradia/sede-canonica/parroquia" },
 					{ key: "sedeAltarCapilla", href: "/cofradia/sede-canonica/altar-y-capilla" },
 					{ key: "sedeCapillaDolores", href: "/cofradia/sede-canonica/antigua-capilla-dolores" },
-					{ key: "sedeHorarios", href: "/cofradia/sede-canonica/horarios" },
 				],
 			},
 			{

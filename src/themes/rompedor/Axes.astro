@@ -1,0 +1,95 @@
+---
+/**
+ * "Siete ejes" (LXXV): bloque con una foto fija a la izquierda que cambia con el eje que se lee.
+ * Cada foto vive en su fila: en móvil va encima del texto; desde 900px se superponen en la columna izquierda
+ * y cada una sube sobre la anterior. Sin JavaScript queda la primera.
+ */
+import { Picture } from "astro:assets";
+import type { ImageMetadata } from "astro";
+import ImagePlaceholder from "../../components/page/ImagePlaceholder.astro";
+import { images, type ImageKey } from "../../data/images";
+import type { Locale } from "../../lib/i18n";
+
+interface Axis {
+	title: string;
+	/** Uno o varios párrafos. */
+	text: string | string[];
+	/** Línea pequeña sobre el título (p. ej. fecha, hora y ponente). */
+	kicker?: string;
+	/** Foto del registro de imágenes… */
+	photo?: ImageKey;
+	/** …o una imagen suelta con su texto alternativo. */
+	image?: { src: ImageMetadata; alt: string };
+	/** object-position de la foto recortada. */
+	focus?: string;
+	link?: { href: string; text: string };
+}
+
+interface Props {
+	locale: Locale;
+	title: string;
+	intro?: string;
+	items: Axis[];
+	/** Ancla del título (por defecto, la de los siete ejes del LXXV). */
+	id?: string;
+}
+
+const { locale, title, intro, items, id = "pilares" } = Astro.props;
+const axes = items.map((item) => ({
+	...item,
+	/* Sin foto: el escudo delineado sobre gris, como en las cabeceras y tarjetas sin imagen. */
+	src: item.image?.src ?? (item.photo ? images[item.photo].src : undefined),
+	alt: item.image?.alt ?? (item.photo ? images[item.photo].alt[locale] : ""),
+	paragraphs: [item.text].flat(),
+}));
+---
+
+<section class="r-panel r-axes" aria-labelledby={id} data-axes>
+	<h2 {id}>{title}</h2>
+	{intro && <p class="r-axes-intro">{intro}</p>}
+	<ol>
+		{axes.map(({ title, kicker, paragraphs, src, alt, focus, link }, index) => (
+			<li class:list={["r-axis", { "is-seen is-current": index === 0 }]} data-axis>
+				<div class="r-axis-photo">
+					{src ? (
+					<Picture
+							{src}
+							{alt}
+							formats={["avif", "webp"]}
+							widths={[480, 800, 1200]}
+							sizes="(min-width: 900px) 40vw, 100vw"
+							loading="lazy"
+							style={focus ? `object-position: ${focus}` : undefined}
+						/>
+					) : (
+						<ImagePlaceholder />
+					)}
+				</div>
+				<span class="r-axis-number" aria-hidden="true">{index + 1}</span>
+				<div class="r-axis-text">
+					{kicker && <p class="r-axis-kicker">{kicker}</p>}
+					<h3>{title}</h3>
+					{paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+					{link && <a class="r-axis-link" href={link.href}>{link.text}</a>}
+				</div>
+			</li>
+		))}
+	</ol>
+</section>
+
+<script>
+	import { onPage } from "../../scripts/onPage";
+
+	onPage("rompedor-axes", (signal) => {
+		const rows = [...document.querySelectorAll<HTMLElement>("[data-axis]")];
+		if (!rows.length) return;
+		// Un eje cuenta como leído cuando su fila pasa de la mitad de la pantalla; el último leído es el actual.
+		const observer = new IntersectionObserver((entries) => {
+			entries.forEach((entry) => entry.target.classList.toggle("is-seen", entry.isIntersecting || entry.target === rows[0]));
+			const current = rows.filter((row) => row.classList.contains("is-seen")).at(-1);
+			rows.forEach((row) => row.classList.toggle("is-current", row === current));
+		}, { rootMargin: "100000px 0px -50% 0px" });
+		rows.forEach((row) => observer.observe(row));
+		signal.addEventListener("abort", () => observer.disconnect());
+	});
+</script>

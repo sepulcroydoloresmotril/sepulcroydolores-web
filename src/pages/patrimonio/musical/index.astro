@@ -1,5 +1,6 @@
 ---
 import ContentPage from "../../../components/page/ContentPage.astro";
+import ProseFigure from "../../../components/page/ProseFigure.astro";
 import ProseSection from "../../../components/page/ProseSection.astro";
 import FactList from "../../../components/page/FactList.astro";
 import Figure from "../../../components/page/Figure.astro";
@@ -21,6 +22,8 @@ const cards = page.marches.map((m) => ({
 	summary: m.composer,
 	href: `#${m.slug}`,
 }));
+/* En /theme-r/ las fotos siguen las reglas de ProseFigure; el diseño actual no cambia. */
+const rompedor = Astro.locals.theme === "rompedor";
 ---
 
 <ContentPage
@@ -61,7 +64,13 @@ const cards = page.marches.map((m) => ({
 						<p><a href={m.mediaUrl} target="_blank" rel="noopener">{page.mediaLink} <span class="sr-only">{translations.common.newTab}</span></a></p>
 					)}
 				</ProseSection>
+				{rompedor ? (
+					score && <ProseFigure paragraphs={[]} {locale} photos={[score]} />
+				) : (
+				<>
 				{score && <Figure image={score} locale={locale} />}
+				</>
+				)}
 				{m.composerBio && <ProseSection title={page.aboutComposer} level={3} paragraphs={[m.composerBio]} />}
 			</div>
 		);

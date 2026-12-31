@@ -1,0 +1,379 @@
+---
+/** Formulario y vista previa del generador de publicaciones de Instagram (ver render.ts). */
+import { ACCESS_PATH, HOME_PATH } from "../../../lib/instagramAccess";
+import { FORMATS } from "./render";
+import { branding } from "../../../data/siteImages";
+---
+
+<div class="ig-studio">
+	<header class="ig-top">
+		<h1><span>Publicaciones</span> <span class="ig-hollow">Instagram</span></h1>
+		<nav class="ig-exit" aria-label="Salida">
+			<a class="ig-link" href={HOME_PATH}>Volver a la web</a>
+			<form method="post" action={ACCESS_PATH}>
+				<input type="hidden" name="accion" value="salir" />
+				<button type="submit" class="ig-link">Cerrar sesión</button>
+			</form>
+		</nav>
+	</header>
+
+	<form class="ig-form" id="ig-form" autocomplete="off">
+		<fieldset class="ig-styles">
+			<legend>Estilo</legend>
+			<label><input type="radio" name="style" value="sepulcro" checked /> <span>Sepulcro</span></label>
+			<label><input type="radio" name="style" value="dolores" /> <span>Dolores</span></label>
+			<label><input type="radio" name="style" value="caridad" /> <span>Caridad</span></label>
+		</fieldset>
+
+		<fieldset class="ig-styles ig-formats">
+			<legend>Formato</legend>
+			{FORMATS.map((format, index) => (
+				<label><input type="radio" name="format" value={format.id} checked={index === 0} /> <span>{format.label.split(" ").at(-1)}<small>{format.label.split(" ").slice(0, -1).join(" ")}</small></span></label>
+			))}
+		</fieldset>
+
+		<div class="ig-trial" id="ig-caridad" hidden>
+			<fieldset>
+				<legend>Rosa</legend>
+				<label><input type="radio" name="pink" value="empolvado" checked /> <i style="background:#E9A5B6"></i> Empolvado</label>
+				<label><input type="radio" name="pink" value="vivo" /> <i style="background:#EF97AE"></i> Vivo</label>
+				<label><input type="radio" name="pink" value="claro" /> <i style="background:#F3BCCA"></i> Claro</label>
+			</fieldset>
+			<fieldset>
+				<legend>Primera parte del titular</legend>
+				<label><input type="radio" name="firstColor" value="negro" checked /> <i style="background:#0E0E0E"></i> Negro</label>
+				<label><input type="radio" name="firstColor" value="rojo" /> <i style="background:#7A1420"></i> Rojo oscuro</label>
+				<label><input type="radio" name="firstColor" value="blanco" /> <i style="background:#FFFFFF"></i> Blanco</label>
+			</fieldset>
+		</div>
+
+		<div class="ig-field">
+			<label for="ig-photo">Foto</label>
+			<input id="ig-photo" type="file" accept="image/*" />
+		</div>
+		<div class="ig-frame" id="ig-frame">
+			<label>Zoom <input type="range" name="zoom" min="1" max="3" step="0.01" value="1" /></label>
+			<label>Horizontal <input type="range" name="x" min="0" max="1" step="0.005" value="0.5" /></label>
+			<label>Vertical <input type="range" name="y" min="0" max="1" step="0.005" value="0.5" /></label>
+			<label class="ig-check"><input type="checkbox" name="split" checked /> Partir la foto en dos láminas <small id="ig-split-note">(solo con fotos horizontales)</small></label>
+			<button type="button" class="ig-link" id="ig-center">Centrar</button>
+			<p class="ig-hint">También puedes arrastrar la foto en la vista previa.</p>
+		</div>
+
+		<div class="ig-field">
+			<label for="ig-first">Titular, primera parte (en color)</label>
+			<textarea id="ig-first" name="first" rows="2" placeholder="Santo"></textarea>
+		</div>
+		<div class="ig-field">
+			<label for="ig-second">Titular, segunda parte (rellena con la foto)</label>
+			<textarea id="ig-second" name="second" rows="2" placeholder="Entierro"></textarea>
+			<p class="ig-hint">Pulsa Intro para pasar a otra línea en cualquiera de las dos partes.</p>
+		</div>
+		<div class="ig-field">
+			<label for="ig-subtitle">Descripción <small>(opcional)</small></label>
+			<textarea id="ig-subtitle" name="subtitle" rows="3"></textarea>
+		</div>
+		<div class="ig-field">
+			<label for="ig-body">Cuerpo <small>(opcional: con texto, el carrusel pasa a tres láminas)</small></label>
+			<textarea id="ig-body" name="body" rows="9"></textarea>
+			<p class="ig-hint">Deja una línea en blanco entre párrafos.</p>
+		</div>
+		<div class="ig-field">
+			<label>Opacidad del fondo <output id="ig-veil-value">90 %</output>
+				<input type="range" name="veil" min="0.6" max="1" step="0.01" value="0.9" />
+			</label>
+		</div>
+
+		<ul class="ig-warnings" id="ig-warnings" aria-live="polite"></ul>
+
+		<div class="ig-actions">
+			<button type="button" class="ig-primary" id="ig-download">Descargar ZIP</button>
+			<button type="button" class="ig-link" id="ig-reset">Empezar de nuevo</button>
+		</div>
+	</form>
+
+	<section class="ig-preview" aria-label="Vista previa" data-logo={branding.contorno.src}>
+		<figure><canvas width="1080" height="1350" data-slide="0"></canvas><figcaption></figcaption></figure>
+		<figure><canvas width="1080" height="1350" data-slide="1"></canvas><figcaption></figcaption></figure>
+		<figure><canvas width="1080" height="1350" data-slide="2"></canvas><figcaption></figcaption></figure>
+		<figure><canvas width="1080" height="1350" data-slide="3"></canvas><figcaption></figcaption></figure>
+	</section>
+</div>
+
+<script>
+	import { formatById, isLandscape, photoArea, renderPost, slidesOf, type Frame, type Palette, type Photo, type Post, type SlideKind, type StyleName } from "./render";
+	import { makeZip } from "./zip";
+
+	const PINKS: Record<string, string> = { empolvado: "#E9A5B6", vivo: "#EF97AE", claro: "#F3BCCA" };
+	const CARIDAD_FIRST: Record<string, string> = { negro: "#0E0E0E", rojo: "#7A1420", blanco: "#FFFFFF" };
+	const PALETTES: Record<Exclude<StyleName, "caridad">, Palette> = {
+		// Rojo de marca sobre oscuro (3:1 como mínimo) y blanco perla, como el modo oscuro del theme.
+		sepulcro: { bg: "#0A0A0A", first: "#C22B30", outline: "#F2EFEA", ink: "#F2EFEA" },
+		dolores: { bg: "#FFFFFF", first: "#991B1E", outline: "#0E0E0E", ink: "#0E0E0E" },
+	};
+	const DRAFT_KEY = "ig-borrador";
+	const TEXT_FIELDS = ["first", "second", "subtitle", "body"] as const;
+	const RADIO_FIELDS = ["style", "format", "pink", "firstColor"] as const;
+	const CAPTIONS: Record<SlideKind, string> = { cover: "Titular", body: "Texto", photo: "Foto", left: "Foto, mitad izquierda", right: "Foto, mitad derecha" };
+	const RANGE_FIELDS = ["zoom", "x", "y", "veil"] as const;
+
+	const form = document.getElementById("ig-form") as HTMLFormElement;
+	const field = (name: string) => form.elements.namedItem(name) as HTMLInputElement | RadioNodeList;
+	const canvases = [...document.querySelectorAll<HTMLCanvasElement>(".ig-preview canvas")];
+	const scratch = document.createElement("canvas");
+	const splitBox = field("split") as HTMLInputElement;
+	const warningsList = document.getElementById("ig-warnings")!;
+	const download = document.getElementById("ig-download") as HTMLButtonElement;
+	const preview = document.querySelector<HTMLElement>(".ig-preview")!;
+	const logo = new Image();
+	logo.addEventListener("load", () => render());
+	logo.src = preview.dataset.logo ?? "";
+	let photo: Photo | undefined;
+
+	const value = (name: string) => (field(name) as HTMLInputElement).value;
+	const setValue = (name: string, next: string) => ((field(name) as HTMLInputElement).value = next);
+
+	function palette(style: StyleName): Palette {
+		if (style !== "caridad") return PALETTES[style];
+		return { bg: PINKS[value("pink")] ?? PINKS.empolvado, first: CARIDAD_FIRST[value("firstColor")] ?? CARIDAD_FIRST.negro, outline: "#0E0E0E", ink: "#0E0E0E" };
+	}
+
+	function frame(): Frame {
+		return { zoom: Number(value("zoom")), x: Number(value("x")), y: Number(value("y")) };
+	}
+
+	function currentPost(): Post {
+		const style = value("style") as StyleName;
+		return {
+			format: formatById(value("format")),
+			split: splitBox.checked,
+			logo,
+			first: value("first"),
+			second: value("second"),
+			subtitle: value("subtitle"),
+			body: value("body"),
+			palette: palette(style),
+			veil: Number(value("veil")),
+			photo,
+			frame: frame(),
+		};
+	}
+
+	let pending = 0;
+	function render() {
+		cancelAnimationFrame(pending);
+		pending = requestAnimationFrame(() => {
+			const post = currentPost();
+			const slides = slidesOf(post);
+			// Cambiar el tamaño borra el canvas: solo cuando cambia el formato.
+			for (const canvas of [...canvases, scratch]) {
+				if (canvas.width !== post.format.width) canvas.width = post.format.width;
+				if (canvas.height !== post.format.height) canvas.height = post.format.height;
+			}
+			const warnings = renderPost(post, canvases, scratch);
+			canvases.forEach((canvas, index) => {
+				const figure = canvas.parentElement!;
+				figure.hidden = index >= slides.length;
+				if (index < slides.length) figure.querySelector("figcaption")!.textContent = `${index + 1}/${slides.length} · ${CAPTIONS[slides[index]]}`;
+			});
+			preview.style.setProperty("--ratio", String(post.format.width / post.format.height));
+			splitBox.disabled = !isLandscape(photo);
+			document.getElementById("ig-split-note")!.hidden = isLandscape(photo);
+			warningsList.replaceChildren(
+				...warnings.map((warning) => Object.assign(document.createElement("li"), { textContent: `Lámina ${warning.slide}: ${warning.text}` })),
+			);
+			document.getElementById("ig-caridad")!.hidden = value("style") !== "caridad";
+			document.getElementById("ig-veil-value")!.textContent = `${Math.round(Number(value("veil")) * 100)} %`;
+			download.disabled = !photo || !(post.first.trim() || post.second.trim());
+			saveDraft();
+		});
+	}
+
+	function saveDraft() {
+		const draft: Record<string, string | boolean> = Object.fromEntries([...TEXT_FIELDS, ...RADIO_FIELDS, ...RANGE_FIELDS].map((name) => [name, value(name)]));
+		draft.split = splitBox.checked;
+		try {
+			localStorage.setItem(DRAFT_KEY, JSON.stringify(draft));
+		} catch {
+			/* Sin almacenamiento (navegación privada): el borrador no se guarda. */
+		}
+	}
+
+	function loadDraft() {
+		try {
+			const draft = JSON.parse(localStorage.getItem(DRAFT_KEY) ?? "{}") as Record<string, string | boolean>;
+			for (const [name, saved] of Object.entries(draft)) if (form.elements.namedItem(name) && typeof saved === "string") setValue(name, saved);
+			if (typeof draft.split === "boolean") splitBox.checked = draft.split;
+		} catch {
+			/* Borrador ilegible: se empieza en limpio. */
+		}
+	}
+
+	function center() {
+		setValue("zoom", "1");
+		setValue("x", "0.5");
+		setValue("y", "0.5");
+	}
+
+	document.getElementById("ig-photo")!.addEventListener("change", async (event) => {
+		const file = (event.target as HTMLInputElement).files?.[0];
+		if (!file) return;
+		try {
+			const bitmap = await createImageBitmap(file, { imageOrientation: "from-image" });
+			photo = { source: bitmap, width: bitmap.width, height: bitmap.height };
+			// Una foto horizontal se parte en dos láminas de entrada; se puede desmarcar.
+			splitBox.checked = isLandscape(photo);
+			center();
+		} catch {
+			photo = undefined;
+			alert("No se ha podido abrir la imagen. Prueba con un JPG o un PNG.");
+		}
+		render();
+	});
+
+	document.getElementById("ig-center")!.addEventListener("click", () => {
+		center();
+		render();
+	});
+
+	document.getElementById("ig-reset")!.addEventListener("click", () => {
+		if (!confirm("¿Borrar los textos y empezar de nuevo?")) return;
+		for (const name of TEXT_FIELDS) setValue(name, "");
+		render();
+	});
+
+	form.addEventListener("input", render);
+	form.addEventListener("submit", (event) => event.preventDefault());
+
+	// Encuadre arrastrando la foto en cualquier lámina.
+	canvases.forEach((canvas, index) => {
+		let last: { x: number; y: number } | undefined;
+		canvas.addEventListener("pointerdown", (event) => {
+			if (!photo) return;
+			last = { x: event.clientX, y: event.clientY };
+			canvas.setPointerCapture(event.pointerId);
+		});
+		canvas.addEventListener("pointermove", (event) => {
+			if (!last || !photo) return;
+			const post = currentPost();
+			const area = photoArea(post.format, slidesOf(post)[index] ?? "photo");
+			const ratio = post.format.width / canvas.clientWidth;
+			const scale = Math.max(area.width / photo.width, area.height / photo.height) * Number(value("zoom"));
+			const spareX = photo.width * scale - area.width;
+			const spareY = photo.height * scale - area.height;
+			const clamp = (n: number) => Math.min(1, Math.max(0, n));
+			if (spareX > 0) setValue("x", String(clamp(Number(value("x")) - ((event.clientX - last.x) * ratio) / spareX)));
+			if (spareY > 0) setValue("y", String(clamp(Number(value("y")) - ((event.clientY - last.y) * ratio) / spareY)));
+			last = { x: event.clientX, y: event.clientY };
+			render();
+		});
+		const stop = () => (last = undefined);
+		canvas.addEventListener("pointerup", stop);
+		canvas.addEventListener("pointercancel", stop);
+	});
+
+	const slug = (text: string) =>
+		text
+			.toLowerCase()
+			.normalize("NFD")
+			.replace(/[\u0300-\u036f]/g, "")
+			.replace(/[^a-z0-9]+/g, "-")
+			.replace(/^-|-$/g, "") || "publicacion";
+
+	download.addEventListener("click", async () => {
+		const post = currentPost();
+		const count = slidesOf(post).length;
+		renderPost(post, canvases, scratch);
+		const name = slug(`${post.first} ${post.second}`);
+		download.disabled = true;
+		try {
+			const blobs = await Promise.all(
+				canvases.slice(0, count).map((canvas) => new Promise<Blob>((resolve, reject) => canvas.toBlob((blob) => (blob ? resolve(blob) : reject()), "image/png"))),
+			);
+			const entries = await Promise.all(blobs.map(async (blob, index) => ({ name: `${name}-${index + 1}.png`, data: new Uint8Array(await blob.arrayBuffer()) })));
+			const url = URL.createObjectURL(makeZip(entries));
+			const link = Object.assign(document.createElement("a"), { href: url, download: `${name}.zip` });
+			link.click();
+			setTimeout(() => URL.revokeObjectURL(url), 10_000);
+		} catch {
+			alert("No se ha podido generar el ZIP.");
+		} finally {
+			download.disabled = false;
+		}
+	});
+
+	loadDraft();
+	// Sin las tipografías cargadas, el canvas dibujaría con la de reserva.
+	Promise.all([
+		document.fonts.load('900 100px "Big Shoulders Display"'),
+		document.fonts.load('400 40px "IBM Plex Sans"'),
+		document.fonts.load('500 40px "IBM Plex Sans"'),
+	]).finally(render);
+</script>
+
+<style>
+	.ig-studio { display: grid; grid-template-columns: minmax(18rem, 24rem) 1fr; grid-template-areas: "top top" "form preview"; gap: 2rem 2.5rem; padding: 1.5rem clamp(1.25rem, 2.25vw, 2.5rem) 3rem; }
+	.ig-top { grid-area: top; display: flex; align-items: end; justify-content: space-between; gap: 1rem; border-bottom: 4px solid var(--ig-ink); padding-bottom: 1rem; }
+	.ig-top h1 { margin: 0; font-family: var(--display); font-weight: 900; font-size: clamp(2.75rem, 6vw, 5rem); line-height: .85; text-transform: uppercase; color: var(--ig-red); }
+	.ig-exit { display: flex; align-items: baseline; gap: 1.25rem; white-space: nowrap; }
+	.ig-top { flex-wrap: wrap; }
+	.ig-exit form { margin: 0; }
+	.ig-top .ig-hollow { color: transparent; -webkit-text-stroke: 2px var(--ig-ink); }
+	.ig-form { grid-area: form; display: flex; flex-direction: column; gap: 1.25rem; }
+	.ig-preview { grid-area: preview; display: flex; gap: 1.25rem; align-items: start; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: .5rem; }
+	.ig-preview { --ratio: .8; }
+	/* En escritorio la vista previa acompaña al bajar por el formulario. */
+	@media (min-width: 901px) { .ig-preview { position: sticky; top: 1.5rem; align-self: start; } }
+	.ig-preview figure { margin: 0; flex: 1 1 0; min-width: min(13rem, 60vw); max-width: min(26rem, calc(78vh * var(--ratio))); scroll-snap-align: start; }
+	.ig-preview figure[hidden] { display: none; }
+	.ig-preview canvas { display: block; width: 100%; height: auto; background: var(--ig-line); cursor: grab; touch-action: none; box-shadow: 0 1px 0 var(--ig-line); }
+	.ig-preview canvas:active { cursor: grabbing; }
+	.ig-preview figcaption { margin-top: .5rem; font-family: var(--display); font-weight: 700; font-size: 1.125rem; letter-spacing: .05em; text-transform: uppercase; color: var(--ig-mute); }
+
+	fieldset { margin: 0; padding: 0; border: 0; }
+	legend, .ig-field > label, .ig-frame > label, .ig-field label { display: block; font-weight: 500; margin-bottom: .35rem; }
+	small { font-weight: 400; color: var(--ig-mute); }
+	.ig-styles { display: grid; grid-template-columns: repeat(3, 1fr); }
+	.ig-styles legend { grid-column: 1 / -1; }
+	.ig-styles label { position: relative; }
+	.ig-styles input { position: absolute; opacity: 0; }
+	.ig-styles span { display: block; padding: .6rem .25rem; border: 2px solid var(--ig-ink); margin-left: -2px; text-align: center; font-family: var(--display); font-weight: 900; font-size: 1.35rem; text-transform: uppercase; cursor: pointer; }
+	.ig-styles label:first-of-type span { margin-left: 0; }
+	.ig-styles input:checked + span { background: var(--ig-ink); color: var(--ig-bg); }
+	.ig-styles input:focus-visible + span { outline: 3px solid var(--ig-red); outline-offset: 2px; }
+	.ig-formats { grid-template-columns: repeat(4, 1fr); }
+	.ig-formats span { font-size: 1.25rem; line-height: 1; padding: .5rem .25rem .45rem; }
+	.ig-formats small { display: block; margin-top: .2rem; font-family: var(--text); font-size: .6875rem; font-weight: 500; letter-spacing: 0; text-transform: none; color: inherit; opacity: .75; }
+	.ig-check { display: flex !important; align-items: baseline; gap: .45rem; margin-top: .35rem !important; cursor: pointer; }
+	.ig-check:has(input:disabled) { color: var(--ig-mute); cursor: default; }
+
+	.ig-trial { display: grid; gap: 1rem; padding: 1rem; background: rgb(226 221 212); }
+	.ig-trial[hidden] { display: none; }
+	.ig-trial fieldset { display: flex; flex-wrap: wrap; gap: .5rem 1rem; }
+	.ig-trial legend { width: 100%; }
+	.ig-trial label { display: inline-flex; align-items: center; gap: .35rem; cursor: pointer; }
+	.ig-trial i { display: inline-block; width: 1.1rem; height: 1.1rem; border: 1px solid var(--ig-ink); }
+
+	input[type="text"], textarea, input[type="file"] { width: 100%; padding: .6rem .7rem; border: 2px solid var(--ig-ink); border-radius: 0; background: #fff; font: inherit; color: inherit; }
+	input[type="file"] { padding: .5rem; }
+	textarea { resize: vertical; }
+	input[type="range"] { width: 100%; accent-color: var(--ig-red); }
+	.ig-frame { display: grid; gap: .25rem; }
+	.ig-frame label { display: block; font-weight: 400; margin: 0; }
+	.ig-hint { margin: .25rem 0 0; font-size: .875rem; color: var(--ig-mute); }
+	output { font-weight: 400; color: var(--ig-mute); }
+
+	.ig-warnings { margin: 0; padding: 0; list-style: none; display: grid; gap: .35rem; }
+	.ig-warnings:empty { display: none; }
+	.ig-warnings li { padding: .5rem .75rem; border-left: 4px solid var(--ig-red); background: #fff; color: var(--ig-red); font-weight: 500; font-size: .9375rem; }
+
+	.ig-actions { display: flex; align-items: center; gap: 1.25rem; flex-wrap: wrap; }
+	.ig-primary { padding: .85rem 1.5rem; border: 0; border-radius: 0; background: var(--ig-red); color: #fff; font-family: var(--display); font-weight: 900; font-size: 1.5rem; letter-spacing: .04em; text-transform: uppercase; cursor: pointer; }
+	.ig-primary:disabled { opacity: .4; cursor: not-allowed; }
+	.ig-link { padding: 0; border: 0; background: none; font: inherit; font-weight: 500; color: var(--ig-ink); text-decoration: underline; text-underline-offset: .2em; cursor: pointer; }
+
+	@media (max-width: 900px) {
+		.ig-studio { grid-template-columns: 1fr; grid-template-areas: "top" "preview" "form"; }
+		.ig-preview figure { flex: 0 0 62vw; min-width: 0; }
+	}
+</style>

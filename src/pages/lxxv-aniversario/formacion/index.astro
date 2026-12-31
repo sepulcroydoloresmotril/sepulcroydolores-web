@@ -1,5 +1,7 @@
 ---
+import RompedorAxes from "../../../themes/rompedor/Axes.astro";
 import ContentPage from "../../../components/page/ContentPage.astro";
+import ProseFigure from "../../../components/page/ProseFigure.astro";
 import Pending from "../../../components/page/Pending.astro";
 import Callout from "../../../components/page/Callout.astro";
 import Figure from "../../../components/page/Figure.astro";
@@ -10,6 +12,8 @@ const translations = getTranslations(locale);
 const t = translations.lxxv.formacion;
 const h = "font-garamond font-semibold text-brand-black dark:text-brand-pearl !normal-case !text-2xl !leading-tight";
 const label = "font-lato text-xs font-bold uppercase tracking-[0.18em] text-brand-gold";
+/* En /theme-r/ las fotos siguen las reglas de ProseFigure; el diseño actual no cambia. */
+const rompedor = Astro.locals.theme === "rompedor";
 ---
 
 <ContentPage
@@ -25,6 +29,14 @@ const label = "font-lato text-xs font-bold uppercase tracking-[0.18em] text-bran
 	image="dolorosaIllanesPrimeraSalida1952"
 >
 	<Callout variant="note">{translations.lxxv.common.programNote} {t.note}</Callout>
+	{rompedor ? (
+		<RompedorAxes id="charlas" {locale} title={t.title}
+			items={t.talks.map((talk) => ({
+				title: talk.title,
+				kicker: `${talk.reading} · ${t.labels.date}: ${translations.common.pending}`,
+				text: [talk.text, `${t.labels.speaker}: ${talk.speaker}`, `${t.labels.media}: ${talk.media}`],
+			}))} />
+	) : (
 	<ol class="list-none space-y-6 p-0">
 		{
 			t.talks.map((talk, i) => (
@@ -50,6 +62,13 @@ const label = "font-lato text-xs font-bold uppercase tracking-[0.18em] text-bran
 			))
 		}
 	</ol>
+	)}
 	<Pending locale={locale} missing={t.pendingMissing} />
+	{rompedor ? (
+		<ProseFigure paragraphs={[]} {locale} photos={["capillaDoloresLienzoMater"]} />
+	) : (
+	<>
 	<Figure image="capillaDoloresLienzoMater" locale={locale} />
+	</>
+	)}
 </ContentPage>

@@ -1,5 +1,6 @@
 ---
 import ContentPage from "../../../components/page/ContentPage.astro";
+import ProseFigure from "../../../components/page/ProseFigure.astro";
 import ProseSection from "../../../components/page/ProseSection.astro";
 import ImageGallery from "../../../components/page/ImageGallery.astro";
 import { getLocale, getTranslations, localizedPath, type Locale } from "../../../lib/i18n";
@@ -8,6 +9,8 @@ import { isLxxvVisible } from "../../../lib/lxxv";
 const locale: Locale = Astro.props.locale ?? getLocale(Astro.url.pathname);
 const t = getTranslations(locale).cultos;
 const page = t.tercerDomingo;
+/* En /theme-r/ las fotos siguen las reglas de ProseFigure; el diseño actual no cambia. */
+const rompedor = Astro.locals.theme === "rompedor";
 ---
 
 <ContentPage
@@ -22,6 +25,15 @@ const page = t.tercerDomingo;
 	heroImage="cultosMensuales"
 	image="cultosMensuales"
 >
+	{rompedor ? (
+		page.sections.map((section) => (
+			<ProseFigure id={section.id} title={section.title} paragraphs={section.paragraphs} {locale}
+				photos={section.id === "hora-santa-joven" ? ["horaSantaRetablo", "horaSantaCuaresma", "horaSantaVelas", "horaSantaCustodia", "claustral2026Altar", "claustral2026Custodia", "claustral2026Jovenes"] : []}>
+				{section.id === "hora-santa-joven" && <p slot="after-text"><a href={localizedPath("/cofradia/grupo-joven", locale)}>{page.groupLink} →</a></p>}
+			</ProseFigure>
+		))
+	) : (
+	<>
 	{page.sections.map((section) => (
 		<>
 		<ProseSection id={section.id} title={section.title} paragraphs={section.paragraphs}>
@@ -35,5 +47,7 @@ const page = t.tercerDomingo;
 		)}
 		</>
 	))}
+	</>
+	)}
 	{isLxxvVisible() && <ProseSection id="corona-dolorosa" title={page.lxxvCorona.title} paragraphs={page.lxxvCorona.paragraphs} />}
 </ContentPage>

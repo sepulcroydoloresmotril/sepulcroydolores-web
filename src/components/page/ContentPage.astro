@@ -7,8 +7,12 @@ import SectionNav from "./SectionNav.astro";
 import { images, type ImageKey } from "../../data/images";
 import { getBreadcrumbs, getSectionNav, type NavLink } from "../../data/navigation";
 import { isImageVisible } from "../../lib/images";
-import type { Locale } from "../../lib/i18n";
+import { getTranslations, type Locale } from "../../lib/i18n";
 import { sharedTransition } from "../../lib/viewTransitions";
+import RompedorHero from "../../themes/rompedor/PageHero.astro";
+import { markLongHeadings } from "../../themes/rompedor/title";
+import { toneChapters } from "../../themes/rompedor/chapters";
+import RompedorSiblings from "../../themes/rompedor/Siblings.astro";
 
 interface Props {
 	/** Título visible (h1). */
@@ -107,13 +111,26 @@ if (sectionNav === undefined && sideNav.length === 0) {
 	sideItems = toc;
 }
 const hasSide = keepSide || sideItems.length > 0;
+const isRompedor = Astro.locals.theme === "rompedor";
+// Theme Rompedor: sin columna lateral. Los apartados de la página van en una tira bajo la cabecera y las
+// páginas hermanas, al final, salvo que la página ya las liste o no pertenezca a ninguna sección.
+const flatItems = sideItems.flatMap((item) => item.children?.length ? item.children.map((child) => ({ ...child, label: `${child.label} ${item.label}` })) : [item]);
+const anchors = isRompedor && (sectionNav?.length || keepSide) ? flatItems.filter((item) => item.href.startsWith("#")) : [];
+const chapters = isRompedor ? toneChapters(markLongHeadings(body)) : undefined;
+const siblings = isRompedor && crumbs.length > 2 && !body.includes("data-expand-list")
+	? getSectionNav(path, locale).filter((item) => !item.current && crumbs.every((crumb) => crumb.href !== item.href))
+	: [];
 ---
 
 <Layout title={metaTitle ?? title} description={description} keywords={keywords} path={path} image={ogImage} locale={locale} header footer>
 	<Fragment slot="head">
-		{heroVariants.map(({ asset, media }) => <link rel="preload" as="image" href={asset.src} media={media} fetchpriority="high" />)}
+		{!isRompedor && heroVariants.map(({ asset, media }) => <link rel="preload" as="image" href={asset.src} media={media} fetchpriority="high" />)}
 	</Fragment>
 	<main id="contenido">
+		{isRompedor ? (
+			<RompedorHero {title} {lead} {crumbs} {locale} {path} photo={heroImage === "escudoCofradia" ? undefined : hero} position={heroPosition}
+				meta={eyebrow && /\d|·/.test(eyebrow) ? eyebrow : undefined} />
+		) : (
 		<header class="hero with-image surface-dark relative bg-brand-black text-brand-pearl">
 			<div class="hero-text mx-auto w-full max-w-site-x px-6 pb-10 pt-28 sm:px-10 lg:px-12 lg:pb-14">
 				<Breadcrumbs items={crumbs} {locale} onDark class="mb-8" />
@@ -143,7 +160,21 @@ const hasSide = keepSide || sideItems.length > 0;
 				</div>
 			)}
 		</header>
+		)}
 
+		{isRompedor ? (
+			<>
+				{anchors.length > 3 && (
+					<aside class="r-strip">
+						<nav aria-label={getTranslations(locale).nav.sectionNav}>
+							<ul>{anchors.map((item) => <li><a class="r-strip-link" href={item.href} aria-current={item.current ? "page" : undefined}>{item.label}</a></li>)}</ul>
+						</nav>
+					</aside>
+				)}
+				<div class="page-surface"><div class="page-body" set:html={chapters?.html} /></div>
+				{siblings.length > 0 && <RompedorSiblings items={siblings} locale={locale} alt={chapters?.nextIsAlt} />}
+			</>
+		) : (
 		<div class="page-surface">
 		<div class:list={["mx-auto w-full max-w-site-x px-6 py-12 sm:px-10 sm:py-16 lg:px-12", { "lg:grid lg:grid-cols-[15rem_minmax(0,1fr)] lg:gap-12": hasSide }]}>
 			{
@@ -156,6 +187,7 @@ const hasSide = keepSide || sideItems.length > 0;
 			<div class="page-body min-w-0 space-y-14" set:html={body} />
 		</div>
 		</div>
+		)}
 	</main>
 </Layout>
 

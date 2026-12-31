@@ -82,6 +82,8 @@ export default defineConfig({
   env: {
     schema: {
       SHOW_LXXV_ANIVERSARIO: envField.boolean({ context: "server", access: "public", default: false }),
+      // Contraseña del generador de publicaciones de Instagram (/theme-r/instagram). Solo servidor.
+      INSTAGRAM_PASSWORD: envField.string({ context: "server", access: "secret", optional: true }),
     },
   },
   output: "server",

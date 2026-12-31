@@ -33,7 +33,7 @@ const translations = {
 		text: "La sede canónica de la cofradía es la Iglesia Mayor de la Encarnación, en el centro de Motril.",
 		iframeTitle: "Mapa de OpenStreetMap con el centro de Motril, donde se encuentra la Iglesia Mayor de la Encarnación",
 		open: "Buscar la Iglesia Mayor en OpenStreetMap",
-		attribution: "Mapa: contributors de OpenStreetMap",
+		attribution: "Mapa: OpenStreetMap",
 	},
 };
 

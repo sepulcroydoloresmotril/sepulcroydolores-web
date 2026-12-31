@@ -7,6 +7,7 @@ import IconEmail from "./icons/IconEmail.astro";
 import { ctaPaths, legalPaths } from "../data/navigation";
 import { filterLxxv } from "../lib/lxxv";
 import { getLocale, getTranslations, localizedPath, type Locale } from "../lib/i18n";
+import RompedorFooter from "../themes/rompedor/Footer.astro";
 
 const {
 	PUBLIC_FACEBOOK_URL,
@@ -53,6 +54,7 @@ const caption = "font-garamond text-xl leading-tight text-brand-pearl";
 const listClass = "mt-5 space-y-3 font-lato text-sm text-brand-pearl/75";
 ---
 
+{Astro.locals.theme === "rompedor" ? <RompedorFooter {...{ locale, translations, homeHref, email, socialGroups, quickLinks, legalLinks }} /> : (
 <footer class="surface-dark border-t border-white/10 bg-brand-black text-brand-pearl">
 	<div class="mx-auto w-full max-w-7xl px-6 pb-8 pt-14 lg:px-8 lg:pt-20">
 		<div class="grid grid-cols-1 gap-12 sm:grid-cols-2 lg:grid-cols-[1.35fr_1.15fr_max-content_1fr_0.8fr] lg:gap-10">
@@ -133,8 +135,9 @@ const listClass = "mt-5 space-y-3 font-lato text-sm text-brand-pearl/75";
 		</div>
 
 		<div class="mt-14 flex flex-col gap-2 border-t border-white/10 pt-6 font-lato text-[0.65rem] uppercase tracking-[0.14em] text-brand-pearl/60 sm:flex-row sm:items-center sm:justify-between">
-			<span>© {currentYear} {translations.brand.full}</span>
+			<span>{`© ${currentYear} ${translations.brand.full}`}</span>
 			<span>Motril · Granada</span>
 		</div>
 	</div>
 </footer>
+)}

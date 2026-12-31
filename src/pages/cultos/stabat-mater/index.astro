@@ -1,5 +1,6 @@
 ---
 import ContentPage from "../../../components/page/ContentPage.astro";
+import ProseFigure from "../../../components/page/ProseFigure.astro";
 import ProseSection from "../../../components/page/ProseSection.astro";
 import ImageGallery from "../../../components/page/ImageGallery.astro";
 import Figure from "../../../components/page/Figure.astro";
@@ -12,6 +13,8 @@ const t = getTranslations(locale).cultos;
 const page = t.stabatMater;
 
 const translationLabel = locale === "en" ? "English translation" : "Traducción al español";
+/* En /theme-r/ las fotos siguen las reglas de ProseFigure; el diseño actual no cambia. */
+const rompedor = Astro.locals.theme === "rompedor";
 ---
 
 <ContentPage
@@ -28,12 +31,21 @@ const translationLabel = locale === "en" ? "English translation" : "Traducción 
 >
 	<ProseSection id="origen" title={page.origin.title} paragraphs={page.origin.paragraphs} />
 	<ProseSection id="recuperacion" title={page.recovery.title} paragraphs={page.recovery.paragraphs} />
+	{rompedor ? (
+		<>
+			<ProseFigure id="acto" title={page.act.title} paragraphs={page.act.paragraphs} {locale} photos={["stabat2026Nave", "stabat2026Andas", "stabat2026Odysee", "stabat2026Cartel"]} />
+			<ProseFigure id="ayuntamiento" title={page.collaboration.title} paragraphs={page.collaboration.paragraphs} {locale} photos={["stabat2018Concierto"]} />
+		</>
+	) : (
+	<>
 	<ProseSection id="acto" title={page.act.title} paragraphs={page.act.paragraphs} />
 	<ImageGallery images={["stabat2026Nave", "stabat2026Andas", "stabat2026Odysee", "stabat2026Cartel"]} locale={locale} />
 	<ProseSection id="ayuntamiento" title={page.collaboration.title} paragraphs={page.collaboration.paragraphs} />
 	<Figure image="stabat2018Concierto" locale={locale} class="max-w-3xl" />
+	</>
+	)}
 	<ProseSection id="texto" title={page.text.title} paragraphs={page.text.paragraphs} />
-	<section aria-label={page.text.title} class="max-w-4xl">
+	<section aria-label={page.text.title} class="stabat-text max-w-4xl">
 		<div class="hidden grid-cols-2 gap-10 border-b border-line pb-3 font-lato text-xs font-bold uppercase tracking-[0.2em] text-brand-accent sm:grid">
 			<p>Latín</p>
 			<p>{translationLabel}</p>

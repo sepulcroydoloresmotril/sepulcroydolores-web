@@ -1,7 +1,10 @@
 ---
 import { Image } from "astro:assets";
 import { conferencePhotos, speakerPhotos, institutionLogos } from "../../../../../../data/siteImages";
+import RompedorExpandList from "../../../../../../themes/rompedor/ExpandList.astro";
+import RompedorAxes from "../../../../../../themes/rompedor/Axes.astro";
 import ContentPage from "../../../../../../components/page/ContentPage.astro";
+import ProseFigure from "../../../../../../components/page/ProseFigure.astro";
 import ProseSection from "../../../../../../components/page/ProseSection.astro";
 import ImageGallery from "../../../../../../components/page/ImageGallery.astro";
 import FactList from "../../../../../../components/page/FactList.astro";
@@ -14,6 +17,8 @@ const mapsUrl = "https://www.google.com/maps/search/?api=1&query=Centro+de+Arte+
 const h2 = "font-garamond font-semibold text-brand-black dark:text-brand-pearl !normal-case !text-3xl sm:!text-4xl !leading-tight";
 const h3 = "font-garamond font-semibold text-brand-black dark:text-brand-pearl !normal-case !text-2xl !leading-tight";
 const body = "font-lato text-base leading-8 text-brand-black/80 dark:text-brand-pearl/80";
+/* En /theme-r/ las fotos siguen las reglas de ProseFigure; el diseño actual no cambia. */
+const rompedor = Astro.locals.theme === "rompedor";
 ---
 
 <ContentPage
@@ -24,13 +29,29 @@ const body = "font-lato text-base leading-8 text-brand-black/80 dark:text-brand-
 	path="/cofradia/historia/aniversarios/lxxv-cristo-yacente/conferencias-2024"
 	locale={locale}
 	eyebrow={t.hero.eyebrow}
-	heroImage="primeraSalidaYacente1948"
+	heroImage="yacenteFotografiaAntigua"
+	heroPosition="2% center"
 	image="/img/social/og-image-conferencias.jpg"
 >
+	{rompedor ? (
+		<ProseFigure id="motivacion" title={t.background.title} paragraphs={t.background.paragraphs} {locale} photos={["charla2024a", "charla2024b"]} />
+	) : (
+	<>
 	<ProseSection id="motivacion" title={t.background.title} paragraphs={t.background.paragraphs} />
 
 	<ImageGallery images={["charla2024a", "charla2024b"]} locale={locale} />
+	</>
+	)}
 
+	{rompedor ? (
+		<RompedorAxes id="ponencias-title" {locale} title={t.lectures.title}
+			items={t.lectures.items.map((lecture) => ({
+				title: lecture.title,
+				text: lecture.description,
+				kicker: `${lecture.date} · ${lecture.time} · ${lecture.speaker}`,
+				image: { src: conferencePhotos[lecture.image.name], alt: lecture.image.alt },
+			}))} />
+	) : (
 	<section aria-labelledby="ponencias-title" class="max-w-4xl space-y-8">
 		<h2 id="ponencias-title" class={h2}>{t.lectures.title}</h2>
 		<ol class="space-y-10">
@@ -52,7 +73,21 @@ const body = "font-lato text-base leading-8 text-brand-black/80 dark:text-brand-
 			))}
 		</ol>
 	</section>
+	)}
 
+	{rompedor ? (
+		<section aria-labelledby="ponentes-title">
+			<h2 id="ponentes-title" class={h2}>{t.speakers.title}</h2>
+			<RompedorExpandList id="ponentes" {locale} class="r-list--people"
+				items={t.speakers.items.map((speaker) => ({
+					title: speaker.name,
+					kicker: speaker.title,
+					text: speaker.description,
+					photo: { src: speakerPhotos[speaker.img], alt: { es: speaker.alt, en: speaker.alt }, caption: { es: "", en: "" }, credit: "" },
+					position: "center top",
+				}))} />
+		</section>
+	) : (
 	<section aria-labelledby="ponentes-title" class="max-w-5xl space-y-6">
 		<h2 id="ponentes-title" class={h2}>{t.speakers.title}</h2>
 		<p class={body}>{t.speakers.description}</p>
@@ -74,6 +109,7 @@ const body = "font-lato text-base leading-8 text-brand-black/80 dark:text-brand-
 			))}
 		</ul>
 	</section>
+	)}
 
 	<section aria-labelledby="lugar-title" class="max-w-3xl space-y-6">
 		<h2 id="lugar-title" class={h2}>{t.location.title}</h2>

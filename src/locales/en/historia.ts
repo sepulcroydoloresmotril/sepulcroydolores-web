@@ -15,8 +15,8 @@ const translations = {
 			paragraphs: [
 				"Motril was taken by the Christian armies in 1489. In its Iglesia Mayor de la Encarnación the Burial of Christ was celebrated on the afternoon of Good Friday, a procession organised by the civil and ecclesiastical councils, which gave it an official character. The oldest testimony that proves it dates from 1650. That official character remains today: the Santo Entierro (Holy Burial procession) is the city's official procession.",
 				"In the 17th century the Servite devotion to the Sorrows of Mary reached Motril. Diego Escolano, Archbishop of Granada, founded congregations of Servite tertiaries between 1668 and 1671, and his Exordio of 1671 names the one in Motril. In the same city, in 1662, Luis Antonio Belluga y Moncada was born; he became Bishop of Cartagena and a cardinal in 1719. In the Iglesia Mayor Belluga built the Royal Chapel of Nuestra Señora de los Dolores (Our Lady of Sorrows, 1733-1737), joined it to the Lateran basilica in 1740 and founded the singing of the Stabat Mater.",
-				"In the 18th century the Confraternity of the Seven Sorrows was founded in the chapel (1740), and in 1816 the statutes of the Brotherhood of Charity of the Santo Sepulcro were drawn up. During the 19th century Holy Week declined, with the street plays of the \"Judea\" and the bans, and in 1930 the last of them were banned. All this makes up the heritage of the present brotherhood.",
-				"The present brotherhood was constituted in 1931 to give new life to the Santo Entierro. It processed in 1932 and was canonically erected in February 1935 by Archbishop Agustín Parrado. The Civil War interrupted its life: in 1936 it lost its sacred images, altarpieces and chapels, and on 21 January 1938 the explosion of munitions stored in the crypt destroyed the Royal Chapel of the Dolores.",
+				"In the 18th century the Confraternity of the Seven Sorrows was founded in the chapel (1740), and in 1816 the statutes of the Brotherhood of Charity of the Santo Sepulcro were drawn up. Motril's Holy Week declined from the late 18th century, and further after Ferdinand VII's measures against confraternities in 1820. In the mid-19th century it revived with street plays of the Passion, among them the \"Judea\", which were suspended in 1907 and 1911 and banned in 1930. All this makes up the heritage of the present brotherhood.",
+				"The present brotherhood was constituted in 1931 to give new life to the Santo Entierro. It processed in 1931 and was canonically erected in February 1935 by Archbishop Agustín Parrado. The Civil War interrupted its life: in 1936 it lost its sacred images, altarpieces and chapels, and on 21 January 1938 the explosion of munitions stored in the crypt destroyed the Royal Chapel of the Dolores.",
 				"On 30 June 1947 a group of former founders and young members reorganised the brotherhood. In 1948 the new Cristo Yacente (Recumbent Christ) went out, the work of the Granada sculptor Domingo Sánchez Mesa. In 1951 the Sevillian Antonio Illanes carved Nuestra Señora de los Dolores, who was blessed on 1 April 1952 and processed for the first time, under a canopy, on Good Friday, 11 April 1952.",
 				"Since then the brotherhood has consolidated its heritage, overcome the crisis of 1974 thanks to the drive of its young members, and renewed its floats and furnishings. It blessed the chapel of the Santo Sepulcro in 2005, has been the Sacramental Brotherhood of the Iglesia Mayor since 2007, and that same year King Juan Carlos accepted to be Honorary Hermano Mayor. Since 2004 it has revived, every Friday of Sorrows, the singing of the Stabat Mater founded by Belluga.",
 			],
@@ -68,7 +68,7 @@ const translations = {
 			quoteCite: "Tomás de Aquino y Mercado, 1650",
 			after: [
 				"According to the chronicler Domingo López Fernández, the afternoon procession left the Encarnación with the image of the Dolorosa and climbed to the sanctuary of the town's patroness on the hill. There the Mother met her Son at his tomb, and bonfires were lit. The procession then returned to the Iglesia Mayor with the body of Christ, accompanied by the clergy, the authorities, the religious orders, the confraternities and the people.",
-				"In the eighteenth century the town council helped to pay for the procession. In 1753 the organisers asked to spend the six hundred reales granted by the council on a new sepulchre for the Cristo Yacente, because the float of the urn was badly deteriorated. Already then Motril had its Recumbent Christ in a processional urn.",
+				"In the eighteenth century the town council helped to pay for the procession. On 14 April 1753 it granted six hundred reales for the Santo Entierro. That year the vicar of the Encarnación had suspended the processions, and the organisers asked to spend the money on a new sepulchre for the Cristo Yacente, because the float of the urn was badly deteriorated. Already then Motril had its Recumbent Christ in a processional urn.",
 			],
 		},
 		servitas: {
@@ -139,12 +139,13 @@ const translations = {
 		lead: "A cardinal from Motril in Rome who left his town a chapel, a set of foundations and a hymn still sung every Friday of Sorrows.",
 		vida: {
 			title: "Life of Luis Antonio Belluga y Moncada (1662-1743)",
+			link: "His death, funeral and burial",
 			paragraphs: [
 				"Luis Antonio Belluga y Moncada was born in Motril in 1662. He grew up in the care of his uncle, Luis Antonio de Belluga Mortara, a beneficed priest of the Iglesia Mayor de la Encarnación, and received his first schooling at the college of the Minim friars of the convent of La Victoria, today the college of San Agustín.",
 				"In 1676, aged fourteen, he received minor orders as a brother of the Oratory of Saint Philip Neri in Granada, whose community venerated as its titular image the Virgin of Sorrows carved by José de Mora in 1671, today Nuestra Señora de la Soledad del Calvario. From that image sprang his great devotion to the Sorrows of Mary. He then studied at the Colegio Mayor de San Bartolomé y Santiago in Granada (1678-1685) and took his doctorate in Theology in Seville in 1686, at the age of twenty-three.",
 				"In 1687 he won by competitive examination the post of canon preacher in Zamora, and in 1689 that of canon lector in Córdoba, where in 1696 he founded the congregation of the Oratory of Saint Philip Neri. In 1705 Philip V proposed him for the bishopric of Cartagena, and he was consecrated bishop in Córdoba on 19 April that year. During the War of the Spanish Succession he led the defence of the kingdom of Murcia for Philip V, who appointed him viceroy and captain general in 1707.",
 				"From 1715 he promoted the pious foundations that drained the marshlands of the Vega Baja del Segura and gave rise to three towns named after his devotions: Nuestra Señora de los Dolores, San Fulgencio and San Felipe Neri. On 29 November 1719 Pope Clement XI created him cardinal. In December 1723 he resigned his bishopric and in 1724 settled permanently in Rome.",
-				"From Rome he promoted the Chapel of the Dolores in Motril and the raising of the Iglesia Mayor to a collegiate church, granted by a bull of Benedict XIV of 21 November 1742. He died in Rome on 22 February 1743, aged eighty, with a reputation for holiness. His funeral was held in Santa Maria in Vallicella, the Chiesa Nuova, home of the Oratory, in the presence of Pope Benedict XIV and the College of Cardinals, and he is buried there.",
+				"From Rome he promoted the Chapel of the Dolores in Motril and the raising of the Iglesia Mayor to a collegiate church, granted by a bull of Benedict XIV of 21 November 1742. He died in Rome on 22 February 1743, aged eighty.",
 			],
 		},
 		escudo: {
@@ -152,7 +153,7 @@ const translations = {
 			paragraphs: [
 				"According to Jacinto Zelada, his agent in Rome, when Belluga was consecrated bishop he gave up the arms of his family and took as his coat of arms the cross of Our Lord Jesus Christ and the seven sorrows of Mary Most Holy.",
 				"Francisco Domingo Larrosa describes it from an engraving of around 1743: a purple field, a green Latin cross with four silver rays and a red heart pierced by seven swords, four on one side and three on the other. In Motril, according to the building contract, his arms stood over the entrance arch of the Chapel of the Dolores. Since 2012 a reproduction of his coat of arms has been part of the jewels of Nuestra Señora de los Dolores.",
-				"Belluga died in Rome in 1743 and, as he had arranged in his will, rests beside the sons of Saint Philip Neri, whose congregation he had promoted. Pope Benedict XIV dedicated to him a tombstone in coloured marbles on which the arms appear under the cardinal's hat: the cross with its rays and the heart of the Sorrows. The inscription remembers him as protector of Spain before the Holy See and founder, at his own expense, of colleges, schools, charitable houses and seminaries.",
+				"The arms also appear on the tombstone in coloured marbles that Pope Benedict XIV dedicated to him at his burial place in Rome, under the cardinal's hat: the cross with its rays and the heart of the Sorrows.",
 			],
 		},
 		capilla: {
@@ -213,19 +214,19 @@ const translations = {
 		fundacion: {
 			title: "The foundation of 1931",
 			paragraphs: [
-				"In 1931, with Motril's Holy Week weakened and the Judea newly banned, a group of brothers decided to found the Cofradía del Santo Sepulcro. According to their letter of 2006, they wanted to perpetuate and canonically formalise the celebration of the Santo Entierro and asked the archbishop for a brotherhood that would give worship to the recumbent body of Christ and to the image of his Sorrowful Mother.",
-				"The local press allows us to follow the first steps. On 21 February 1931 El Faro announced that a group of people from Motril, lovers of tradition and art, had emerged and were working to set up the brotherhood, which already had sceptres, handbells, banners, tunics and candles. On 25 February it appealed for donations, with Manuel Pérez Reyna as president.",
-				"The organising committee was chaired by Manuel Pérez Reyna, with José Arroyo as vice-secretary. On 25 February El Faro invited institutions and individuals to contribute donations, which could be handed to the president on calle Martínez Campos, to the vice-secretary on placeta Díaz Moreu, or at the newspaper's office. On 21 March it reported that the organisation was complete and announced a \"sumptuous procession\" for Good Friday.",
+				"In 1931, with Motril's Holy Week weakened and the Judea newly banned, a group of brothers decided to found the Cofradía del Santo Sepulcro. Those Motril brothers wanted to perpetuate and canonically formalise the celebration of the Santo Entierro and asked the archbishop for a brotherhood that would give worship to the recumbent body of Christ and to the image of his Sorrowful Mother.",
+				"The local press allows us to follow the first steps. On 21 February 1931 El Faro announced that a group of people from Motril, lovers of tradition and art, had emerged and were working to set up the brotherhood, which already had sceptres, handbells, banners, tunics and candles.",
+				"The organising committee was chaired by Manuel Pérez Reina, with José Arroyo as vice-secretary. On 25 February El Faro appealed to institutions and individuals to contribute donations, which could be handed to the president on calle Martínez Campos, to the vice-secretary on placeta Díaz Moreu, or at the newspaper's office. On 21 March it reported that the organisation was complete and announced a \"sumptuous procession\" for Good Friday.",
 				"The new brotherhood sought to give Holy Week back an orderly, artistic and devotional character, and took as its model the order of the great brotherhoods of Seville, Granada and Málaga. Its example encouraged other brotherhoods in the town to reorganise.",
 			],
 		},
 		salidas: {
-			title: "The first processions (1932-1936)",
+			title: "The first processions (1931-1936)",
 			paragraphs: [
-				"The first documented procession was on Good Friday, 25 March 1932: the Sorrowful Virgin left the Encarnación with the clergy and the municipal band for the shrine of Nuestra Señora de la Cabeza, where the Santo Entierro procession was formed. It ended at nine in the evening and El Faro called it a real success. In 1934 the custom of taking out Nuestra Señora de los Dolores and the Sepulchre of Christ was resumed, and in 1935 a throne for Nuestra Señora de la Soledad was built.",
+				"The brotherhood first processed on Good Friday 1931. The following year, on Good Friday, 25 March 1932, the Sorrowful Virgin left the Encarnación with the clergy and the municipal band for the shrine of Nuestra Señora de la Cabeza, where the Santo Entierro procession was formed. It ended at nine in the evening and El Faro called it a real success.",
 				"The first years were not easy. In January 1932 a member complained in El Faro that, after the first procession, no meetings had been held and no dues collected. The response came soon: the meeting of 28 February 1932 agreed to organise the Santo Entierro again and to open another collection among \"the Catholic people of Motril\".",
 				"In April 1934, after Good Friday, the general meeting presented its accounts, publicly thanked the donors and approved new improvements: more penitents, electric lighting along their lines, a corps of Roman soldiers and new lighting for the Sepulchre. In March 1935 the brotherhood also built a new float for Nuestra Señora de la Soledad, designed by its treasurer, Francisco Rubiño Herrera.",
-				"That image was Nuestra Señora de la Soledad, venerated in her chapel in the Iglesia Mayor. Belluga's chapel of the Sorrows then had no carved image, only a painting, so every Good Friday the brotherhood carried the Soledad as its Sorrowful Virgin. That is why the El Faro reports call her sometimes \"la Dolorosa\" or \"Nuestra Señora de los Dolores\" and sometimes \"Nuestra Señora de la Soledad\", and the 1937 plan of the church still marks the \"Chapel of Our Lady of Solitude\". The 1935 float was built for her. The image was lost in 1936.",
+				"In 1934 the custom of taking out Nuestra Señora de los Dolores and the Sepulchre of Christ was resumed. That image was Nuestra Señora de la Soledad, venerated in her chapel in the Iglesia Mayor. Belluga's chapel of the Sorrows then had no carved image, only a painting, so every Good Friday the brotherhood carried the Soledad as its Sorrowful Virgin. That is why the El Faro reports call her sometimes \"la Dolorosa\" or \"Nuestra Señora de los Dolores\" and sometimes \"Nuestra Señora de la Soledad\", and the 1937 plan of the church still marks the \"Chapel of Our Lady of Solitude\". The 1935 float was built for her. The image was lost in 1936.",
 				"On Good Friday, 10 April 1936, the atmosphere was hostile and religious processions were threatened. During the route, the water of one of the irrigation channels of the vega was diverted into a central street the procession was passing along. The procession did not break up: the brothers gathered up their habits to cross the water and protected the youngest children, some of whom were lifted onto the float of the urn. Popular memory in Motril links that day with the nickname \"la Valiente\" (the Brave One) by which the Virgin is known. It was the last procession before the war.",
 			],
 		},
@@ -273,9 +274,8 @@ const translations = {
 			title: "Consolidation (1952-1973)",
 			paragraphs: [
 				"Until the 1970s the brotherhood advanced slowly but surely, fulfilling its aims of worship, formation and charity and setting an example to the other penitential corporations of Motril.",
-				"In 1966 the brotherhood acquired a processional image of Jesus' Triumphal Entry into Jerusalem, riding a donkey. The brotherhood lent it to the brotherhood of the Borriquita, which venerated it in the chapel of the Santo Rosario school, and carried it in procession every Palm Sunday.",
-				"When in 2013 the Borriquita brotherhood blessed a new image of its titular, the old one returned to the brotherhood, which still owns it. In January 2014 the Governing Board agreed to lend it to the parish of San José in Válor, in the Alpujarra of Granada, on condition that it receives public worship and is carried in procession every Palm Sunday. It has been venerated there since 20 January 2014.",
 				"On 31 January 1960 the new altarpiece for the sacred images was blessed: neo-Baroque, in gilded and polychrome wood imitating jasper, the work of the Motril sculptor Manuel González Ligero and paid for by the brotherhood. On 12 October 1961 several figures of the city and the Minister of Housing, José María Martínez Sánchez-Arjona, were named Honorary Brothers, and he received the first Honorary Brother medal.",
+				"In 1966 the brotherhood acquired a processional image of Jesus' Triumphal Entry into Jerusalem, riding a donkey. The brotherhood lent it to the brotherhood of the Borriquita, which venerated it in the chapel of the Santo Rosario school, and carried it in procession every Palm Sunday.",
 			],
 		},
 		crisis: {
@@ -290,8 +290,9 @@ const translations = {
 			title: "The 21st century",
 			paragraphs: [
 				"In 2004 the Town Council, with the help and collaboration of the brotherhood, revived the singing of the Stabat Mater on the Friday of Sorrows, inherited from Belluga's foundation, which both have organised ever since. In June 2005 the refurbished chapel of the Santo Sepulcro was blessed, with a marble altarpiece designed by a brother. In 2006 issue number 0 of the magazine \"Santo Entierro\" was published and a study of the brotherhood's history and heritage was planned, on the seventy-fifth anniversary of its foundation.",
-				"In 2008 and 2009 the Cristo Yacente was restored in Seville by José Joaquín Fijo León and Almudena Fernández García. In 2012, on the 350th anniversary of Cardinal Belluga's birth, the brotherhood added to the jewels of Nuestra Señora de los Dolores a reproduction of his coat of arms, by the Seville silversmith Joaquín Ossorio Martínez. In 2019 the City Council awarded it the Gold Medal of Motril.",
-				"In 2022 David Correa Galeote succeeded José Joaquín Jerónimo Miranda as Hermano Mayor. In 2023 and 2024 the brotherhood marked the 75th anniversary of Nuestro Padre Jesús en su Santo Sepulcro with a lecture cycle. In 2023 it unveiled the new canopy of the Virgin's float, designed and made by Álvaro Abril Vela, whose central glory reproduces the monstrance of the Iglesia Mayor, and received the military sash of General Juan Carlos Medina Fernández. That same year, by decree of 12 December, the Archbishop of Granada ratified the canonical erection of 1935, approved the new Statutes and recognised the brotherhood as a public association of the faithful.",
+				"In 2008 and 2009 the Cristo Yacente was restored in Seville by José Joaquín Fijo León and Almudena Fernández García. In 2012, on the 350th anniversary of Cardinal Belluga's birth, the brotherhood added to the jewels of Nuestra Señora de los Dolores a reproduction of his coat of arms, by the Seville silversmith Joaquín Ossorio Martínez.",
+				"When in 2013 the Borriquita brotherhood blessed a new image of its titular, the old one returned to the brotherhood, which still owns it. In January 2014 the Governing Board agreed to lend it to the parish of San José in Válor, in the Alpujarra of Granada, on condition that it receives public worship and is carried in procession every Palm Sunday. It has been venerated there since 20 January 2014.",
+				"In 2019 the City Council awarded it the Gold Medal of Motril. In 2022 David Correa Galeote succeeded José Joaquín Jerónimo Miranda as Hermano Mayor. In 2023 and 2024 the brotherhood marked the 75th anniversary of Nuestro Padre Jesús en su Santo Sepulcro with a lecture cycle. In 2023 it unveiled the new canopy of the Virgin's float, designed and made by Álvaro Abril Vela, whose central glory reproduces the monstrance of the Iglesia Mayor, and received the military sash of General Juan Carlos Medina Fernández. That same year, by decree of 12 December, the Archbishop of Granada ratified the canonical erection of 1935, approved the new Statutes and recognised the brotherhood as a public association of the faithful.",
 				"Since 2024 the Youth Group has had its own titular image, María Santísima de la Caridad, by Israel Cornejo Sánchez, with which it goes out in procession every year in the days before Holy Week.",
 			],
 		},
@@ -362,8 +363,8 @@ const translations = {
 			title: "The present brotherhood",
 			intro: "Since its constitution in 1931.",
 			items: [
-				{ date: "February 1931", title: "Constitution of the brotherhood", text: "The Cofradía del Santo Sepulcro is organised, with Manuel Pérez Reyna as president.", tags: ["Brotherhood"] },
-				{ date: "25 March 1932", title: "First documented procession", text: "Santo Entierro with the new brotherhood.", tags: ["Brotherhood"] },
+				{ date: "February 1931", title: "Constitution of the brotherhood", text: "The Cofradía del Santo Sepulcro is organised, with Manuel Pérez Reina as president.", tags: ["Brotherhood"] },
+				{ date: "Good Friday 1931", title: "First procession", text: "Santo Entierro with the new brotherhood.", tags: ["Brotherhood"] },
 				{ date: "February 1935", title: "Canonical erection", text: "By decree of Archbishop Agustín Parrado.", tags: ["Brotherhood"] },
 				{ date: "1936", title: "Last procession before the war", text: "The churches are burned and the brotherhood loses its images, altarpieces and chapels.", tags: ["Brotherhood"] },
 				{ date: "21 January 1938", title: "Explosion in the crypt", text: "The Royal Chapel of the Dolores disappears.", tags: ["Cardinal Belluga"] },
@@ -392,7 +393,7 @@ const translations = {
 			items: [
 				{ date: "1 to 3 April 2027", title: "Extraordinary besamanos", text: "Start of the year of the 75th anniversary of the blessing of the Dolorosa.", tags: ["Virgen de los Dolores"] },
 				{ date: "30 May 2027", title: "Public recitation of the Corona Dolorosa", text: "Around the parish church.", tags: ["Virgen de los Dolores"] },
-				{ date: "15 to 18 September 2027", title: "Extraordinary triduum", text: "Worship for the feast of the Sorrows.", tags: ["Virgen de los Dolores"] },
+				{ date: "15 to 17 September 2027", title: "Extraordinary triduum", text: "Worship for the feast of the Sorrows.", tags: ["Virgen de los Dolores"] },
 				{ date: "18 September 2027", title: "Extraordinary procession", text: "Extraordinary procession of Nuestra Señora de los Dolores.", tags: ["Virgen de los Dolores"] },
 				{ date: "7 April 2028", title: "Close of the anniversary", text: "Friday of Sorrows: closing Mass and 25th Stabat Mater.", tags: ["Virgen de los Dolores"] },
 			],
@@ -429,18 +430,18 @@ const translations = {
 	},
 
 	yacente: {
-		title: "75th anniversary of the making of Nuestro Padre Jesús en su Santo Sepulcro",
+		title: "The making of Nuestro Padre Jesús en su Santo Sepulcro",
 		meta: {
 			title: `75th anniversary of Nuestro Padre Jesús en su Santo Sepulcro (1948-2023) | ${suffix}`,
 			description: "Seventy-five years since the making of Nuestro Padre Jesús en su Santo Sepulcro, by Domingo Sánchez Mesa in 1948, and the 2024 conference cycle.",
 			keywords: "75th anniversary Nuestro Padre Jesús en su Santo Sepulcro, Cristo Yacente, Sánchez Mesa 1948, Motril",
 		},
 		eyebrow: "Commemoration 2023-2024",
-		lead: "Seventy-five years since the carving of the Cristo Yacente by Domingo Sánchez Mesa, with which the penitential processions of Motril returned.",
+		lead: "The work of Domingo Sánchez Mesa, with which the penitential processions of Motril returned.",
 		meaning: {
 			title: "What was commemorated",
 			paragraphs: [
-				"In 1948 the Granada sculptor Domingo Sánchez Mesa carved the brotherhood's Cristo Yacente, Nuestro Señor Jesucristo Yacente en su Santa Sepultura, also called Nuestro Padre Jesús en su Santo Sepulcro. After the Civil War and the loss of the earlier images, the brotherhood had been reorganised on 30 June 1947 and went out in Holy Week 1948 with a single sacred image, that of the new Yacente.",
+				"In 1948 the Granada sculptor Domingo Sánchez Mesa carved the brotherhood's Cristo Yacente, Nuestro Padre Jesús en su Santo Sepulcro. After the Civil War and the loss of the earlier images, the brotherhood had been reorganised on 30 June 1947 and went out in Holy Week 1948 with a single sacred image, that of the new Yacente.",
 				"Seventy-five years later, in March 2023, the brotherhood joyfully celebrated the start of the anniversary of the carving, a milestone in the revival of Motril's Holy Week after the war and in the return of the penitential processions.",
 			],
 		},

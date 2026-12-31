@@ -1,12 +1,15 @@
 ---
 import Figure from "../../../components/page/Figure.astro";
 import ContentPage from "../../../components/page/ContentPage.astro";
+import ProseFigure from "../../../components/page/ProseFigure.astro";
 import ProseSection from "../../../components/page/ProseSection.astro";
 import { getLocale, getTranslations, type Locale } from "../../../lib/i18n";
 
 const locale: Locale = Astro.props.locale ?? getLocale(Astro.url.pathname);
 const t = getTranslations(locale).cultos;
 const page = t.corpus;
+/* En /theme-r/ las fotos siguen las reglas de ProseFigure; el diseño actual no cambia. */
+const rompedor = Astro.locals.theme === "rompedor";
 ---
 
 <ContentPage
@@ -22,6 +25,16 @@ const page = t.corpus;
 	image="corpusEntradaDetalle"
 >
 	<ProseSection title={page.sections[0].title} paragraphs={page.sections[0].paragraphs} />
+	{rompedor ? (
+		<>
+			<ProseFigure title={page.sections[1].title} paragraphs={page.sections[1].paragraphs} {locale}
+				photos={["custodiaTrono", "custodiaEstudio", "altarCorpus2026", "altarCorpus2026Detalle", "corpusMisa", "corpusEntradaDetalle", "custodiaAdoracion", "corpus2019"]} />
+			<ProseFigure title={page.sections[2].title} paragraphs={page.sections[2].paragraphs} {locale}
+				photos={["espigas2026Salida", "espigas2026Custodia", "espigas2026Bacala", "espigas2026Ermita", "espigas2026Adoracion", "espigas2026Regreso"]} />
+			<ProseFigure title={page.sections[3].title} paragraphs={page.sections[3].paragraphs} {locale} photos={["claustral2026"]} />
+		</>
+	) : (
+	<>
 	<ProseSection title={page.sections[1].title} paragraphs={page.sections[1].paragraphs} />
 	<div class="grid max-w-4xl gap-8 sm:grid-cols-2">
 		<Figure image="custodiaTrono" locale={locale} sizes="(min-width: 1024px) 440px, (min-width: 640px) 45vw, 100vw" widths={[440, 720, 960]} />
@@ -44,5 +57,7 @@ const page = t.corpus;
 	</div>
 	<ProseSection title={page.sections[3].title} paragraphs={page.sections[3].paragraphs} />
 	<Figure image="claustral2026" locale={locale} class="max-w-xl" />
+	</>
+	)}
 
 </ContentPage>

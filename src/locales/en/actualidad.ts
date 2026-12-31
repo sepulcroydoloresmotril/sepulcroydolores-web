@@ -113,7 +113,7 @@ const translations: typeof es = {
 			keywords: "gallery, photographs, historical archive, Santo Entierro, Motril, brotherhood",
 		},
 		eyebrow: "Photo archive",
-		lead: "Photo albums by year or event. We begin with the brotherhood's historical archive.",
+		lead: "Photo albums by year or event.",
 		photos: "photographs",
 		externalLink: "View full album",
 		pendingTitle: "More albums",

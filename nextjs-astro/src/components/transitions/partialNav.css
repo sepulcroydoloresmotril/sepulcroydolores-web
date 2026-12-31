@@ -1,0 +1,9 @@
+/* Misma capa que las utilidades de Tailwind: como en v3, decide la especificidad y luego el orden. */
+@layer utilities {
+/* Atenuado del contenido mientras carga una navegación parcial (filtros y paginación). Igual que ContentPage.astro. */
+.page-surface[aria-busy="true"]:not(._) .page-body:not(._) {
+	opacity: 0.55;
+	transition: opacity 0.2s ease;
+}
+
+}

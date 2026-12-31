@@ -6,6 +6,8 @@
  */
 import PhotoViewer from "./PhotoViewer.astro";
 import { Picture, getImage } from "astro:assets";
+import FigDate from "../../themes/rompedor/FigDate.astro";
+import { photoDate } from "../../themes/rompedor/photoDate";
 import { images, type ImageKey } from "../../data/images";
 import { isImageVisible } from "../../lib/images";
 import { getTranslations, type Locale } from "../../lib/i18n";
@@ -28,7 +30,9 @@ const photos = await Promise.all(
 		const isSvg = entry.src.format === "svg";
 		// Versión grande para el visor: nunca más que la resolución real.
 		const large = isSvg ? { src: entry.src.src } : await getImage({ src: entry.src, width: Math.min(entry.src.width, 1920), format: "webp" });
-		return { key, entry, isSvg, large: large.src };
+		/* Tema Rompedor: fecha de la foto en el pie (pie "C · Pieza"). */
+		const date = Astro.locals.theme === "rompedor" ? photoDate(entry, locale) : undefined;
+		return { key, entry, isSvg, large: large.src, date };
 	}),
 );
 // En una sola fila, cada foto recibe ancho proporcional a su relación de aspecto.
@@ -42,7 +46,7 @@ const desktopTemplate = photos.length <= columns ? proportionalColumns : `repeat
 	photos.length > 0 && (
 		<div class="album-gallery" data-photo-gallery>
 			<ul class:list={["album-grid list-none p-0", { "photo-grid": layout !== "masonry", "photo-paired": layout === "paired" && photos.length === 3 }]} style={`--photo-columns: ${Math.min(columns, photos.length)}; --photo-tablet-columns: ${Math.min(2, photos.length)}; --photo-tablet-template: ${tabletTemplate}; --photo-desktop-template: ${desktopTemplate}`}>
-				{photos.map(({ entry, isSvg, large }, index) => (
+				{photos.map(({ entry, isSvg, large, date }, index) => (
 					<li class="album-item">
 						<figure class="m-0">
 						<a
@@ -72,9 +76,10 @@ const desktopTemplate = photos.length <= columns ? proportionalColumns : `repeat
 							)}
 						</a>
 						{(entry.caption[locale] || entry.credit) && (
-							<figcaption class="album-caption font-lato">
+							<figcaption class:list={["album-caption font-lato", { "has-date": date }]}>
+								{date && <FigDate {date} />}
 								<span aria-hidden="true" class="album-rule"></span>
-								<span class="min-w-0">
+								<span class="album-caption-body min-w-0">
 									{entry.caption[locale] && <span class="album-text text-brand-black/75 dark:text-brand-pearl/75">{entry.caption[locale]}</span>}
 									{entry.credit && <span class="album-credit text-muted">{entry.credit}</span>}
 								</span>
@@ -117,9 +122,9 @@ const desktopTemplate = photos.length <= columns ? proportionalColumns : `repeat
 	/* Pie como el de las figuras de la web: rayita roja, texto y crédito en versalitas. */
 	.album-caption { margin-top: 0.75rem; display: flex; align-items: flex-start; gap: 0.6rem; }
 	.album-rule { flex: none; width: 1.5rem; height: 1px; margin-top: 0.65rem; background: rgb(var(--brand-accent)); }
-	.album-text { display: block; font-size: 0.8125rem; line-height: 1.35rem; }
-	.album-credit { display: block; font-size: 0.65rem; line-height: 1rem; text-transform: uppercase; letter-spacing: 0.16em; }
-	.album-text + .album-credit { margin-top: 0.35rem; }
+	.album-text { display: block; font-size: 0.875rem; line-height: 1.5rem; }
+	.album-credit { display: block; font-size: 0.7rem; line-height: 1.1rem; text-transform: uppercase; letter-spacing: 0.16em; }
+	.album-text + .album-credit { margin-top: 0.4rem; }
 	.album-thumb:focus-visible { outline: 2px solid rgb(var(--brand-accent)); outline-offset: 4px; }
 
 </style>

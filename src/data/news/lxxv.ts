@@ -8,8 +8,7 @@ const en = translations.en.lxxv.news;
 export const lxxvNews: NewsItem[] = [
 	{
 		slug: "presentacion-lxxv-aniversario",
-		// Fecha de inicio del aniversario según la Memoria de actos.
-		date: "2027-04-01",
+		date: "2026-12-19",
 		category: "aniversario",
 		title: { es: es.title, en: en.title },
 		summary: { es: es.summary, en: en.summary },

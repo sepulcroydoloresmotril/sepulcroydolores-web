@@ -1,5 +1,6 @@
 ---
 import ContentPage from "../../../components/page/ContentPage.astro";
+import ProseFigure from "../../../components/page/ProseFigure.astro";
 import ProseSection from "../../../components/page/ProseSection.astro";
 import FactList from "../../../components/page/FactList.astro";
 import Figure from "../../../components/page/Figure.astro";
@@ -9,6 +10,8 @@ import { getLocale, getTranslations, localizedPath, type Locale } from "../../..
 const locale: Locale = Astro.props.locale ?? getLocale(Astro.url.pathname);
 const translations = getTranslations(locale);
 const t = translations.lxxv.salida;
+/* En /theme-r/ las fotos siguen las reglas de ProseFigure; el diseño actual no cambia. */
+const rompedor = Astro.locals.theme === "rompedor";
 ---
 
 <ContentPage
@@ -42,7 +45,13 @@ const t = translations.lxxv.salida;
 		<p class="mt-4 font-lato text-sm text-brand-black/70 dark:text-brand-pearl/70">{t.facts.posterNote}</p>
 	</section>
 
+	{rompedor ? (
+		<ProseFigure paragraphs={[]} {locale} photos={["dolorosaIllanesPrimeraSalida1952"]} />
+	) : (
+	<>
 	<Figure image="dolorosaIllanesPrimeraSalida1952" locale={locale} />
+	</>
+	)}
 
 	<ProseSection title={t.charity.title} paragraphs={t.charity.paragraphs}>
 		<p>

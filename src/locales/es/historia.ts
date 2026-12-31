@@ -15,8 +15,8 @@ const translations = {
 			paragraphs: [
 				"Motril fue conquistada por los ejércitos cristianos en 1489. En su Iglesia Mayor de la Encarnación se celebraba el Viernes Santo por la tarde el Entierro de Cristo, una procesión organizada por los cabildos civil y eclesiástico, que le daban carácter oficial. El testimonio más antiguo que la prueba es de 1650. Ese carácter oficial se mantiene hoy: el Santo Entierro es la procesión oficial de la ciudad.",
 				"En el siglo XVII llegó a Motril la devoción servita a los Dolores de María. El arzobispo de Granada Diego Escolano fundó entre 1668 y 1671 congregaciones de terciarios de los Siervos de María, y su Exordio de 1671 nombra la de Motril. En ese mismo siglo nació en la ciudad, en 1662, Luis Antonio Belluga y Moncada, obispo de Cartagena y cardenal desde 1719. Belluga edificó en la Iglesia Mayor la Real Capilla de Nuestra Señora de los Dolores (1733-1737), la agregó a la basílica de Letrán en 1740 y dejó fundado el canto del Stabat Mater.",
-				"En el siglo XVIII se fundó en la capilla la Cofradía de los Siete Dolores (1740), y en 1816 se redactaron los estatutos de la Hermandad de Caridad del Santo Sepulcro. Durante el siglo XIX la Semana Santa decayó, con las representaciones de la \"Judea\" y las prohibiciones, y en 1930 se prohibieron las últimas. Todo ello forma la herencia de la cofradía actual.",
-				"La cofradía actual se constituyó en 1931 para dar nueva vida al Santo Entierro. Salió en procesión en 1932 y fue erigida canónicamente en febrero de 1935 por el arzobispo Agustín Parrado. La Guerra Civil interrumpió su vida: en 1936 perdió sus imágenes titulares, sus retablos y sus capillas, y el 21 de enero de 1938 la explosión de unas municiones almacenadas en la cripta destruyó la Real Capilla de los Dolores.",
+				"En el siglo XVIII se fundó en la capilla la Cofradía de los Siete Dolores (1740), y en 1816 se redactaron los estatutos de la Hermandad de Caridad del Santo Sepulcro. La Semana Santa de Motril decayó desde finales del siglo XVIII, y más aún tras las disposiciones de Fernando VII contra las cofradías en 1820. A mediados del siglo XIX revivió con las representaciones de la Pasión en la calle, entre ellas la \"Judea\", que se suspendieron en 1907 y 1911 y quedaron prohibidas en 1930. Todo ello forma la herencia de la cofradía actual.",
+				"La cofradía actual se constituyó en 1931 para dar nueva vida al Santo Entierro. Salió en procesión en 1931 y fue erigida canónicamente en febrero de 1935 por el arzobispo Agustín Parrado. La Guerra Civil interrumpió su vida: en 1936 perdió sus imágenes titulares, sus retablos y sus capillas, y el 21 de enero de 1938 la explosión de unas municiones almacenadas en la cripta destruyó la Real Capilla de los Dolores.",
 				"El 30 de junio de 1947 un grupo de antiguos fundadores y de jóvenes cofrades reorganizó la cofradía. En 1948 salió el nuevo Cristo Yacente, obra del escultor granadino Domingo Sánchez Mesa. En 1951 el sevillano Antonio Illanes talló Nuestra Señora de los Dolores, que fue bendecida el 1 de abril de 1952 y salió por primera vez, bajo palio, el Viernes Santo 11 de abril de 1952.",
 				"Desde entonces la cofradía ha consolidado su patrimonio, ha superado la crisis de 1974 con el impulso de los jóvenes cofrades y ha renovado sus pasos y enseres. Bendijo la capilla del Santo Sepulcro en 2005, es Hermandad Sacramental de la Iglesia Mayor desde 2007 y ese mismo año el rey Juan Carlos aceptó ser Hermano Mayor Honorario. Desde 2004 recupera cada Viernes de Dolores el canto del Stabat Mater que fundó Belluga.",
 			],
@@ -68,7 +68,7 @@ const translations = {
 			quoteCite: "Tomás de Aquino y Mercado, 1650",
 			after: [
 				"Según el cronista Domingo López Fernández, la procesión de la tarde salía de la Encarnación con la imagen de la Dolorosa y subía hasta el santuario de la Patrona, en lo alto del cerro. Allí tenía lugar el encuentro de la Madre ante la sepultura del Hijo y se encendían hogueras. Después la procesión regresaba a la Iglesia Mayor con el cuerpo de Cristo, acompañada por el clero, las autoridades, las órdenes religiosas, las hermandades y el pueblo.",
-				"En el siglo XVIII el cabildo municipal ayudaba a costear la procesión. En 1753 los organizadores pidieron destinar los seiscientos reales librados por el cabildo a construir un nuevo sepulcro para el Cristo Yacente, porque el paso de la urna estaba muy deteriorado. Ya entonces Motril tenía su Cristo Yacente en una urna procesional.",
+				"En el siglo XVIII el cabildo municipal ayudaba a costear la procesión. El 14 de abril de 1753 libró seiscientos reales para el Santo Entierro. Aquel año el vicario de la Encarnación había suspendido las procesiones, y los organizadores pidieron destinar ese dinero a construir un nuevo sepulcro para el Cristo Yacente, porque el paso de la urna estaba muy deteriorado. Ya entonces Motril tenía su Cristo Yacente en una urna procesional.",
 			],
 		},
 		servitas: {
@@ -139,12 +139,13 @@ const translations = {
 		lead: "Un motrileño cardenal en Roma que dejó a su ciudad una capilla, unas fundaciones y un canto que aún se escucha cada Viernes de Dolores.",
 		vida: {
 			title: "Vida de Luis Antonio Belluga y Moncada (1662-1743)",
+			link: "Su muerte, exequias y sepultura",
 			paragraphs: [
 				"Luis Antonio Belluga y Moncada nació en Motril en 1662. Se crio bajo el cuidado de su tío, Luis Antonio de Belluga Mortara, beneficiado de la Iglesia Mayor de la Encarnación, y recibió su primera formación en el colegio de los frailes mínimos del convento de la Victoria, hoy colegio de San Agustín.",
 				"En 1676, con catorce años, recibió las órdenes menores como hermano del Oratorio de San Felipe Neri de Granada, cuya comunidad veneraba como titular la Virgen de los Dolores tallada por José de Mora en 1671, hoy Nuestra Señora de la Soledad del Calvario. De aquella imagen nació su gran devoción a los Dolores de María. Estudió después en el Colegio Mayor de San Bartolomé y Santiago de Granada (1678-1685) y se doctoró en Teología en Sevilla en 1686, con veintitrés años.",
 				"En 1687 obtuvo por oposición la canonjía magistral de Zamora y en 1689 la lectoral de Córdoba, donde fundó en 1696 la congregación del Oratorio de San Felipe Neri. En 1705 Felipe V lo propuso para el obispado de Cartagena, y fue consagrado obispo en Córdoba el 19 de abril de ese año. Durante la Guerra de Sucesión dirigió la defensa del reino de Murcia a favor de Felipe V, que lo nombró virrey y capitán general en 1707.",
 				"Desde 1715 impulsó las Pías Fundaciones que sanearon las tierras pantanosas de la Vega Baja del Segura y dieron lugar a tres poblaciones con nombres de su devoción: Nuestra Señora de los Dolores, San Fulgencio y San Felipe Neri. El 29 de noviembre de 1719 el papa Clemente XI lo creó cardenal. En diciembre de 1723 renunció al obispado y en 1724 se estableció definitivamente en Roma.",
-				"Desde Roma promovió la capilla de los Dolores de Motril y la elevación de la Iglesia Mayor a Colegiata, concedida por bula de Benedicto XIV de 21 de noviembre de 1742. Murió en Roma el 22 de febrero de 1743, a los ochenta años, con fama de santidad. Sus funerales se celebraron en Santa Maria in Vallicella, la Chiesa Nuova, casa del Oratorio, en presencia del papa Benedicto XIV y del Colegio Cardenalicio, y allí está enterrado.",
+				"Desde Roma promovió la capilla de los Dolores de Motril y la elevación de la Iglesia Mayor a Colegiata, concedida por bula de Benedicto XIV de 21 de noviembre de 1742. Murió en Roma el 22 de febrero de 1743, a los ochenta años.",
 			],
 		},
 		escudo: {
@@ -152,7 +153,7 @@ const translations = {
 			paragraphs: [
 				"Según Jacinto Zelada, su agente en Roma, al ser consagrado obispo Belluga dejó las armas de su linaje y tomó como escudo la cruz de Nuestro Señor Jesucristo y los siete dolores de María Santísima.",
 				"Francisco Domingo Larrosa lo describe a partir de un grabado de hacia 1743: campo de púrpura, cruz latina de sinople (verde) con cuatro rayos de plata y un corazón de gules atravesado por siete espadas, cuatro a un lado y tres al otro. En Motril, según el contrato de obra, sus armas presidían el arco de entrada de la capilla de los Dolores. Desde 2012 una reproducción de su escudo forma parte del ajuar de Nuestra Señora de los Dolores.",
-				"Belluga murió en Roma en 1743 y, como dispuso en su testamento, reposa junto a los hijos de San Felipe Neri, de cuya congregación fue propagador. El papa Benedicto XIV le dedicó una lápida en mármoles de colores en la que el escudo aparece bajo el capelo cardenalicio: la cruz con sus rayos y el corazón de los Dolores. La inscripción lo recuerda como protector de España ante la Santa Sede y fundador, a su costa, de colegios, escuelas, casas pías y seminarios.",
+				"El escudo aparece también en la lápida de mármoles de colores que el papa Benedicto XIV le dedicó en su sepultura de Roma, bajo el capelo cardenalicio: la cruz con sus rayos y el corazón de los Dolores.",
 			],
 		},
 		capilla: {
@@ -191,7 +192,7 @@ const translations = {
 			title: "Muerte, exequias y sepultura (1743)",
 			paragraphs: [
 				"Belluga murió en Roma a las dos de la madrugada del 22 de febrero de 1743, a los ochenta años, con fama de santidad. Así lo recoge el Liber mortuorum del Oratorio romano, que lo identifica como cardenal del título de Santa Práxedes. Sus funerales se celebraron en Santa Maria in Vallicella, la Chiesa Nuova, casa de la Congregación del Oratorio de San Felipe Neri, en presencia del papa Benedicto XIV y del Colegio Cardenalicio.",
-				"Como había dispuesto en su testamento, fue enterrado en la misma iglesia, junto a los hijos de San Felipe Neri. Su tumba es una sencilla losa en el suelo con el epitafio que redactó Benedicto XIV, que lo recuerda como protector de España ante la Santa Sede y fundador de colegios, escuelas, casas pías y seminarios. En 1962, tercer centenario de su nacimiento, la losa se renovó a costa del Ayuntamiento y la Diputación de Murcia.",
+				"Como había dispuesto en su testamento, fue enterrado en la misma iglesia, junto a los hijos de San Felipe Neri, de cuya congregación fue propagador. Su tumba es una sencilla losa en el suelo con el epitafio que redactó Benedicto XIV, que lo recuerda como protector de España ante la Santa Sede y fundador, a su costa, de colegios, escuelas, casas pías y seminarios. En 1962, tercer centenario de su nacimiento, la losa se renovó a costa del Ayuntamiento y la Diputación de Murcia.",
 				"El jesuita Nicolò Galeotti, confidente del cardenal, escribió su elogio fúnebre, publicado en Roma ese mismo año con el título Laudatio funebris Eminentissimi, ac Reverendissimi Principis Ludovici S.R.E. Cardinalis Belluga et Moncada y dedicado a Benedicto XIV. En él destacaba su generosidad con los necesitados y la estima que despertaba entre quienes lo conocieron.",
 				"Motril, su patria, le dedicó al menos dos ceremonias. El 10 de mayo de 1743 el colegio de la Compañía de Jesús que él había fundado celebró honras en el convento de la Victoria, con una oración fúnebre del jesuita Martín García, impresa en Granada; su portada lo presenta como fundador. El 28 de junio los capellanes de la Real Capilla, entre ellos sus parientes de las familias Fonseca y Belluga y Trabuco y Belluga, celebraron solemnes exequias en la nueva capilla de los Dolores, la obra que el cardenal había levantado para su ciudad. Predicó el fraile mínimo Luis López Guixarro, y su sermón se imprimió al año siguiente.",
 				"El preámbulo de ese sermón describe el túmulo levantado ante la Real Capilla. Tenía tres cuerpos y lo iluminaban ciento veinticuatro antorchas. En el primero había una inscripción dedicatoria y doce tarjetas ovaladas, con marcos y follajes dorados, cuyos versos comparaban las virtudes del cardenal con piedras preciosas. El segundo llevaba ocho cartelas con versos sobre su muerte, y el tercero los escudos de su linaje y elogios tomados de la Sagrada Escritura. Lo coronaba una urna de jaspes fingidos y, sobre ella, la tumba cubierta con un paño carmesí, con el capelo y la mitra sobre almohadas de terciopelo. Los jesuitas habían levantado también en la Victoria un túmulo de tres cuerpos, iluminado por sesenta y dos candeleros.",
@@ -213,19 +214,19 @@ const translations = {
 		fundacion: {
 			title: "La fundación de 1931",
 			paragraphs: [
-				"En 1931, con la Semana Santa de Motril debilitada y recién prohibida la Judea, un grupo de cofrades decidió fundar la Cofradía del Santo Sepulcro. Según su carta de 2006, querían perpetuar y oficializar canónicamente la celebración del Santo Entierro y pidieron al arzobispo una cofradía que diera culto al cuerpo Yacente de Cristo y a la imagen de su Madre Dolorosa.",
-				"La prensa local permite seguir los primeros pasos. El 21 de febrero de 1931 El Faro anunciaba que había surgido un grupo de motrileños amantes de la tradición y el arte que trabajaban por constituir la cofradía, que ya tenía cetros, campanillas, guiones, túnicas y cirios. El 25 de febrero hacía un llamamiento a donativos con Manuel Pérez Reyna como presidente.",
-				"La comisión organizadora estaba presidida por Manuel Pérez Reyna, con José Arroyo como vicesecretario. El 25 de febrero El Faro invitaba a entidades y particulares a contribuir con donativos, que podían entregarse al presidente, en la calle Martínez Campos, al vicesecretario, en la placeta Díaz Moreu, o en la administración del periódico. El 21 de marzo daba la organización por realizada y anunciaba el \"suntuoso desfile\" del Viernes Santo.",
+				"En 1931, con la Semana Santa de Motril debilitada y recién prohibida la Judea, un grupo de cofrades decidió fundar la Cofradía del Santo Sepulcro. Aquellos cofrades motrileños querían perpetuar y oficializar canónicamente la celebración del Santo Entierro y pidieron al arzobispo una cofradía que diera culto al cuerpo Yacente de Cristo y a la imagen de su Madre Dolorosa.",
+				"La prensa local permite seguir los primeros pasos. El 21 de febrero de 1931 El Faro anunciaba que había surgido un grupo de motrileños amantes de la tradición y el arte que trabajaban por constituir la cofradía, que ya tenía cetros, campanillas, guiones, túnicas y cirios.",
+				"La comisión organizadora estaba presidida por Manuel Pérez Reina, con José Arroyo como vicesecretario. El 25 de febrero El Faro hacía un llamamiento a entidades y particulares para que contribuyeran con donativos, que podían entregarse al presidente, en la calle Martínez Campos, al vicesecretario, en la placeta Díaz Moreu, o en la administración del periódico. El 21 de marzo daba la organización por realizada y anunciaba el \"suntuoso desfile\" del Viernes Santo.",
 				"La nueva cofradía quería devolver a la Semana Santa un carácter ordenado, artístico y devocional, y tomó como referencia el orden de las grandes cofradías de Sevilla, Granada y Málaga. Su ejemplo animó la reorganización de otras hermandades de la ciudad.",
 			],
 		},
 		salidas: {
-			title: "Las primeras salidas (1932-1936)",
+			title: "Las primeras salidas (1931-1936)",
 			paragraphs: [
-				"La primera salida documentada fue el Viernes Santo de 25 de marzo de 1932: la Dolorosa salió de la Encarnación con el clero y la banda municipal hasta el santuario de Nuestra Señora de la Cabeza, y allí se organizó el cortejo del Santo Entierro. Terminó a las nueve de la noche y El Faro lo calificó de verdadero éxito. En 1934 se reanudó la costumbre de sacar a Nuestra Señora de los Dolores y al Sepulcro de Cristo, y en 1935 se estrenó un trono para Nuestra Señora de la Soledad.",
+				"La cofradía salió por primera vez el Viernes Santo de 1931. Al año siguiente, el Viernes Santo 25 de marzo de 1932, la Dolorosa salió de la Encarnación con el clero y la banda municipal hasta el santuario de Nuestra Señora de la Cabeza, y allí se organizó el cortejo del Santo Entierro. Terminó a las nueve de la noche y El Faro lo calificó de verdadero éxito.",
 				"Los primeros años no fueron fáciles. En enero de 1932 un cofrade lamentaba en El Faro que, tras la primera salida, no se hubieran celebrado juntas ni cobrado cuotas. La respuesta llegó pronto: la junta del 28 de febrero de 1932 acordó organizar de nuevo el Santo Entierro y abrir otra suscripción entre \"el pueblo católico de Motril\".",
 				"En abril de 1934, tras el Viernes Santo, la junta general presentó cuentas, agradeció públicamente los donativos y aprobó nuevas mejoras: más penitentes, alumbrado eléctrico en sus filas, un cuerpo de soldados romanos y una nueva iluminación para el Sepulcro. En marzo de 1935 la cofradía construyó además un trono nuevo para Nuestra Señora de la Soledad, proyectado por su depositario, Francisco Rubiño Herrera.",
-				"Aquella imagen era Nuestra Señora de la Soledad, que recibía culto en su capilla de la Iglesia Mayor. En la capilla de los Dolores de Belluga no había entonces una imagen de talla, sino un lienzo, y la cofradía sacaba cada Viernes Santo a la Soledad como su Dolorosa. Por eso las crónicas de El Faro la llaman unas veces \"la Dolorosa\" o \"Nuestra Señora de los Dolores\" y otras \"Nuestra Señora de la Soledad\", y la planta de la iglesia de 1937 todavía señala la \"Capilla de Ntra. Sra. de la Soledad\". Para ella construyó la cofradía el trono de 1935. La imagen desapareció en 1936.",
+				"En 1934 se reanudó la costumbre de sacar a Nuestra Señora de los Dolores y al Sepulcro de Cristo. Aquella imagen era Nuestra Señora de la Soledad, que recibía culto en su capilla de la Iglesia Mayor. En la capilla de los Dolores de Belluga no había entonces una imagen de talla, sino un lienzo, y la cofradía sacaba cada Viernes Santo a la Soledad como su Dolorosa. Por eso las crónicas de El Faro la llaman unas veces \"la Dolorosa\" o \"Nuestra Señora de los Dolores\" y otras \"Nuestra Señora de la Soledad\", y la planta de la iglesia de 1937 todavía señala la \"Capilla de Ntra. Sra. de la Soledad\". Para ella construyó la cofradía el trono de 1935. La imagen desapareció en 1936.",
 				"El Viernes Santo 10 de abril de 1936 el ambiente era hostil y hubo amenazas contra las manifestaciones religiosas. Durante el recorrido, las aguas de una de las ramblas de riego de la vega se desviaron hacia una calle céntrica por la que pasaba el cortejo. La procesión no se disolvió: los cofrades se recogieron los hábitos para cruzar el agua y protegieron a los más pequeños, algunos de los cuales subieron al paso de la urna. La memoria popular motrileña vincula a aquel día el sobrenombre de \"la Valiente\" con el que se conoce a la Virgen. Fue la última salida antes de la guerra.",
 			],
 		},
@@ -273,9 +274,8 @@ const translations = {
 			title: "Consolidación (1952-1973)",
 			paragraphs: [
 				"Hasta los años setenta la cofradía avanzó lento pero seguro, cumpliendo sus fines de culto, formación y caridad y sirviendo de ejemplo al resto de corporaciones penitenciales de Motril.",
-				"En 1966 la cofradía adquirió una imagen procesional de Jesús en su Entrada Triunfal en Jerusalén, a lomos de una borriquita. La cofradía la cedió a la hermandad de la Borriquita, que le dio culto en la capilla del colegio del Santo Rosario y la procesionó cada Domingo de Ramos.",
-				"Cuando en 2013 la hermandad de la Borriquita bendijo una nueva imagen de su titular, la antigua volvió a la cofradía, que sigue siendo su propietaria. En enero de 2014 la Junta de Gobierno acordó cederla a la parroquia de San José de Válor, en la Alpujarra granadina, con la condición de que reciba culto público y procesione cada Domingo de Ramos. Allí se venera desde el 20 de enero de 2014.",
 				"El 31 de enero de 1960 se bendijo el nuevo retablo de los titulares, neobarroco, en madera dorada y policromada imitando jaspes, obra del escultor motrileño Manuel González Ligero y costeado por la cofradía. El 12 de octubre de 1961 se nombró Hermanos de Honor a varias personalidades de la ciudad y al ministro de la Vivienda, José María Martínez Sánchez-Arjona, que recibió la primera medalla de Hermano de Honor.",
+				"En 1966 la cofradía adquirió una imagen procesional de Jesús en su Entrada Triunfal en Jerusalén, a lomos de una borriquita. La cofradía la cedió a la hermandad de la Borriquita, que le dio culto en la capilla del colegio del Santo Rosario y la procesionó cada Domingo de Ramos.",
 			],
 		},
 		crisis: {
@@ -290,8 +290,9 @@ const translations = {
 			title: "El siglo XXI",
 			paragraphs: [
 				"En 2004 el Ayuntamiento, con la ayuda y la colaboración de la cofradía, recuperó el canto del Stabat Mater del Viernes de Dolores, heredado de la fundación de Belluga, que ambos organizan desde entonces. En junio de 2005 se bendijo la capilla remozada del Santo Sepulcro, con un retablo de mármol diseñado por un hermano. En 2006 se editó el número 0 de la revista \"Santo Entierro\" y se proyectó un estudio sobre la historia y el patrimonio de la cofradía, con motivo de los setenta y cinco años de su fundación.",
-				"En 2008 y 2009 el Cristo Yacente fue restaurado en Sevilla por José Joaquín Fijo León y Almudena Fernández García. En 2012, en el 350 aniversario del nacimiento del cardenal Belluga, la cofradía incorporó al ajuar de Nuestra Señora de los Dolores una reproducción de su escudo, obra del orfebre sevillano Joaquín Ossorio Martínez. En 2019 el Ayuntamiento le concedió la Medalla de Oro de Motril.",
-				"En 2022 David Correa Galeote sucedió como hermano mayor a José Joaquín Jerónimo Miranda. Entre 2023 y 2024 la cofradía conmemoró el LXXV aniversario de Nuestro Padre Jesús en su Santo Sepulcro con un ciclo de conferencias. En 2023 estrenó el nuevo techo de palio de la Virgen, diseñado y realizado por Álvaro Abril Vela, cuya gloria central reproduce la custodia de la Iglesia Mayor, y recibió el fajín del general Juan Carlos Medina Fernández. Ese mismo año, por decreto de 12 de diciembre, el arzobispo de Granada ratificó la erección canónica de 1935, aprobó los nuevos Estatutos y reconoció a la cofradía como asociación pública de fieles.",
+				"En 2008 y 2009 el Cristo Yacente fue restaurado en Sevilla por José Joaquín Fijo León y Almudena Fernández García. En 2012, en el 350 aniversario del nacimiento del cardenal Belluga, la cofradía incorporó al ajuar de Nuestra Señora de los Dolores una reproducción de su escudo, obra del orfebre sevillano Joaquín Ossorio Martínez.",
+				"Cuando en 2013 la hermandad de la Borriquita bendijo una nueva imagen de su titular, la antigua volvió a la cofradía, que sigue siendo su propietaria. En enero de 2014 la Junta de Gobierno acordó cederla a la parroquia de San José de Válor, en la Alpujarra granadina, con la condición de que reciba culto público y procesione cada Domingo de Ramos. Allí se venera desde el 20 de enero de 2014.",
+				"En 2019 el Ayuntamiento le concedió la Medalla de Oro de Motril. En 2022 David Correa Galeote sucedió como hermano mayor a José Joaquín Jerónimo Miranda. Entre 2023 y 2024 la cofradía conmemoró el LXXV aniversario de Nuestro Padre Jesús en su Santo Sepulcro con un ciclo de conferencias. En 2023 estrenó el nuevo techo de palio de la Virgen, diseñado y realizado por Álvaro Abril Vela, cuya gloria central reproduce la custodia de la Iglesia Mayor, y recibió el fajín del general Juan Carlos Medina Fernández. Ese mismo año, por decreto de 12 de diciembre, el arzobispo de Granada ratificó la erección canónica de 1935, aprobó los nuevos Estatutos y reconoció a la cofradía como asociación pública de fieles.",
 				"Desde 2024 el Grupo Joven tiene su propia titular, María Santísima de la Caridad, obra de Israel Cornejo Sánchez, con la que sale cada año en procesión en los días previos a la Semana Santa.",
 			],
 		},
@@ -362,8 +363,8 @@ const translations = {
 			title: "La cofradía actual",
 			intro: "Desde su constitución en 1931.",
 			items: [
-				{ date: "Febrero de 1931", title: "Constitución de la cofradía", text: "Se organiza la cofradía del Santo Sepulcro, con Manuel Pérez Reyna como presidente.", tags: ["Cofradía"] },
-				{ date: "25 de marzo de 1932", title: "Primera salida documentada", text: "Santo Entierro con la nueva cofradía.", tags: ["Cofradía"] },
+				{ date: "Febrero de 1931", title: "Constitución de la cofradía", text: "Se organiza la cofradía del Santo Sepulcro, con Manuel Pérez Reina como presidente.", tags: ["Cofradía"] },
+				{ date: "Viernes Santo de 1931", title: "Primera salida", text: "Santo Entierro con la nueva cofradía.", tags: ["Cofradía"] },
 				{ date: "Febrero de 1935", title: "Erección canónica", text: "Por decreto del arzobispo Agustín Parrado.", tags: ["Cofradía"] },
 				{ date: "1936", title: "Última salida antes de la guerra", text: "Se incendian los templos y la cofradía pierde imágenes, retablos y capillas.", tags: ["Cofradía"] },
 				{ date: "21 de enero de 1938", title: "Explosión en la cripta", text: "Desaparece la Real Capilla de los Dolores.", tags: ["Cardenal Belluga"] },
@@ -392,7 +393,7 @@ const translations = {
 			items: [
 				{ date: "1 al 3 de abril de 2027", title: "Besamanos extraordinario", text: "Inicio del año del LXXV aniversario de la bendición de la Dolorosa.", tags: ["Virgen de los Dolores"] },
 				{ date: "30 de mayo de 2027", title: "Rezo público de la Corona Dolorosa", text: "Por los alrededores de la parroquia.", tags: ["Virgen de los Dolores"] },
-				{ date: "15 al 18 de septiembre de 2027", title: "Triduo extraordinario", text: "Culto de la festividad de los Dolores.", tags: ["Virgen de los Dolores"] },
+				{ date: "15 al 17 de septiembre de 2027", title: "Triduo extraordinario", text: "Culto de la festividad de los Dolores.", tags: ["Virgen de los Dolores"] },
 				{ date: "18 de septiembre de 2027", title: "Salida extraordinaria", text: "Salida extraordinaria de Nuestra Señora de los Dolores.", tags: ["Virgen de los Dolores"] },
 				{ date: "7 de abril de 2028", title: "Clausura del aniversario", text: "Viernes de Dolores: misa de clausura y XXV Stabat Mater.", tags: ["Virgen de los Dolores"] },
 			],
@@ -429,18 +430,18 @@ const translations = {
 	},
 
 	yacente: {
-		title: "LXXV aniversario de la hechura de Nuestro Padre Jesús en su Santo Sepulcro",
+		title: "Hechura de Nuestro Padre Jesús en su Santo Sepulcro",
 		meta: {
 			title: `LXXV aniversario de Nuestro Padre Jesús en su Santo Sepulcro (1948-2023) | ${suffix}`,
 			description: "Setenta y cinco años de la hechura de Nuestro Padre Jesús en su Santo Sepulcro, obra de Domingo Sánchez Mesa en 1948, y ciclo de conferencias de 2024.",
 			keywords: "LXXV aniversario Nuestro Padre Jesús en su Santo Sepulcro, Cristo Yacente, Sánchez Mesa 1948, Motril",
 		},
 		eyebrow: "Efeméride 2023-2024",
-		lead: "Setenta y cinco años de la talla del Cristo Yacente, obra de Domingo Sánchez Mesa, con la que volvieron a salir las procesiones penitenciales de Motril.",
+		lead: "Obra de Domingo Sánchez Mesa, con la que volvieron a salir las procesiones penitenciales de Motril.",
 		meaning: {
 			title: "Qué se conmemoraba",
 			paragraphs: [
-				"En 1948 el escultor granadino Domingo Sánchez Mesa talló el Cristo Yacente de la cofradía, Nuestro Señor Jesucristo Yacente en su Santa Sepultura, también llamado Nuestro Padre Jesús en su Santo Sepulcro. Tras la Guerra Civil y la pérdida de las imágenes anteriores, la cofradía se había reorganizado el 30 de junio de 1947 y salió en la Semana Santa de 1948 con una sola imagen titular, la del nuevo Yacente.",
+				"En 1948 el escultor granadino Domingo Sánchez Mesa talló el Cristo Yacente de la cofradía, Nuestro Padre Jesús en su Santo Sepulcro. Tras la Guerra Civil y la pérdida de las imágenes anteriores, la cofradía se había reorganizado el 30 de junio de 1947 y salió en la Semana Santa de 1948 con una sola imagen titular, la del nuevo Yacente.",
 				"Setenta y cinco años después, en marzo de 2023, la cofradía celebró con gozo el inicio del aniversario de la realización de la talla, un hito en la revitalización de la Semana Santa motrileña tras la contienda y en la vuelta de las procesiones penitenciales.",
 			],
 		},

@@ -1,5 +1,6 @@
 ---
 import ContentPage from "../../../components/page/ContentPage.astro";
+import ProseFigure from "../../../components/page/ProseFigure.astro";
 import ProseSection from "../../../components/page/ProseSection.astro";
 import Figure from "../../../components/page/Figure.astro";
 import ImageGallery from "../../../components/page/ImageGallery.astro";
@@ -8,6 +9,8 @@ import { getLocale, getTranslations, localizedPath, type Locale } from "../../..
 const locale: Locale = Astro.props.locale ?? getLocale(Astro.url.pathname);
 const translations = getTranslations(locale);
 const page = translations.santoEntierro.procesion;
+/* En /theme-r/ las fotos siguen las reglas de ProseFigure; el diseño actual no cambia. */
+const rompedor = Astro.locals.theme === "rompedor";
 ---
 
 <ContentPage
@@ -23,6 +26,15 @@ const page = translations.santoEntierro.procesion;
 	image="pasoSepulcro2006"
 >
 	<ProseSection id="significado" title={page.significado.title} paragraphs={page.significado.paragraphs} />
+	{rompedor ? (
+		<>
+			<ProseFigure id="oficial" title={page.oficial.title} paragraphs={page.oficial.paragraphs} {locale} photos={["pasoSepulcro1959"]}>
+				<p slot="after-text"><a href={localizedPath("/cofradia/historia/herencia-devocional", locale)}>{page.historiaLink} →</a></p>
+			</ProseFigure>
+			<ProseFigure id="hoy" title={page.hoy.title} paragraphs={page.hoy.paragraphs} {locale} photos={["palioPuerta", "viernesSanto2010"]} />
+		</>
+	) : (
+	<>
 	<ProseSection id="oficial" title={page.oficial.title} paragraphs={page.oficial.paragraphs}>
 		<p>
 			<a href={localizedPath("/cofradia/historia/herencia-devocional", locale)}>{page.historiaLink} →</a>
@@ -31,4 +43,6 @@ const page = translations.santoEntierro.procesion;
 	<Figure image="pasoSepulcro1959" locale={locale} />
 	<ProseSection id="hoy" title={page.hoy.title} paragraphs={page.hoy.paragraphs} />
 	<ImageGallery images={["palioPuerta", "viernesSanto2010"]} locale={locale} />
+	</>
+	)}
 </ContentPage>

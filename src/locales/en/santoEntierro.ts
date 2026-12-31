@@ -23,7 +23,7 @@ const translations = {
 			title: "An official procession",
 			paragraphs: [
 				"The Santo Entierro is the city's official procession. It is so by history, because the two councils, civil and ecclesiastical, organised it, and by present protocol: the municipal Corporation attends \"bajo mazas\", that is, with the City Council's mace-bearers opening the way for the councillors.",
-				"The Motril City Council has been Honorary Brother (Hermano de Honor) of the brotherhood since 10 March 1951, because of its link with the procession since its origins. In 2006 the brotherhood itself recalled that the involvement of both councils gave this procession a character of officialdom that still endures in the city's feeling and in the Good Friday protocol.",
+				"The Motril City Council has been Honorary Brother (Hermano de Honor) of the brotherhood since 10 March 1951, because of its link with the procession since its origins. The involvement of both councils gave this procession a character of officialdom that still endures in the city's feeling and in the Good Friday protocol.",
 			],
 		},
 		intro: [

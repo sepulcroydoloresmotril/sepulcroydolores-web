@@ -106,7 +106,7 @@ const spanishSharedTranslations = {
 		},
 	},
 	common: {
-		pending: "Pendiente de completar",
+		pending: "[PEND] Pendiente de completar",
 		pendingMissing: "Falta por completar:",
 		readMore: "Leer más",
 		viewAll: "Ver todo",

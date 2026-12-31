@@ -1,0 +1,16 @@
+/* Misma capa que las utilidades de Tailwind: como en v3, decide la especificidad y luego el orden. */
+@layer utilities {
+@media (min-width: 1024px) {
+	.sectionNav:not(._) { display: flex; flex-direction: column; max-height: calc(100vh - 11.5rem); max-height: calc(100dvh - 11.5rem); }
+	.sectionNav:not(._) > p:not(._) { flex: none; }
+	.sectionNav:not(._) > ul:not(._) {
+		min-height: 0; overflow-x: hidden; overflow-y: auto;
+		overscroll-behavior-y: contain; scrollbar-gutter: stable;
+		scrollbar-width: thin; scrollbar-color: rgb(var(--brand-accent) / .55) transparent;
+		scroll-padding-block: .5rem; padding-right: .5rem; padding-bottom: .25rem;
+	}
+}
+.sectionGroup:not(._) summary:not(._)::-webkit-details-marker { display: none; }
+.sectionGroup[open]:not(._) .sectionChevron:not(._) { transform: rotate(180deg); }
+
+}

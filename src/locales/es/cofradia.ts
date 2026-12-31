@@ -69,15 +69,14 @@ const translations = {
 		        "Antes de la Iglesia Mayor, el culto cristiano se celebró en la antigua mezquita mayor, bendecida y convertida en parroquia de Santiago. Estaba en la actual calle Zapateros y usaba como campanario un alminar exento, la llamada Torrecilla, unido al edificio por un puente levadizo de madera. Era un templo pequeño, poco adecuado para una villa que crecía. En 1502 una bula pontificia autorizó la erección de una nueva iglesia y la dotó con los bienes de las antiguas mezquitas de Motril. Las obras no empezaron hasta que el 4 de octubre de 1509 el arzobispo de Granada dio poderes al vicario Gonzalo Hernández de Herrera.",
 		        "La síntesis histórica de Manuel Domínguez García sitúa la primera piedra el 8 de noviembre de 1510, la conclusión de las obras el 30 de noviembre de 1514 y la consagración en 1515. El nuevo templo se asentó sobre el emplazamiento de la mezquita Alixara, en una posición situada más al norte del antiguo núcleo nazarí. La dirección de la fábrica se atribuye al alarife granadino Alonso Márquez.",
 		        "La mezquita Alixara, llamada también de la Roca, servía al arrabal del Manjón. Para levantar la iglesia sobre aquella pequeña elevación hubo que derribar numerosas casas mudéjares, y los cimientos se hicieron con piedras de la muralla musulmana y de la propia mezquita. Junto a la puerta de la plaza mayor, hoy plaza de España, se colocó una lápida en latín y letra gótica que recordaba que el arzobispo Antonio de Rojas había hecho el templo en el año 1514.",
-		        "Aquel primer edificio no tenía todas las dependencias que muestran las fotografías anteriores a la Guerra Civil. Su crecimiento se prolongó durante siglos: el crucero, las capillas, los espacios del clero y las fundaciones particulares fueron modificando la organización inicial. Por eso la historia de la Iglesia Mayor no puede reducirse a una fecha de construcción. En sus muros se superponen las necesidades de una parroquia, las iniciativas de sus benefactores y las consecuencias de varias etapas de destrucción y recuperación."
+		        "El templo terminado en 1514 no tenía todas las dependencias que muestran las fotografías anteriores a la Guerra Civil. Su crecimiento se prolongó durante siglos: el crucero, las capillas, los espacios del clero y las fundaciones particulares fueron modificando la organización inicial. Por eso la historia de la Iglesia Mayor no puede reducirse a una fecha de construcción. En sus muros se superponen las necesidades de una parroquia, las iniciativas de sus benefactores y las consecuencias de varias etapas de destrucción y recuperación."
 		      ]
 		    },
 		    {
 		      "id": "arquitectura",
 		      "title": "El templo gótico-mudéjar y su organización interior",
 		      "paragraphs": [
-		        "El núcleo del siglo XVI respondía a la tradición gótico-mudéjar granadina. Se organizaba mediante una nave rectangular con grandes arcos, cuatro pares de capillas laterales entre los contrafuertes y una capilla mayor algo más ancha. La disposición concentraba la atención en la cabecera y permitía que los altares laterales se integraran en un espacio principal de lectura clara.",
-		        "Aquel primer edificio comprendía solo el cuerpo principal del templo actual, desde el testero de poniente, donde hoy está el coro, hasta el arco toral del crucero, donde cerraba con una pared de tapial. Estaba exento, con sus cuatro fachadas a la vista. Su planta era de cruz latina inscrita en un rectángulo: nave única con ocho capillas entre contrafuertes, capilla mayor rectangular y elevada, separada por el arco toral, y coro alto a los pies. Manuel Gómez-Moreno midió una nave de 23,5 metros de largo y 8,5 de ancho, y una capilla mayor de solo 9 metros de ancho por 4 de fondo, de modo que todo el espacio conducía la mirada hacia el altar.",
+		        "El núcleo del siglo XVI respondía a la tradición gótico-mudéjar granadina. Comprendía solo el cuerpo principal del templo actual, desde el testero de poniente, donde hoy está el coro, hasta el arco toral del crucero, donde cerraba con una pared de tapial. Estaba exento, con sus cuatro fachadas a la vista. Su planta era de cruz latina inscrita en un rectángulo: nave única con grandes arcos y ocho capillas entre contrafuertes, capilla mayor rectangular y elevada, algo más ancha que la nave y separada por el arco toral, y coro alto a los pies. Manuel Gómez-Moreno midió una nave de 23,5 metros de largo y 8,5 de ancho, y una capilla mayor de solo 9 metros de ancho por 4 de fondo, de modo que todo el espacio conducía la mirada hacia el altar.",
 		        "La construcción fue cuidadosa y rápida a la vez. Los cimientos, de cinco ladrillos de ancho, se rellenaron con ripio, cal y arena, y se dejaron endurecer casi un año. Sobre ellos se alzaron muros de unos 110 centímetros, con hiladas de ladrillo y cajones de mampostería y tapial. El exterior quedó sin enlucir, mientras que el interior recibió tres capas de revoco y después se encaló. La obra es básicamente mudéjar: ladrillo rojizo, casi sin vanos, y arcos diafragma apuntados del gótico final que dividen la nave en tramos con bóvedas de arista y descansan en pilares dórico-toscanos. Los restos de la mezquita todavía se aprecian en la zona oeste del edificio.",
 		        "Las fachadas eran muy sobrias, rotas solo por sencillas ventanas y dos portadas de ladrillo con arcos apuntados enmarcados por alfiz. La principal se abría en el testero sur, hacia la plaza mayor; la de los pies, en el hastial oeste, era más pequeña y quizá tuvo un friso de azulejos. Al principio no hubo torre: se aprovechó como campanario parte del antiguo alminar. En 1530 se levantó, en la esquina de los testeros norte y oeste, una torre cuadrada de cinco cuerpos de ladrillo y mampostería, con doble vano para las campanas en cada cara. El terremoto de 1804 la derribó y en su lugar se construyó el campanario actual.",
 		        "El interior primitivo era muy distinto del de hoy. El coro alto, sin sillería, descansaba sobre dos arcos ojivales apoyados en un pilar que en 1588 se sustituyó por una columna de jaspe. El altar mayor estaba muy elevado y se subía a él por una escalera de nueve peldaños, flanqueada por dos capillas abovedadas de propiedad particular. Su retablo era pequeño, de madera dorada y traza renacentista, y lo coronaba un crucificado negro conocido como Cristo de Guájar. La capilla bautismal ocupaba la última capilla del lado sur; en 1580 el cantero Pierre Macera le hizo un suelo de mármol y una pila de jaspe."
@@ -115,7 +114,7 @@ const translations = {
 		        "En diciembre de 1534 estaba establecida en la parroquia la Esclavitud del Santísimo Sacramento. La documentación reunida sobre esta corporación recuerda su dedicación al culto eucarístico y su acompañamiento de los entierros de sus hermanos con doce cirios. La dimensión sacramental y la funeraria estaban estrechamente relacionadas: la pertenencia a una hermandad comportaba obligaciones de culto y también formas de ayuda y acompañamiento en la muerte.",
 		        "La Esclavitud renovó sus constituciones en 1721, bajo el arzobispo Francisco Perea y Porras. Esta tradición permite situar la actual dimensión sacramental de la cofradía dentro de una historia parroquial mucho más larga. Se trata de una herencia de culto en el mismo templo; no equivale por sí sola a demostrar la continuidad jurídica entre todas las corporaciones que lo habitaron.",
 		        "La Encarnación fue también escenario y punto de partida del Santo Entierro. Tomás de Aquino y Mercado, sacerdote y capellán del templo, describió en 1650 las dos procesiones que salían de la iglesia el Viernes Santo: la de los nazarenos por la mañana y la del entierro de Cristo por la tarde. Su relato destaca la concurrencia de personas de otras poblaciones, testimonio de la proyección que ya tenían estas celebraciones.",
-		        "La relación entre la parroquia y la ciudad continuó en el siglo XVIII. El informe histórico de la cofradía recoge un acuerdo municipal de 1753 que destinaba seiscientos reales a la procesión del Santo Entierro. Al suspenderse la salida, los organizadores solicitaron emplear la ayuda en un nuevo sepulcro para el Yacente. El episodio muestra cómo culto, patrimonio y participación del Ayuntamiento se entrelazaban en torno a las celebraciones que nacían de la Iglesia Mayor."
+		        "La relación entre la parroquia y la ciudad continuó en el siglo XVIII. El informe histórico de la cofradía recoge un acuerdo municipal de 1753 que destinaba seiscientos reales a la procesión del Santo Entierro. Al suspenderse la salida, los organizadores solicitaron emplear la ayuda en un nuevo sepulcro para el Yacente, porque el paso de la urna estaba muy deteriorado. El episodio muestra cómo culto, patrimonio y participación del Ayuntamiento se entrelazaban en torno a las celebraciones que nacían de la Iglesia Mayor."
 		      ]
 		    },
 		    {
@@ -159,7 +158,7 @@ const translations = {
 		        "La destrucción de imágenes y enseres no debe confundirse con la catástrofe arquitectónica de enero de 1938. El día 21 de ese mes hicieron explosión las municiones almacenadas en la cripta de la capilla de los Dolores. La deflagración arrasó una parte del crucero y sus capillas, incluidas estructuras que habían resistido los daños anteriores. La fundación de Belluga desapareció como espacio construido.",
 		        "La explosión hundió la cubierta del crucero y abrió en el suelo un cráter de casi seis metros de profundidad, además de causar víctimas. Resistieron la nave central, la puerta mudéjar de la plaza de España, la torre de la Vela y parte de la antigua muralla.",
 		        "López-Guadalupe analiza las fotografías posteriores a la explosión y señala que el edificio quedó cortado a la altura del arco que comunicaba el crucero con el altar de Santa Teresa. El derrumbe alcanzó también la capilla vecina de San Juan Nepomuceno, de la que las imágenes permiten reconocer restos decorativos. La pérdida afectó así a un sector del templo, no únicamente a una capilla aislada.",
-		        "Las dos vistas fechadas en 1938 que acompañan este apartado muestran el exterior del crucero y las capillas arruinadas. La fotografía del interior conservada en el Archivo del Patronato de la Alhambra y Generalife aporta otro testimonio del estado del edificio, pero su fecha no está confirmada: se presenta como documento histórico sin adjudicarla a uno de esos episodios.",
+		        "Las dos vistas, fechadas en 1938, que acompañan este apartado muestran el exterior del crucero y las capillas arruinadas. La fotografía del interior conservada en el Archivo del Patronato de la Alhambra y Generalife aporta otro testimonio del estado del edificio, pero su fecha no está confirmada: se presenta como documento histórico sin adjudicarla a uno de esos episodios.",
 		        "La recuperación del templo devolvió a la ciudad un lugar de culto, pero no restituyó todo lo que había existido. La Noticia histórica de la cofradía sitúa la reapertura en febrero de 1943, con el crucero y la nave principal recuperados. La falta de medios impidió reconstruir las antiguas capillas. El edificio resultante conservó una parte esencial de la iglesia y dejó fuera espacios que habían definido su imagen y su vida durante siglos.",
 		        "La reconstrucción corrió a cargo del Servicio Nacional de Regiones Devastadas y la dirigió el arquitecto José Robles Jiménez. Siguió el diseño de Ambrosio de Vico para el crucero, aprovechó incluso las piedras y los ladrillos del desescombro y eliminó añadidos que desfiguraban la imagen primitiva del templo. Hoy la nave se divide en cinco tramos por arcos diafragma apuntados, con bóvedas de arista de ladrillo y profundas capillas entre los contrafuertes, cubiertas con terrazas transitables. El quinto tramo, con capillas dobles, fue el antiguo presbiterio y da paso a la ampliación de 1603 en forma de T: un crucero clasicista y un presbiterio de cabecera plana, muy luminosos, cubiertos con bóvedas vaídas."
 		      ]
@@ -223,7 +222,7 @@ const translations = {
 			title: "El altar de la Virgen y la capilla del Santo Sepulcro",
 			paragraphs: [
 				"La cofradía ha costeado los dos retablos en los que reciben culto sus imágenes titulares en la Iglesia Mayor: el altar de Nuestra Señora de los Dolores y el retablo de mármol de la capilla del Santo Sepulcro.",
-				"El altar de la Virgen es obra del escultor motrileño Manuel González Ligero. De estilo neobarroco, está realizado en madera con talla dorada y policromía que imita jaspes. Se bendijo el 31 de enero de 1960; la carta de la cofradía de 2006 lo fecha en 1959, mientras que la Noticia histórica recoge la fecha de su bendición.",
+				"El altar de la Virgen es obra del escultor motrileño Manuel González Ligero. De estilo neobarroco, está realizado en madera con talla dorada y policromía que imita jaspes. Se empezó a construir en 1959 y se bendijo el 31 de enero de 1960.",
 				"El altar se concibió para acoger a ambos titulares: bajo la Virgen se dispuso una hornacina cerrada con un cristal para albergar el cuerpo de Nuestro Padre Jesús. Este espacio dejó de utilizarse cuando se hizo la actual capilla del Santo Sepulcro y hoy permanece tapado.",
 				"Desde 1982 el Santo Sepulcro se venera, dentro de su urna procesional, en la capilla situada debajo del lugar que ocupaba el antiguo órgano de la Iglesia Mayor hasta su destrucción. En junio de 2005 se bendijo la capilla remozada y su retablo de mármol, diseñado por un hermano y costeado por la cofradía. El boceto, las fotografías del montaje y las de la bendición documentan esta reforma y su aportación al patrimonio artístico de la parroquia.",
 			],
@@ -284,14 +283,14 @@ const translations = {
 		intro: {
 			title: "Cómo se organiza",
 			paragraphs: [
-				"La cofradía se rige por su Cabildo General, formado por los hermanos, y por la Junta de Gobierno. Los documentos de la cofradía mencionan también el Cabildo de Oficiales. El arzobispo de Granada es Hermano Mayor nato.",
+				"La cofradía se rige por su Cabildo General, formado por los hermanos, y por la Junta de Gobierno. El arzobispo de Granada es Hermano Mayor nato.",
 				"Los hermanos y hermanas participan en el gobierno de la cofradía sin distinción.",
 			],
 			honoursLink: "Ver Títulos y Hermanos de Honor",
 		},
 		officers: {
 			title: "Cargos",
-			note: "La composición actual se publicará aquí cuando esté confirmada.",
+			note: "[PEND] La composición actual se publicará aquí cuando esté confirmada.",
 			items: {
 				hermanoMayor: "Comisario Presidente (hermano mayor)",
 				teniente: "Teniente de Hermano Mayor",
@@ -302,7 +301,7 @@ const translations = {
 		},
 		vocalias: {
 			title: "Vocalías",
-			paragraphs: ["Los documentos de la cofradía mencionan, entre otras, las vocalías de caridad, de formación y de juventud."],
+			paragraphs: ["La Junta de Gobierno reparte su trabajo en vocalías. Entre ellas están las de caridad, formación y juventud."],
 			items: {
 				caridad: "Vocalía de caridad",
 				formacion: "Vocalía de formación",
@@ -332,11 +331,17 @@ const translations = {
 		},
 		listTitle: "Presidentes de la cofradía",
 		items: [
-			{ date: "1931-1932", title: "Manuel Pérez Reyna", text: "Presidente de la cofradía en su fundación, con José Arroyo como vicesecretario. Encabezó las suscripciones para la primera salida y para la de 1932." },
-			{ date: "2006-2007", title: "Abraham Ortega Moreno", text: "Hermano mayor durante el LXXV aniversario fundacional, cuando la cofradía ofreció al rey D. Juan Carlos el título de Hermano Mayor Honorario, que aceptó el 31 de octubre de 2007." },
-			{ date: "2012", title: "Fernando Jiménez Artillo", text: "Bajo su mandato la cofradía incorporó al ajuar de Nuestra Señora de los Dolores el escudo del cardenal Belluga, en el 350 aniversario de su nacimiento." },
-			{ date: "2019", title: "María del Carmen Jiménez Artillo", text: "Hermana mayor en 2019, año en que el Ayuntamiento concedió a la cofradía la Medalla de Oro de Motril." },
-			{ date: "Hasta 2022", title: "José Joaquín Jerónimo Miranda", text: "Antiguo secretario y capataz, presidió la cofradía hasta 2022." },
+			{ date: "1935-1936", title: "Manuel Pérez Reina", text: "Presidente de la cofradía desde su fundación en 1931, con José Arroyo como vicesecretario. Encabezó las suscripciones para la primera salida y para la de 1932." },
+			{ date: "1947-1961", title: "Francisco Rubiño Herrera", text: "Depositario de la cofradía en 1935 y autor del proyecto del trono de Nuestra Señora de la Soledad. Bajo su mandato llegaron el nuevo Yacente de Domingo Sánchez Mesa, la Dolorosa de Antonio Illanes y el retablo de los titulares, bendecido en 1960." },
+			{ date: "1961-1966", title: "Joaquín Robles Estévez", text: "En octubre de 1961, año en que comenzó su mandato, la cofradía nombró Hermanos de Honor a su antecesor, Francisco Rubiño Herrera, y a Miguel Chinchilla Bueno, y entregó su primera medalla de Hermano de Honor." },
+			{ date: "1966-1974", title: "Fernando Valdivieso González", text: "Presidió la cofradía en los años posteriores al Concilio, de crisis para la religiosidad popular. En 1974, último año de su mandato, se suspendió la salida procesional." },
+			{ date: "1975-1988", title: "Francisco Posadas Estévez", text: "En 1975 la cofradía volvió a la calle con el paso de la Urna. Durante su mandato los jóvenes cofrades impulsaron la recuperación y entre 1982 y 1986 se renovó por completo el paso del Santo Sepulcro." },
+			{ date: "1988-1997", title: "Francisco Blasco Rojas", text: "Figuraba ya entre los cofrades de 1948, el año en que salió por primera vez el nuevo Yacente. Durante su mandato se emprendió, en 1989, la reforma del paso de Nuestra Señora de los Dolores." },
+			{ date: "1997-2005", title: "Juan Luis Valdivieso Amate", text: "En junio de 2005, año en que concluyó su mandato, se bendijo la capilla remozada del Santo Sepulcro, con su nuevo retablo de mármol." },
+			{ date: "2005-2010", title: "Abraham Ortega Moreno", text: "Hermano mayor durante el LXXV aniversario fundacional, cuando la cofradía ofreció al rey D. Juan Carlos el título de Hermano Mayor Honorario, que aceptó el 31 de octubre de 2007." },
+			{ date: "2010-2015", title: "Fernando Jiménez Artillo", text: "Bajo su mandato la cofradía incorporó al ajuar de Nuestra Señora de los Dolores el escudo del cardenal Belluga, en el 350 aniversario de su nacimiento." },
+			{ date: "2015-2019", title: "María del Carmen Jiménez Artillo", text: "Hermana mayor cuando el Ayuntamiento concedió a la cofradía, en febrero de 2019, la Medalla de Oro de Motril." },
+			{ date: "2019-2021", title: "José Joaquín Jerónimo Miranda", text: "Antiguo secretario y capataz de la cofradía, sucedió a María del Carmen Jiménez Artillo." },
 			{ date: "Desde 2022", title: "David Correa Galeote", text: "Hermano mayor actual. Durante su mandato se ha conmemorado el LXXV aniversario de Nuestro Padre Jesús en su Santo Sepulcro, se ha estrenado el nuevo techo de palio de la Virgen y ha nacido la procesión del Grupo Joven con María Santísima de la Caridad." },
 		],
 	},
@@ -388,7 +393,7 @@ const translations = {
 			title: "Hermano Mayor nato",
 			paragraphs: [
 				"El arzobispo de Granada es Hermano de Honor y Hermano Mayor nato de la cofradía. Así lo establecían ya las primeras Constituciones de 1935 (art. 7) y lo mantienen los Estatutos de 1997 (Estatutos de la Cofradía, art. 13).",
-				"Según el informe de la cofradía de 2019, han ocupado este título el cardenal Agustín Parrado y García y los arzobispos Balbino Santos Olivera, Rafael García y García de Castro, Emilio Benavent Escuín, José Méndez Asensio, Antonio Cañizares Llovera y Francisco Javier Martínez Fernández.",
+				"Han ocupado este título el cardenal Agustín Parrado y García y los arzobispos Balbino Santos Olivera, Rafael García y García de Castro, Emilio Benavent Escuín, José Méndez Asensio, Antonio Cañizares Llovera, Francisco Javier Martínez Fernández y José María Gil Tamayo.",
 			],
 		},
 		honorario: {
@@ -445,7 +450,7 @@ const translations = {
 		medal: {
 			title: "La medalla",
 			paragraphs: [
-				"La medalla de hermano es una pieza circular de metal plateado que resume el misterio titular. En la parte inferior aparece, en medio relieve, el Cristo Yacente tendido, con la cabeza reclinada hacia la derecha, los ojos cerrados y la herida del costado. En la parte superior figura el escudo de la cofradía, con la cruz potenzada, la corona de espinas y los instrumentos de la Pasión. La rodea la leyenda \"COFRADÍA DEL SANTO SEPULCRO · MOTRIL ·\". Pende de un cordón trenzado de seda blanca.",
+				"La medalla de hermano es una pieza circular de metal plateado que resume el misterio titular. En la parte inferior aparece, en medio relieve, el Cristo Yacente tendido, con la cabeza reclinada hacia la derecha, los ojos entreabiertos y la herida del costado. En la parte superior figura el escudo de la cofradía, con la cruz potenzada, la corona de espinas y los instrumentos de la Pasión. La rodea la leyenda \"COFRADÍA DEL SANTO SEPULCRO · MOTRIL ·\". Pende de un cordón trenzado de seda blanca.",
 				"La cofradía concede además una medalla de Hermano de Honor a las personas e instituciones que distingue. La primera se entregó el 12 de octubre de 1961 al ministro de la Vivienda, José María Martínez Sánchez-Arjona. Distinta de ambas es la Medalla de Oro de Motril, que el Ayuntamiento concedió a la cofradía en 2019.",
 			],
 		},
@@ -494,7 +499,7 @@ const translations = {
 		navidad: {
 			title: "Campaña de Navidad para Jesús Abandonado",
 			paragraphs: [
-				"Desde la Navidad de 2027, y cada año en adelante, el Grupo Joven organiza una campaña a favor de Jesús Abandonado, la asociación benéfico-social Nuestra Señora de la Cabeza, con la que la cofradía colabora desde el LXXV aniversario.",
+				"A partir de la Navidad de 2027, y cada año en adelante, el Grupo Joven organizará una campaña a favor de Jesús Abandonado, la asociación benéfico-social Nuestra Señora de la Cabeza, con la que la cofradía colaborará con motivo del LXXV aniversario.",
 			],
 		},
 		viernes: {
@@ -525,7 +530,7 @@ const translations = {
 		who: {
 			title: "Quién puede ser hermano",
 			paragraphs: [
-				"Los hermanos y hermanas participan en el gobierno de la cofradía sin distinción. Los hermanos se agrupan en torno a los fines de la cofradía: el culto, la formación, la fraternidad y la caridad.",
+				"Puede solicitar su ingreso cualquier fiel católico que quiera compartir los fines de la cofradía: el culto, la formación, la fraternidad y la caridad. Hermanos y hermanas participan en la vida y en el gobierno de la cofradía sin distinción.",
 			],
 			finesLink: "Ver los fines de la cofradía",
 			requirements: "Requisitos",

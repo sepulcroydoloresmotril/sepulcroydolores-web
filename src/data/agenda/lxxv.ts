@@ -43,7 +43,7 @@ export const lxxvEvents: AgendaEvent[] = [
 	{
 		id: "lxxv-triduo",
 		date: "2027-09-15",
-		endDate: "2027-09-18",
+		endDate: "2027-09-17",
 		title: { es: es.triduo.title, en: en.triduo.title },
 		place,
 		description: { es: es.triduo.description, en: en.triduo.description },

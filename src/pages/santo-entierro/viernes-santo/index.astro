@@ -1,5 +1,6 @@
 ---
 import ContentPage from "../../../components/page/ContentPage.astro";
+import ProseFigure from "../../../components/page/ProseFigure.astro";
 import ProseSection from "../../../components/page/ProseSection.astro";
 import FactList from "../../../components/page/FactList.astro";
 import Figure from "../../../components/page/Figure.astro";
@@ -16,6 +17,8 @@ const portadores = t.costaleros;
 const h2 = "font-garamond font-semibold text-brand-black dark:text-brand-pearl !normal-case !text-3xl sm:!text-4xl !leading-tight";
 const buttonClass =
 	"inline-flex items-center justify-center rounded-full bg-brand-red px-6 py-3 font-lato text-sm font-bold uppercase tracking-[0.12em] !text-brand-pearl !no-underline transition hover:bg-brand-red/90 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent focus-visible:ring-offset-2";
+/* En /theme-r/ las fotos siguen las reglas de ProseFigure; el diseño actual no cambia. */
+const rompedor = Astro.locals.theme === "rompedor";
 ---
 
 <ContentPage
@@ -45,15 +48,29 @@ const buttonClass =
 			]}
 		/>
 	</section>
+	{rompedor ? (
+		<ProseFigure id="ver-la-procesion" title={horario.advice.title} paragraphs={[horario.advice.text]} {locale} photos={["alzada2010"]}>
+			<p slot="after-text"><a href={localizedPath("/actualidad/agenda", locale)}>{translations.cultos.calendario.agenda.link}</a></p>
+		</ProseFigure>
+	) : (
+	<>
 	<ProseSection id="ver-la-procesion" title={horario.advice.title} paragraphs={[horario.advice.text]}>
 		<p>
 			<a href={localizedPath("/actualidad/agenda", locale)}>{translations.cultos.calendario.agenda.link}</a>
 		</p>
 	</ProseSection>
 	<Figure image="alzada2010" locale={locale} class="max-w-3xl" />
+	</>
+	)}
 
 	<ProseSection id="cortejo" title={cortejo.title} paragraphs={cortejo.order.paragraphs} />
 
+	{rompedor ? (
+		<ProseFigure id="pasos" title={cortejo.pasos.title} paragraphs={cortejo.pasos.paragraphs} {locale} photos={["pasosInterior", "pasoVirgen2006"]}>
+			<p slot="after-text" class="flex flex-wrap gap-x-8 gap-y-3">{cortejo.pasos.links.map((link) => <a href={localizeHref(link.href, locale)}>{link.label} →</a>)}</p>
+		</ProseFigure>
+	) : (
+	<>
 	<ProseSection id="pasos" title={cortejo.pasos.title} paragraphs={cortejo.pasos.paragraphs}>
 		<ul class="!mt-6 !ml-0 !list-none flex flex-wrap items-baseline gap-x-8 gap-y-3 !p-0">
 			{cortejo.pasos.links.map((link) => (
@@ -62,6 +79,8 @@ const buttonClass =
 		</ul>
 	</ProseSection>
 	<ImageGallery images={["pasosInterior", "pasoVirgen2006"]} locale={locale} />
+	</>
+	)}
 
 	<ProseSection id="portadores" title={portadores.quienes.title} paragraphs={portadores.quienes.paragraphs} />
 	<section aria-labelledby="datos-pasos" class="max-w-3xl">
@@ -77,11 +96,19 @@ const buttonClass =
 			]}
 		/>
 	</section>
+	{rompedor ? (
+		<ProseFigure id="apuntarse" title={portadores.apuntarse.title} paragraphs={portadores.apuntarse.paragraphs} {locale} figures={[{ image: "portadores", column: true, before: 0 }]}>
+			<p slot="after-text"><a href={localizedPath("/contacto", locale)} class={buttonClass}>{portadores.apuntarse.contact}</a></p>
+		</ProseFigure>
+	) : (
+	<>
 	<ProseSection id="apuntarse" title={portadores.apuntarse.title} paragraphs={portadores.apuntarse.paragraphs}>
 		<p>
 			<a href={localizedPath("/contacto", locale)} class={buttonClass}>{portadores.apuntarse.contact}</a>
 		</p>
 	</ProseSection>
 	<Figure image="portadores" locale={locale} class="max-w-3xl" />
+	</>
+	)}
 
 </ContentPage>

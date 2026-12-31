@@ -106,7 +106,7 @@ const englishSharedTranslations = {
 		},
 	},
 	common: {
-		pending: "To be completed",
+		pending: "[PEND] To be completed",
 		pendingMissing: "Still to be completed:",
 		readMore: "Read more",
 		viewAll: "View all",

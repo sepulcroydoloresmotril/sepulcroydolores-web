@@ -68,7 +68,7 @@ const translations = {
 				title: "Signos sacramentales de la cofradía",
 				paragraphs: [
 					"El carácter sacramental se hace visible en los cortejos de la cofradía. La \"bacalá\", bordada en oro y con el escudo de la cofradía en su parte inferior, es la insignia que identifica a la corporación como hermandad sacramental. Figura en la procesión del Viernes Santo y acompaña a la procesión de las Espigas.",
-					"En el Corpus Christi la cofradía acompaña cada año al Santísimo en el cortejo procesional y levanta además su propio altar en el recorrido de la procesión.",
+					"En el Corpus Christi la cofradía acompaña cada año al Santísimo en el cortejo procesional y, en diversas ocasiones, ha levantado además su propio altar en el recorrido de la procesión.",
 				],
 			},
 			{
@@ -143,7 +143,8 @@ const translations = {
 					"Los restauradores fijaron la policromía levantada con cola, papel de seda y espátula térmica, y limpiaron la superficie respetando la pátina original, parte esencial del color que quiso el escultor. La suciedad se concentraba en los brazos, por la manipulación de la imagen.",
 					"Se reparó la grieta del ensamble del hombro derecho, se sellaron pequeñas fisuras del cabello y se reintegraron las pérdidas de color. También se cambió el perno de sujeción de la espalda, que desgastaba la madera, por un sistema de acero inoxidable. El 21 de marzo de 2009 el Cristo restaurado se presentó al público en la capilla de la Hermandad de la Quinta Angustia, en la Magdalena de Sevilla, antes de volver a Motril.",
 				],
-				gallery: ["yacenteRestauracion01", "yacenteRestauracion02", "yacenteRestauracion03", "yacenteRestauracion05", "yacenteRestauracion07", "yacenteRestaurado2009", "yacenteRx1", "yacenteRx2", "yacenteRx3"],
+				sameEvent: true,
+				gallery: ["yacenteRx1", "yacenteRx2", "yacenteRx3", "yacenteRestauracion01", "yacenteRestauracion02", "yacenteRestauracion03", "yacenteRestauracion05", "yacenteRestauracion07", "yacenteRestaurado2009"],
 			},
 			{
 				id: "autor",
@@ -227,7 +228,7 @@ const translations = {
 				id: "autor",
 				title: "El autor: Antonio Illanes Rodríguez",
 				paragraphs: [
-					"Antonio Illanes Rodríguez nació en Umbrete (Sevilla) el 9 de octubre de 1901. Se formó en la Escuela de Artes y Oficios de Sevilla con el escultor Francisco Marco, a quien siempre consideró su maestro, y completó su formación con una beca en París. En 1929 el rey Alfonso XIII le impuso la Orden Civil por su trabajo para la Exposición Iberoamericana de Sevilla.",
+					"Antonio Illanes Rodríguez nació en Umbrete (Sevilla) el 9 de octubre de 1901. Se formó en la Escuela de Artes y Oficios de Sevilla con el escultor Francisco Marco, a quien siempre consideró su maestro, y completó su formación con una beca en París.",
 					"Su obra más conocida es la imaginería para las hermandades de Semana Santa, sobre todo tras la guerra, cuando tantas imágenes tuvieron que reponerse. En Sevilla son suyos el Cristo de las Aguas, con el que obtuvo en 1942 el primer premio de la Exposición de Arte Sacro de Madrid, Nuestro Padre Jesús de la Victoria y Nuestra Señora de la Paz, de la Hermandad de la Paz, Nuestro Padre Jesús de las Penas de San Roque y la Virgen de las Tristezas de la Vera-Cruz. Trabajó también para Morón de la Frontera, Dos Hermanas, Andújar, Ciudad Real y muchas otras localidades.",
 					"Fue además escultor de temas profanos en bronce, piedra y madera, académico de la Real Academia de Bellas Artes de Santa Isabel de Hungría y autor de varios libros de recuerdos, como Del viejo estudio y Del nuevo estudio. Murió en Sevilla el 2 de mayo de 1976.",
 				],
@@ -313,7 +314,7 @@ const translations = {
 					"Israel Cornejo Sánchez nació en Vélez-Málaga en 1979. Se formó en talla en madera y dorado en la Escuela de Arte San Telmo de Málaga y estudió en la Universidad de Málaga. Su primera obra fue una imagen de la Virgen para Cieza, en el año 2000, y su primer encargo en su ciudad natal fue para la cofradía de los Vigías de Vélez-Málaga.",
 					"Desde entonces su obra ha llegado a numerosas hermandades andaluzas y de otras regiones. En Málaga ha realizado, entre otras, el grupo del Santo Traslado (2011) y María Santísima de la Candelaria; en Granada, Nuestra Señora de los Remedios para la Hermandad de los Estudiantes (2005); y en Caravaca de la Cruz, la Virgen de la Piedad (2012). María Santísima de la Caridad, entregada a la cofradía en marzo de 2024, es su obra para el Grupo Joven del Santo Sepulcro.",
 				],
-				figures: ["caridadRostro", "caridadBusto"],
+				images: ["retratoIsraelCornejo"],
 			},
 
 		],

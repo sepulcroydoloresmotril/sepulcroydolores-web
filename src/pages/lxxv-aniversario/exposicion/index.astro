@@ -1,5 +1,7 @@
 ---
+import RompedorAxes from "../../../themes/rompedor/Axes.astro";
 import ContentPage from "../../../components/page/ContentPage.astro";
+import ProseFigure from "../../../components/page/ProseFigure.astro";
 import ProseSection from "../../../components/page/ProseSection.astro";
 import FactList from "../../../components/page/FactList.astro";
 import Callout from "../../../components/page/Callout.astro";
@@ -10,6 +12,8 @@ const locale: Locale = Astro.props.locale ?? getLocale(Astro.url.pathname);
 const translations = getTranslations(locale);
 const t = translations.lxxv.exposicion;
 const h = "font-garamond font-semibold text-brand-black dark:text-brand-pearl !normal-case !text-2xl !leading-tight";
+/* En /theme-r/ las fotos siguen las reglas de ProseFigure; el diseño actual no cambia. */
+const rompedor = Astro.locals.theme === "rompedor";
 ---
 
 <ContentPage
@@ -27,6 +31,9 @@ const h = "font-garamond font-semibold text-brand-black dark:text-brand-pearl !n
 	<Callout variant="note">{translations.lxxv.common.programNote}</Callout>
 	<ProseSection paragraphs={t.intro} />
 
+	{rompedor ? (
+		<RompedorAxes id="ambitos" {locale} title={t.ambitosTitle} items={t.ambitos.map((ambito) => ({ title: ambito.title, text: ambito.text }))} />
+	) : (
 	<section aria-labelledby="ambitos">
 		<h2 id="ambitos" class="font-garamond font-semibold text-brand-black dark:text-brand-pearl !normal-case !text-3xl sm:!text-4xl !leading-tight">{t.ambitosTitle}</h2>
 		<ol class="mt-6 grid list-none gap-5 p-0 sm:grid-cols-2">
@@ -41,6 +48,7 @@ const h = "font-garamond font-semibold text-brand-black dark:text-brand-pearl !n
 			}
 		</ol>
 	</section>
+	)}
 
 	<section aria-labelledby="datos" class="max-w-3xl">
 		<h2 id="datos" class="font-garamond font-semibold text-brand-black dark:text-brand-pearl !normal-case !text-3xl sm:!text-4xl !leading-tight">{t.factsTitle}</h2>
@@ -55,5 +63,11 @@ const h = "font-garamond font-semibold text-brand-black dark:text-brand-pearl !n
 		/>
 	</section>
 
+	{rompedor ? (
+		<ProseFigure paragraphs={[]} {locale} photos={["retratoBelluga1762", "altarBendicionDolorosa1952"]} />
+	) : (
+	<>
 	<ImageGallery images={["retratoBelluga1762", "altarBendicionDolorosa1952"]} locale={locale} />
+	</>
+	)}
 </ContentPage>

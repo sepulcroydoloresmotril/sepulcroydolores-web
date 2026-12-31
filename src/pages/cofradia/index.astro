@@ -4,6 +4,7 @@ import ProseSection from "../../components/page/ProseSection.astro";
 import CardGrid from "../../components/page/CardGrid.astro";
 import CtaButtons from "../../components/page/CtaButtons.astro";
 import { getLocale, getTranslations, type Locale } from "../../lib/i18n";
+import RompedorHeirs from "../../themes/rompedor/Heirs.astro";
 
 const locale: Locale = Astro.props.locale ?? getLocale(Astro.url.pathname);
 const translations = getTranslations(locale);
@@ -24,7 +25,14 @@ const c = t.cards;
 	heroImage="alzada2010"
 	image="escudoCofradia"
 >
-	<ProseSection id="quienes-somos" title={t.about.title} paragraphs={t.about.paragraphs} />
+	{Astro.locals.theme === "rompedor" ? (
+		<>
+			<ProseSection id="quienes-somos" title={t.about.title} paragraphs={t.about.paragraphs.slice(0, 3).map((text) => text.replace(/:$/, "."))} />
+			<RompedorHeirs locale={locale} paragraphs={t.about.paragraphs.slice(3).map((text) => text.replace(/^(?:Y|And) (.)/, (_, first) => first.toUpperCase()))} />
+		</>
+	) : (
+		<ProseSection id="quienes-somos" title={t.about.title} paragraphs={t.about.paragraphs} />
+	)}
 
 	<section aria-labelledby="paginas">
 		<h2 id="paginas" class="mb-6 font-garamond font-semibold text-brand-black dark:text-brand-pearl !normal-case !text-3xl sm:!text-4xl !leading-tight">{t.pagesTitle}</h2>

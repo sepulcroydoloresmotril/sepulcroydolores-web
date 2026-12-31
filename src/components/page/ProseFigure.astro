@@ -1,0 +1,223 @@
+---
+/**
+ * Una sección de texto con sus fotos intercaladas entre los párrafos, sin partirla en
+ * varias secciones (así no se abren huecos a mitad de apartado).
+ *
+ * Cada foto se coloca antes del párrafo `before` (0 = antes del primero; igual al número de
+ * párrafos = al final). Con `side` va al lado de los párrafos que la siguen, hasta la próxima
+ * foto (para verticales y cuadradas); sin `side` ocupa su ancho normal entre párrafos.
+ * Con `pair` van las dos juntas entre párrafos, a la misma altura y con anchos proporcionales,
+ * ocupando todo el ancho del texto (las dos columnas en el tema Rompedor).
+ *
+ * Diseño actual: la foto lateral flota y el texto la rodea.
+ * Tema Rompedor: el texto va en dos columnas iguales y la foto lateral ocupa una de ellas,
+ * con el mismo ancho que las columnas de texto.
+ * En móvil todas van entre párrafos a su tamaño normal.
+ * Contenido propio (citas, párrafos con enlaces a mitad de frase) va en el slot, antes de los párrafos y las fotos.
+ */
+import ProseSection from "./ProseSection.astro";
+import Figure from "./Figure.astro";
+import ImageGallery from "./ImageGallery.astro";
+import { images, type ImageKey } from "../../data/images";
+import { isImageVisible } from "../../lib/images";
+import { photoDate } from "../../themes/rompedor/photoDate";
+import { localizedPath, type Locale } from "../../lib/i18n";
+
+interface InlineFigure {
+	image: ImageKey;
+	/** Foto o fotos que acompañan a `image`: van todas juntas en una fila, a la misma altura. */
+	pair?: ImageKey | ImageKey[];
+	before: number;
+	side?: "left" | "right";
+	/** Una foto sola al ancho de una columna aunque sea horizontal (pequeña o casi cuadrada). */
+	column?: boolean;
+	caption?: string | false;
+}
+
+/** Un párrafo: texto, o texto seguido de un enlace interno. */
+type Paragraph = string | { text: string; link: string; href: string };
+
+interface Props {
+	locale: Locale;
+	paragraphs: readonly Paragraph[];
+	figures?: InlineFigure[];
+	/**
+	 * Fotos del apartado, en orden de fecha, para colocarlas al final con las reglas de /theme-r/:
+	 * una sola, en la columna izquierda con el pie al lado; varias, de dos en dos (tres en una fila
+	 * si son tres y al menos dos verticales); la que sobre, horizontal a todo el ancho o vertical en
+	 * una columna con el pie al lado.
+	 */
+	photos?: readonly string[];
+	/**
+	 * Las fotos son de un mismo acto aunque no todas tengan fecha (p. ej. una restauración): se
+	 * respeta su orden y, en filas seguidas de horizontal y vertical, la vertical cambia de lado.
+	 */
+	sameEvent?: boolean;
+	/** Todas las fotos son del mismo día aunque alguna no lleve fecha: se alternan horizontal y vertical. */
+	sameDate?: boolean;
+	title?: string;
+	id?: string;
+	level?: 2 | 3;
+}
+
+const { locale, paragraphs, figures: manual = [], photos = [], sameEvent = false, sameDate = false, title, id, level } = Astro.props;
+
+/* Dos fotos de la misma orientación van al mismo tamaño, una en cada columna (el centro de la
+   fila coincide con el de las columnas de texto). Con orientaciones distintas, cada una toma
+   el ancho que pide su proporción y comparten altura. */
+const orientationOf = (key: ImageKey) => {
+	const ratio = images[key].src.width / images[key].src.height;
+	return ratio > 1.08 ? "landscape" : ratio < 0.92 ? "portrait" : "square";
+};
+const pairKeys = (figure: InlineFigure) => [figure.image, ...[figure.pair!].flat()];
+const evenPair = (figure: InlineFigure) => {
+	const keys = pairKeys(figure);
+	return keys.length === 2 && new Set(keys.map(orientationOf)).size === 1;
+};
+const pairRatio = (figure: InlineFigure) => {
+	const keys = pairKeys(figure);
+	return keys.reduce((sum, key) => sum + images[key].src.width / images[key].src.height, 0) / keys.length;
+};
+
+/* Reglas de fotos de /theme-r/ (memoria del proyecto: web-reglas-fotos-rompedor). */
+function autoLayout(keys: ImageKey[], before: number): InlineFigure[] {
+	const shown = keys.filter(isImageVisible);
+	if (shown.length === 0) return [];
+	if (shown.length === 1) return [{ image: shown[0], before, column: true }];
+	const vertical = (key: ImageKey) => orientationOf(key) !== "landscape";
+	if (shown.length === 3 && shown.filter(vertical).length >= 2) return [{ image: shown[0], pair: [shown[1], shown[2]], before }];
+	/* Misma fecha: filas alternas horizontal-vertical y vertical-horizontal mientras haya de las dos. */
+	const dateOf = (key: ImageKey) => JSON.stringify(photoDate(images[key], locale) ?? null);
+	let ordered = shown;
+	if (sameDate || new Set(shown.map(dateOf)).size === 1) {
+		const horizontals = shown.filter((key) => !vertical(key));
+		const verticals = shown.filter(vertical);
+		ordered = [];
+		for (let row = 0; horizontals.length && verticals.length; row++) {
+			const [h, v] = [horizontals.shift()!, verticals.shift()!];
+			ordered.push(...(row % 2 === 0 ? [h, v] : [v, h]));
+		}
+		ordered.push(...horizontals, ...verticals);
+	}
+	const result: InlineFigure[] = [];
+	let index = 0;
+	let mixedRows = 0;
+	for (; ordered.length - index >= 2; index += 2) {
+		let [first, second] = [ordered[index], ordered[index + 1]];
+		if (sameEvent && vertical(first) !== vertical(second)) {
+			if (vertical(first) !== (mixedRows % 2 === 1)) [first, second] = [second, first];
+			mixedRows++;
+		} else mixedRows = 0;
+		result.push({ image: first, pair: second, before });
+	}
+	if (index < ordered.length) result.push({ image: ordered[index], before });
+	return result;
+}
+const figures = [...manual, ...autoLayout(photos as ImageKey[], paragraphs.length)];
+
+type Group =
+	| { kind: "text"; paragraphs: Paragraph[] }
+	| { kind: "side"; figure: InlineFigure; paragraphs: Paragraph[] }
+	| { kind: "block"; figure: InlineFigure }
+	| { kind: "pair"; figure: InlineFigure };
+
+/* Agrupa los párrafos: texto suelto, texto con foto al lado o foto entre párrafos. */
+const groups: Group[] = [];
+let current: Group | undefined;
+for (let index = 0; index <= paragraphs.length; index++) {
+	for (const figure of figures.filter((item) => item.before === index)) {
+		if (figure.pair) {
+			groups.push({ kind: "pair", figure });
+			current = undefined;
+		} else if (figure.side) {
+			current = { kind: "side", figure, paragraphs: [] };
+			groups.push(current);
+		} else {
+			groups.push({ kind: "block", figure });
+			current = undefined;
+		}
+	}
+	if (index === paragraphs.length) break;
+	if (!current || current.kind === "block") {
+		current = { kind: "text", paragraphs: [] };
+		groups.push(current);
+	}
+	current.paragraphs.push(paragraphs[index]);
+}
+/* Enlaces y otros añadidos al texto: tras el último bloque de texto, antes de las fotos finales. */
+const lastText = groups.map((group) => group.kind === "text" || group.kind === "side").lastIndexOf(true);
+---
+
+<ProseSection {id} {title} {level} class="prose-with-figures">
+	<slot />
+	{lastText < 0 && <slot name="after-text" />}
+	{
+		groups.map((group, groupIndex) => [
+			group.kind === "pair" ? (
+				<div class:list={["pf-pair", { "pf-pair--even": evenPair(group.figure) }]} style={evenPair(group.figure) ? `--pf-ratio: ${pairRatio(group.figure).toFixed(4)}` : undefined}>
+					<ImageGallery images={pairKeys(group.figure)} {locale} columns={3} />
+				</div>
+			) : group.kind === "block" ? (
+				<Figure image={group.figure.image} {locale} caption={group.figure.caption} class:list={["pf-block", { "pf-block--column": group.figure.column }]} />
+			) : group.kind === "side" ? (
+				<div class:list={["pf-side", `pf-side--${group.figure.side}`]}>
+					<Figure image={group.figure.image} {locale} caption={group.figure.caption} class="pf-figure" sizes="(min-width: 768px) 320px, 100vw" />
+					<div class="pf-text space-y-5">{group.paragraphs.map((paragraph) => typeof paragraph === "string" ? <p>{paragraph}</p> : <p>{paragraph.text && `${paragraph.text} `}<a href={localizedPath(paragraph.href, locale)}>{paragraph.link} →</a></p>)}</div>
+				</div>
+			) : (
+				<div class="pf-text space-y-5" data-count={group.paragraphs.length}>
+					{group.paragraphs.map((paragraph) => typeof paragraph === "string" ? <p>{paragraph}</p> : <p>{paragraph.text && `${paragraph.text} `}<a href={localizedPath(paragraph.href, locale)}>{paragraph.link} →</a></p>)}
+				</div>
+			),
+			groupIndex === lastText && <slot name="after-text" />,
+		])
+	}
+</ProseSection>
+
+<style is:global>
+	.prose-with-figures .pf-side { display: flow-root; }
+	.prose-with-figures .pf-figure { margin-bottom: 2rem; }
+	.prose-with-figures .pf-block { margin-block: 2rem; }
+	.prose-with-figures .pf-pair { margin-block: 2rem; }
+	/* La galería no es una lista de texto: sin la sangría ni la separación de las viñetas. */
+	.prose-section.prose-with-figures .pf-pair ul { padding-left: 0; list-style: none; }
+	.prose-section.prose-with-figures .pf-pair ul > li + li { margin-top: 0; }
+	/* Misma orientación: dos columnas iguales, con el mismo hueco que el texto, y la misma
+	   proporción para las dos fotos (cover: un recorte mínimo, al ser de la misma orientación). */
+	.prose-with-figures .pf-pair--even .photo-grid { column-gap: 2.5rem; }
+	@media (min-width: 640px) { .prose-with-figures .pf-pair--even .photo-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+	/* Solo las miniaturas: el visor (dentro de la misma galería) muestra la foto entera. */
+	.prose-with-figures .pf-pair--even .album-thumb img { width: 100%; height: auto; aspect-ratio: var(--pf-ratio); object-fit: cover; }
+	@media (min-width: 768px) {
+		.prose-with-figures .pf-side--right .pf-figure { float: right; width: 15rem; margin: 0.4rem 0 1.5rem 2.5rem; }
+		.prose-with-figures .pf-side--left .pf-figure { float: left; width: 15rem; margin: 0.4rem 2.5rem 1.5rem 0; }
+	}
+
+	/* Tema Rompedor: la misma rejilla de dos columnas que los textos breves. */
+	@media (min-width: 1000px) {
+		html.theme-r .prose-with-figures .pf-text { columns: 2; column-gap: 2.5rem; }
+		html.theme-r .prose-with-figures .pf-text > p { break-inside: avoid; }
+		/* En dos columnas, el espacio entre párrafos va debajo: si fuera encima, la primera línea
+		   de la columna derecha empezaría más abajo que la de la izquierda. Relleno, no margen:
+		   Safari pasa el margen inferior a la cabeza de la columna siguiente. */
+		html.theme-r .prose-with-figures .pf-text:not(.pf-side .pf-text) > p { margin-block: 0 !important; padding-bottom: 1.25rem; }
+		html.theme-r .prose-with-figures .pf-text:not(.pf-side .pf-text) > p:last-child { padding-bottom: 0; }
+		/* Un párrafo solo no se parte entre columnas: ocupa la primera. */
+		html.theme-r .prose-with-figures .pf-text[data-count="1"] { columns: auto; }
+		html.theme-r .prose-with-figures .pf-text[data-count="1"] > p { width: calc(50% - 1.25rem); }
+		html.theme-r .prose-with-figures .pf-text > p { max-width: none; }
+		html.theme-r .prose-with-figures .pf-side { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 2.5rem; align-items: start; }
+		html.theme-r .prose-with-figures .pf-side .pf-text { columns: auto; }
+		html.theme-r .prose-with-figures .pf-side .pf-figure { float: none; width: auto; margin: 0.4rem 0 0; }
+		html.theme-r .prose-with-figures .pf-side--right .pf-figure { order: 2; }
+		/* Una foto horizontal sola ocupa el ancho de las dos columnas. */
+		html.theme-r .prose-with-figures .pf-block[data-orientation="landscape"]:not(.pf-block--column) .fig-inner { max-width: none; }
+		/* Una vertical o cuadrada sola, al ancho de una columna (el pie, al lado). */
+		html.theme-r .prose-with-figures :is(.pf-block:not([data-orientation="landscape"]), .pf-block--column) .fig-inner { --fig-max: calc(50% - 1.25rem) !important; }
+		/* Horizontal sola en una columna: el pie al lado, tan estrecho como el de las verticales. */
+		html.theme-r .prose-with-figures .pf-block--column[data-orientation="landscape"] .fig-inner { max-width: none; display: grid; grid-template-columns: minmax(0, calc(50% - 1.25rem)) minmax(12rem, 16.25rem); column-gap: 1.75rem; align-items: end; }
+		html.theme-r .prose-with-figures .pf-block--column[data-orientation="landscape"] .fig-caption { margin-top: 0; display: flex; flex-direction: column; justify-content: flex-end; gap: 1.5rem; }
+		/* Como en los pies laterales del tema: el filete, encima del texto. */
+		html.theme-r .prose-with-figures .pf-block--column[data-orientation="landscape"] .fig-caption-body { padding: 1rem 0 0; border-left: 0; border-top: 4px solid var(--red); }
+	}
+</style>

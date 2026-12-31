@@ -2,12 +2,13 @@
 import ContentPage from "../../components/page/ContentPage.astro";
 import ProseSection from "../../components/page/ProseSection.astro";
 import FactList from "../../components/page/FactList.astro";
+import { phone } from "../../data/contact";
 import { getLocale, getTranslations, type Locale } from "../../lib/i18n";
 
 const locale: Locale = Astro.props.locale ?? getLocale(Astro.url.pathname);
 const translations = getTranslations(locale);
 const t = translations.contacto;
-const email = "admin@sepulcroydoloresmotril.es";
+const email = "secretaria@sepulcroydoloresmotril.es";
 const additionalEmail = "cofradiasepulcroydoloresmotril@gmail.com";
 const mailto = `mailto:${email}?subject=${encodeURIComponent(t.form.subject)}`;
 // Centro de Motril (sin marcador): la ubicación exacta se busca con el enlace inferior.
@@ -35,7 +36,7 @@ const mapLink = "https://www.openstreetmap.org/search?query=Iglesia%20Mayor%20de
 				{ term: t.address.seatLabel, value: t.address.seat },
 				{ term: t.emails.official, value: email, href: `mailto:${email}` },
 				{ term: t.emails.additional, value: additionalEmail, href: `mailto:${additionalEmail}` },
-				{ term: t.phone.label },
+				{ term: t.phone.label, value: phone.label, href: phone.href },
 			]}
 		/>
 	</section>

@@ -1,0 +1,81 @@
+---
+/** Cierre de todas las páginas del theme Rompedor: llamada en rojo y una línea de pie. Los datos llegan de src/components/Footer.astro. */
+import { phone } from "../../data/contact";
+import { ctaPaths } from "../../data/navigation";
+import { branding } from "../../data/siteImages";
+import { localizedPath, type Locale, type Translations } from "../../lib/i18n";
+import { getThemeTexts } from "./texts";
+import { emWidth } from "./title";
+
+interface FooterLink { label: string; href: string }
+interface Props {
+	locale: Locale;
+	translations: Translations;
+	homeHref: string;
+	email: string;
+	socialGroups: { label: string; caption: string; links: { name: string; url?: string; Icon: any }[] }[];
+	quickLinks: FooterLink[];
+	legalLinks: FooterLink[];
+}
+
+const { locale, translations, homeHref, email, socialGroups, quickLinks, legalLinks } = Astro.props;
+const t = getThemeTexts(locale);
+const joinHref = localizedPath(ctaPaths.join, locale);
+const current = Astro.url.pathname.replace(/(.)\/+$/, "$1");
+const isHome = current === homeHref;
+const formUrl = import.meta.env.PUBLIC_GOOGLE_FORM_URL || localizedPath("/formulario", locale);
+
+// En la portada, los accesos de "La cofradía hoy"; en el resto, los enlaces rápidos del pie.
+const joinLinks = isHome
+	? [
+			{ label: translations.home.today.membership, href: formUrl },
+			{ label: translations.home.today.links, href: localizedPath("/links", locale) },
+			{ label: translations.home.today.conferences, href: localizedPath("/cofradia/historia/aniversarios/lxxv-cristo-yacente/conferencias-2024", locale) },
+		]
+	: quickLinks.filter((link) => link.href !== joinHref && link.href !== current);
+---
+
+<div class:list={["r-end", { "is-full": current !== joinHref }]}>
+	{current !== joinHref && (
+		<section class:list={["r-close", { "is-home": isHome }]}>
+			<a class="r-close-link" href={joinHref} style={`--w: ${emWidth(t.join).toFixed(2)}`}>
+				<span>{t.join}</span>
+				{isHome && <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17M14 5l7 7-7 7" /></svg>}
+			</a>
+			<nav aria-label={t.siteLinks}>
+				{joinLinks.map((link) => (
+					<a href={link.href} target={link.href.startsWith("http") ? "_blank" : undefined} rel={link.href.startsWith("http") ? "noopener" : undefined}>{link.label}</a>
+				))}
+			</nav>
+		</section>
+	)}
+
+	<footer class="r-footer">
+		<div class="r-footer-main">
+			<a href={homeHref} class="r-footer-shield">
+				<img src={branding.contorno.src} alt={translations.brand.full} width="640" height="640" loading="lazy" decoding="async" />
+			</a>
+			<address>
+				<a href={phone.href} class="r-footer-phone" aria-label={`${t.phone}: ${phone.label}`}>{phone.label}</a>
+				<a href={`mailto:${email}`} class="r-footer-mail">{email}</a>
+				<span>Calle Comedias, 14 · Motril (Granada)</span>
+			</address>
+			<div class="r-social">
+				{socialGroups.map((group) => (
+					<nav aria-label={group.label}>
+						<span>{group.caption}</span>
+						{group.links.map(({ name, url, Icon }) => (
+							<a href={url || localizedPath("/links", locale)} target={url ? "_blank" : undefined} rel={url ? "noopener" : undefined} aria-label={`${name} · ${group.caption}`}><Icon size="26" /></a>
+						))}
+					</nav>
+				))}
+			</div>
+		</div>
+		<div class="r-footer-end">
+			<nav aria-label={translations.footer.legalNav}>
+				{[...quickLinks.slice(-1), ...legalLinks].map((link) => <a href={link.href}>{link.label}</a>)}
+			</nav>
+			<span>© {new Date().getFullYear()}</span>
+		</div>
+	</footer>
+</div>

@@ -1,5 +1,6 @@
 ---
 import ContentPage from "../../../components/page/ContentPage.astro";
+import ProseFigure from "../../../components/page/ProseFigure.astro";
 import ProseSection from "../../../components/page/ProseSection.astro";
 import Figure from "../../../components/page/Figure.astro";
 import type { ImageKey } from "../../../data/images";
@@ -9,6 +10,8 @@ const locale: Locale = Astro.props.locale ?? getLocale(Astro.url.pathname);
 const translations = getTranslations(locale);
 const t = translations.patrimonio;
 const page = t.archivo;
+/* En /theme-r/ las fotos siguen las reglas de ProseFigure; el diseño actual no cambia. */
+const rompedor = Astro.locals.theme === "rompedor";
 ---
 
 <ContentPage heroImage="exordioEscolanoF117r"
@@ -23,6 +26,10 @@ const page = t.archivo;
 	image="exordioEscolanoPortada1671" 
 >
 	<ProseSection paragraphs={[page.intro]} />
+	{rompedor ? (
+		page.docs.map((doc) => <ProseFigure title={doc.title} paragraphs={[doc.text]} level={3} {locale} photos={[doc.image]} />)
+	) : (
+	<>
 	{
 		page.docs.map((doc) => (
 			<article class="grid items-start gap-6 lg:grid-cols-2">
@@ -31,5 +38,7 @@ const page = t.archivo;
 			</article>
 		))
 	}
+	</>
+	)}
 
 </ContentPage>

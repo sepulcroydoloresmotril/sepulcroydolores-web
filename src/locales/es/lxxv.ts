@@ -4,7 +4,7 @@ const translations = {
 	common: {
 		programNote:
 			"Programa previsto según la Memoria de actos del LXXV aniversario, pendiente de la aprobación de la autoridad eclesiástica. Las fechas y los actos pueden variar.",
-		pendingDate: "Fecha por determinar",
+		pendingDate: "[PEND] Fecha por determinar",
 		seeProgram: "Ver el programa completo",
 		pendingHours: "horarios de los actos",
 		pendingPlace: "lugar",
@@ -112,7 +112,7 @@ const translations = {
 					{ date: "3 de abril de 2027", title: "Misa solemne de inicio del aniversario", text: "Culmen de las tres jornadas de besamanos, en la sede canónica." },
 					{ date: "Tercer domingo de cada mes", title: "Misas de hermandad y corona dolorosa", text: "Rezo de la corona dolorosa en la hora previa a la eucaristía mensual de la cofradía." },
 					{ date: "30 de mayo de 2027", title: "Rezo público de la corona dolorosa", text: "Recorrido sencillo por los alrededores de la parroquia, con visita a la iglesia de la Victoria." },
-					{ date: "15 al 18 de septiembre de 2027", title: "Triduo extraordinario", text: "Preparación espiritual de la salida extraordinaria, en torno a la solemnidad de los Dolores." },
+					{ date: "15 al 17 de septiembre de 2027", title: "Triduo extraordinario", text: "Preparación espiritual de la salida extraordinaria, en torno a la solemnidad de los Dolores." },
 					{ date: "21 de febrero", title: "Eucaristía por el alma del cardenal Belluga", text: "En la fecha próxima a su fallecimiento (22 de febrero de 1743); se prevé repetirla cada año." },
 					{ date: "7 de abril de 2028", title: "Misa de clausura", text: "Eucaristía de acción de gracias en el Viernes de Dolores." },
 				],
@@ -135,10 +135,10 @@ const translations = {
 				intro: "Cuatro charlas de formación cristiana a partir del Evangelio, con piezas audiovisuales.",
 				href: "/lxxv-aniversario/formacion",
 				items: [
-					{ date: "Fecha por determinar", title: "María al pie de la cruz: modelo de fe", text: "Fray Antonio Martín Blanco, O.A.R." },
-					{ date: "Fecha por determinar", title: "El Magníficat de María: una escuela de oración", text: "Rvdo. P. Alberto Sedano Rodríguez." },
-					{ date: "Fecha por determinar", title: "María en Caná: la caridad atenta a los demás", text: "Rvdo. P. José Ignacio Martínez Garzón." },
-					{ date: "Fecha por determinar", title: "María, ejemplo de hermandad", text: "Rvdo. P. Alejandro Anguís Rodríguez." },
+					{ date: "[PEND] Fecha por determinar", title: "María al pie de la cruz: modelo de fe", text: "Fray Antonio Martín Blanco, O.A.R." },
+					{ date: "[PEND] Fecha por determinar", title: "El Magníficat de María: una escuela de oración", text: "Rvdo. P. Alberto Sedano Rodríguez." },
+					{ date: "[PEND] Fecha por determinar", title: "María en Caná: la caridad atenta a los demás", text: "Rvdo. P. José Ignacio Martínez Garzón." },
+					{ date: "[PEND] Fecha por determinar", title: "María, ejemplo de hermandad", text: "Rvdo. P. Alejandro Anguís Rodríguez." },
 				],
 			},
 			{
@@ -159,8 +159,8 @@ const translations = {
 				href: "/lxxv-aniversario/conferencias",
 				items: [
 					{ date: "Junio de 2027", title: "Presentación del cartel de la salida extraordinaria", text: "Tras la aprobación de la autoridad eclesiástica." },
-					{ date: "Fecha por determinar", title: "Ciclo de conferencias", text: "Belluga, antecedentes históricos de la cofradía y la Dolorosa en Andalucía." },
-					{ date: "Fecha por determinar", title: "Exposición \"Stabat Mater Dolorosa\"", text: "En colaboración con el Ayuntamiento de Motril, como colofón de la celebración." },
+					{ date: "[PEND] Fecha por determinar", title: "Ciclo de conferencias", text: "Belluga, antecedentes históricos de la cofradía y la Dolorosa en Andalucía." },
+					{ date: "[PEND] Fecha por determinar", title: "Exposición \"Stabat Mater Dolorosa\"", text: "En colaboración con el Ayuntamiento de Motril, como colofón de la celebración." },
 					{ date: "Tras el aniversario", title: "Publicación conmemorativa", text: "Reunirá los contenidos históricos, artísticos y testimoniales del aniversario." },
 				],
 			},
@@ -171,7 +171,7 @@ const translations = {
 				href: "/lxxv-aniversario/publicaciones",
 				items: [
 					{ date: "Viernes de Dolores de 2028", title: "XXV edición del canto del Stabat Mater", text: "De acuerdo con la corporación municipal, tendrá carácter excepcional, con coro y acompañamiento musical." },
-					{ date: "Fecha por determinar", title: "Programa documental sobre el Stabat Mater", text: "En colaboración con Telemotril." },
+					{ date: "[PEND] Fecha por determinar", title: "Programa documental sobre el Stabat Mater", text: "En colaboración con Telemotril." },
 				],
 			},
 			{
@@ -231,10 +231,10 @@ const translations = {
 			},
 			{
 				id: "triduo",
-				date: "15 al 18 de septiembre de 2027",
+				date: "15 al 17 de septiembre de 2027",
 				title: "Triduo extraordinario",
 				paragraphs: [
-					"Del 15 al 18 de septiembre de 2027 está previsto el triduo extraordinario, en torno a la fecha en que la cofradía celebra la solemnidad de los Dolores. Se invitará a distintos sacerdotes de la diócesis a reflexionar sobre la Virgen María y se instalará un altar de cultos presidido por la imagen.",
+					"Del 15 al 17 de septiembre de 2027 está previsto el triduo extraordinario, en torno a la fecha en que la cofradía celebra la solemnidad de los Dolores. Se invitará a distintos sacerdotes de la diócesis a reflexionar sobre la Virgen María y se instalará un altar de cultos presidido por la imagen.",
 					"El triduo servirá de preparación espiritual para la salida extraordinaria, que se prevé con autorización eclesiástica.",
 				],
 			},
@@ -326,7 +326,7 @@ const translations = {
 				reading: "Evangelio de san Juan, Jn 2, 1-11",
 				text: "Se contemplará a María en las bodas de Caná, donde advierte que falta el vino y se lo hace saber a Jesús. Su ejemplo inspira a reconocer las necesidades de quienes nos rodean y a ayudarles con delicadeza y respeto a su dignidad.",
 				speaker: "Rvdo. P. José Ignacio Martínez Garzón, párroco de la Encarnación y consiliario de la cofradía",
-				media: "Pieza audiovisual con el testimonio misionero del Padre Blanco motrileño José Morales Maladondo, de la Sociedad de los Misioneros de África.",
+				media: "Pieza audiovisual con el testimonio misionero del Padre Blanco motrileño José Morales Maldonado, de la Sociedad de los Misioneros de África.",
 			},
 			{
 				title: "María, ejemplo de hermandad",
@@ -397,7 +397,7 @@ const translations = {
 		factsTitle: "Fechas y lugar",
 		facts: {
 			date: "Fechas",
-			dateValue: "En torno a febrero, como colofón de la celebración (fecha por confirmar)",
+			dateValue: "En torno a febrero, como colofón de la celebración ([PEND] fecha por confirmar)",
 			place: "Lugar",
 			organizer: "Colaboración",
 			organizerValue: "Ayuntamiento de Motril",
@@ -445,7 +445,7 @@ const translations = {
 			"Del 1 de abril de 2027 al 7 de abril de 2028, la cofradía prevé celebrar un Año de Gracia con cultos, formación, caridad y una salida extraordinaria.",
 		body: [
 			"La Cofradía del Santo Sepulcro y Nuestra Señora de los Dolores prevé celebrar el LXXV aniversario de la bendición de su titular mariana, obra de Antonio Illanes, bendecida el 1 de abril de 1952.",
-			"El programa previsto se articula en siete ejes, entre el 1 de abril de 2027 y el 7 de abril de 2028,, tantos como los dolores de la Virgen, con el culto como eje vertebrador. Incluye un besamanos extraordinario, el triduo de septiembre, una salida extraordinaria prevista el 18 de septiembre de 2027 y becas de material escolar de las Escuelas del Ave María.",
+			"El programa previsto se articula en siete ejes, entre el 1 de abril de 2027 y el 7 de abril de 2028, tantos como los dolores de la Virgen, con el culto como eje vertebrador. Incluye un besamanos extraordinario, el triduo de septiembre, una salida extraordinaria prevista el 18 de septiembre de 2027 y becas de material escolar de las Escuelas del Ave María.",
 			"El programa está pendiente de la aprobación de la autoridad eclesiástica y puede sufrir cambios.",
 		],
 	},

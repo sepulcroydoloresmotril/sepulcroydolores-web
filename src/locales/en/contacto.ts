@@ -33,7 +33,7 @@ const translations = {
 		text: "The brotherhood's canonical seat is the Iglesia Mayor de la Encarnación, in the centre of Motril.",
 		iframeTitle: "OpenStreetMap map of the centre of Motril, where the Iglesia Mayor de la Encarnación stands",
 		open: "Search for the Iglesia Mayor on OpenStreetMap",
-		attribution: "Map: OpenStreetMap contributors",
+		attribution: "Map: OpenStreetMap",
 	},
 };
 

@@ -4,11 +4,13 @@ import Layout from "../layouts/Layout.astro";
 import { images } from "../data/images";
 import { getMainMenu } from "../data/navigation";
 import { getLocale, getTranslations, localizedPath } from "../lib/i18n";
+import { stripTheme } from "../lib/theme";
+import RompedorNotFound from "../themes/rompedor/NotFound.astro";
 
 Astro.response.status = 404;
 
 // Tras un rewrite del middleware, Astro.url es /404: usamos la ruta pedida originalmente.
-const requestedPath = (Astro.originPathname ?? Astro.url.pathname).replace(/(.)\/+$/, "$1");
+const requestedPath = stripTheme(Astro.originPathname ?? Astro.url.pathname).replace(/(.)\/+$/, "$1");
 const locale = getLocale(requestedPath);
 const t = getTranslations(locale);
 const copy = t.notFound;
@@ -17,6 +19,7 @@ const hero = images.pasoSepulcro2006;
 const requested = decodeURI(requestedPath);
 ---
 
+{Astro.locals.theme === "rompedor" ? <RompedorNotFound {copy} {locale} {sections} requested={decodeURI(Astro.originPathname ?? Astro.url.pathname)} /> : (
 <Layout
 	title={copy.metaTitle}
 	description={copy.metaDescription}
@@ -67,3 +70,4 @@ const requested = decodeURI(requestedPath);
 		</div>
 	</main>
 </Layout>
+)}

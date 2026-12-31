@@ -26,14 +26,15 @@ export default {
 			},
 			colors: {
 				brand: {
-					black: '#191919',
-					red: '#991B1E',
+					// Cada theme puede cambiar estos colores; sin variable definida, son los de siempre.
+					black: 'rgb(var(--brand-black, 25 25 25) / <alpha-value>)',
+					red: 'rgb(var(--brand-red, 153 27 30) / <alpha-value>)',
 					// Dorado de marca: acento secundario y escaso (LXXV, filetes). Se aclara en oscuro (ver Layout.astro).
 					gold: 'rgb(var(--brand-gold) / <alpha-value>)',
 					// Rojo para texto, enlaces e indicadores: #991B1E en claro, aclarado en oscuro para contraste AA.
 					accent: 'rgb(var(--brand-accent) / <alpha-value>)',
-					pearl: '#F4F2EF',
-					white: '#F4F2EF',
+					pearl: 'rgb(var(--brand-pearl, 244 242 239) / <alpha-value>)',
+					white: 'rgb(var(--brand-pearl, 244 242 239) / <alpha-value>)',
 				},
 			},
 			// Superficies y filetes por tema: sólidos, para que en oscuro se distingan del fondo.

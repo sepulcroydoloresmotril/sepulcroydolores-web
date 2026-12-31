@@ -1,8 +1,7 @@
 ---
 import ContentPage from "../../../../components/page/ContentPage.astro";
 import ProseSection from "../../../../components/page/ProseSection.astro";
-import Figure from "../../../../components/page/Figure.astro";
-import ImageGallery from "../../../../components/page/ImageGallery.astro";
+import ProseFigure from "../../../../components/page/ProseFigure.astro";
 import { getLocale, getTranslations, localizedPath, type Locale } from "../../../../lib/i18n";
 import { isLxxvVisible } from "../../../../lib/lxxv";
 
@@ -22,21 +21,28 @@ const page = t.actualidad;
 	lead={page.lead}
 	image="pasoSepulcro2006"
 >
-	<ProseSection id="consolidacion" title={page.consolidacion.title} paragraphs={page.consolidacion.paragraphs} />
-	<ImageGallery images={["pasoVirgen1957", "medallaHermanoHonor1961"]} locale={locale} />
+	<ProseFigure id="consolidacion" title={page.consolidacion.title} paragraphs={page.consolidacion.paragraphs} {locale}
+		figures={[
+			{ image: "urna1957", pair: "pasoVirgen1957", before: page.consolidacion.paragraphs.length },
+			{ image: "grupo1958", pair: "guardiaCivil1959", before: page.consolidacion.paragraphs.length },
+			{ image: "trono1959", pair: "medallaHermanoHonor1961", before: page.consolidacion.paragraphs.length },
+		]} />
 
-	<ImageGallery images={["urna1957", "grupo1958"]} locale={locale} />
-	<ImageGallery images={["guardiaCivil1959", "trono1959"]} locale={locale} />
-	<ProseSection id="crisis" title={page.crisis.title} paragraphs={page.crisis.paragraphs} />
-	<Figure image="pasoSepulcroUrna1983" locale={locale} class="max-w-3xl" />
-	<ImageGallery images={["viernesSanto1982", "dolores1985"]} locale={locale} />
+	<ProseFigure id="crisis" title={page.crisis.title} paragraphs={page.crisis.paragraphs} {locale}
+		figures={[
+			{ image: "viernesSanto1982", pair: "pasoSepulcroUrna1983", before: page.crisis.paragraphs.length },
+			{ image: "dolores1985", before: page.crisis.paragraphs.length },
+		]} />
 
-	<ProseSection id="siglo-xxi" title={page.siglo21.title} paragraphs={page.siglo21.paragraphs} />
-	<ImageGallery images={["capilla2005", "placa2010"]} locale={locale} />
-	<Figure image="viernesSanto2010" locale={locale} class="max-w-3xl" />
+	<ProseFigure id="siglo-xxi" title={page.siglo21.title} paragraphs={page.siglo21.paragraphs} {locale}
+		figures={[
+			{ image: "capilla2005", before: 2 },
+			{ image: "placa2010", pair: "viernesSanto2010", before: 2 },
+			{ image: "caridadAltar", pair: "caridadProcesion2026", before: page.siglo21.paragraphs.length },
+		]} />
 
-	<ProseSection id="sacramental" title={page.sacramental.title} paragraphs={page.sacramental.paragraphs} />
-	<Figure image="altarCorpus2026" locale={locale} class="max-w-xl" />
+	<ProseFigure id="sacramental" title={page.sacramental.title} paragraphs={page.sacramental.paragraphs} {locale}
+		figures={[{ image: "altarCorpus2026", before: page.sacramental.paragraphs.length }]} />
 	<ProseSection id="casa-real" title={page.casaReal.title} paragraphs={page.casaReal.paragraphs} />
 
 	<ProseSection id="vida-actual" title={page.cultos.title} paragraphs={page.cultos.paragraphs}>

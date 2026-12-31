@@ -1,14 +1,20 @@
 ---
+import { Picture } from "astro:assets";
+import { images, type ImageKey } from "../../data/images";
 import { isLxxvVisible } from "../../lib/lxxv";
+import RompedorTimeline from "../../themes/rompedor/Timeline.astro";
 
 export interface TimelineItem {
 	/** Fecha o periodo en texto: "1931", "30 de junio de 1947". */
 	date: string;
 	title: string;
-	text?: string;
+	/** Uno o varios párrafos (varios solo en el tema Rompedor). */
+	text?: string | string[];
 	/** Etiquetas temáticas (Santo Entierro, Cardenal Belluga…). */
 	tags?: string[];
 	lxxv?: boolean;
+	/** Retrato junto a la entrada, recortado a 4:5. */
+	image?: ImageKey;
 }
 
 interface Props {
@@ -20,11 +26,16 @@ const { items, class: className = "" } = Astro.props;
 const shown = items.filter((item) => !item.lxxv || isLxxvVisible());
 ---
 
+{Astro.locals.theme === "rompedor" ? <RompedorTimeline items={shown} class={className} /> : (
 <ol class:list={["timeline-list list-none space-y-8 border-l border-line-strong !pl-6 sm:!pl-8", className]}>
 	{
 		shown.map((item) => (
-			<li class="relative list-none !pl-0">
+			<li class:list={["relative list-none !pl-0", { "timeline-with-photo": item.image }]}>
 				<span aria-hidden="true" class="timeline-dot absolute top-1 h-3 w-3 rotate-45 bg-brand-accent ring-4 ring-brand-pearl dark:ring-brand-black" />
+				{item.image && (
+					<Picture src={images[item.image].src} alt="" formats={["avif", "webp"]} widths={[160, 320, 480]} sizes="160px" loading="lazy" decoding="async" class="timeline-photo" pictureAttributes={{ class: "timeline-photo-box" }} />
+				)}
+				<div>
 				<p class="tabular font-garamond text-lg font-semibold leading-none text-brand-accent">{item.date}</p>
 				{item.tags && item.tags.length > 0 && (
 					<ul class="mt-2 flex flex-wrap gap-1.5" aria-label="Etiquetas">
@@ -35,12 +46,17 @@ const shown = items.filter((item) => !item.lxxv || isLxxvVisible());
 				)}
 				<h3 class="mt-2 font-garamond !text-2xl !normal-case !leading-tight font-semibold text-brand-black dark:text-brand-pearl">{item.title}</h3>
 				{item.text && <p class="mt-2 font-lato text-sm leading-7 text-brand-black/70 dark:text-brand-pearl/70 sm:text-base">{item.text}</p>}
+				</div>
 			</li>
 		))
 	}
 </ol>
+)}
 
 <style>
+	.timeline-with-photo { display: grid; grid-template-columns: 6rem minmax(0, 1fr); gap: 1.25rem; align-items: start; }
+	.timeline-with-photo :global(.timeline-photo) { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: top; }
+	@media (min-width: 640px) { .timeline-with-photo { grid-template-columns: 10rem minmax(0, 1fr); gap: 1.75rem; } }
 	.timeline-dot {
 		left: calc(-1.5rem - 0.375rem - 0.5px);
 	}

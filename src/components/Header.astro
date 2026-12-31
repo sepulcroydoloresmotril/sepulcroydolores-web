@@ -2,12 +2,14 @@
 import { branding } from "../data/siteImages";
 import { getMainMenu, ctaPaths } from "../data/navigation";
 import { getLocale, getTranslations, localizedPath, type Locale } from "../lib/i18n";
+import { stripTheme } from "../lib/theme";
+import RompedorHeader from "../themes/rompedor/Header.astro";
 
 const { spacetop = false, locale: requestedLocale } = Astro.props;
 const locale: Locale = requestedLocale ?? getLocale(Astro.url.pathname);
 const translations = getTranslations(locale);
 // Tras un rewrite (404 de páginas ocultas) Astro.url es /404: usamos la ruta pedida.
-const requestedPath = Astro.originPathname ?? Astro.url.pathname;
+const requestedPath = stripTheme(Astro.originPathname ?? Astro.url.pathname);
 const esHref = localizedPath(requestedPath, "es");
 const enHref = localizedPath(requestedPath, "en");
 const homeHref = localizedPath("/", locale);
@@ -30,6 +32,7 @@ const isExact = (href: string) => normalize(href) === current;
 const isSection = (href: string) => normalize(href) !== homeHref && normalize(href) !== "/" && current.startsWith(normalize(href) + "/");
 ---
 
+{Astro.locals.theme === "rompedor" ? <RompedorHeader {...{ locale, translations, menu, homeHref, joinHref, esHref, enHref, isExact, isSection }} /> : (
 <header id="header-nav" data-desktop-width={desktopWidth} class="fixed top-0 z-50 h-fit w-full px-4 py-2 text-brand-pearl sm:px-6 sm:py-1">
 	<div class="mx-auto max-w-[100rem]">
 		<div class="flex min-h-12 items-center gap-2 sm:gap-3">
@@ -204,6 +207,7 @@ const isSection = (href: string) => normalize(href) !== homeHref && normalize(hr
 		</nav>
 	</div>
 </header>
+)}
 {spacetop ? <div class="mt-[100px]"/> : null}
 
 <style>

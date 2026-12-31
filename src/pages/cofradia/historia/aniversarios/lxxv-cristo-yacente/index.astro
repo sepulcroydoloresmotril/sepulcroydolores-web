@@ -1,5 +1,6 @@
 ---
 import ContentPage from "../../../../../components/page/ContentPage.astro";
+import ProseFigure from "../../../../../components/page/ProseFigure.astro";
 import ProseSection from "../../../../../components/page/ProseSection.astro";
 import ImageGallery from "../../../../../components/page/ImageGallery.astro";
 import { getLocale, getTranslations, localizedPath, type Locale } from "../../../../../lib/i18n";
@@ -8,6 +9,8 @@ const locale: Locale = Astro.props.locale ?? getLocale(Astro.url.pathname);
 const t = getTranslations(locale).historia;
 const page = t.yacente;
 const confHref = localizedPath("/cofradia/historia/aniversarios/lxxv-cristo-yacente/conferencias-2024", locale);
+/* En /theme-r/ las fotos siguen las reglas de ProseFigure; el diseño actual no cambia. */
+const rompedor = Astro.locals.theme === "rompedor";
 ---
 
 <ContentPage
@@ -22,8 +25,14 @@ const confHref = localizedPath("/cofradia/historia/aniversarios/lxxv-cristo-yace
 	heroImage="primeraSalidaYacente1948"
 	image="yacenteUrna2009"
 >
+	{rompedor ? (
+		<ProseFigure id="que-se-conmemoraba" title={page.meaning.title} paragraphs={page.meaning.paragraphs} {locale} photos={["primeraSalidaYacente1948", "yacenteAntiguo1"]} />
+	) : (
+	<>
 	<ProseSection id="que-se-conmemoraba" title={page.meaning.title} paragraphs={page.meaning.paragraphs} />
 	<ImageGallery images={["primeraSalidaYacente1948", "yacenteAntiguo1"]} locale={locale} />
+	</>
+	)}
 
 	<ProseSection id="actos-2023" title={page.actos2023.title} paragraphs={page.actos2023.paragraphs} />
 

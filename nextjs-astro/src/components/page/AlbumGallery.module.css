@@ -1,0 +1,21 @@
+/* Misma capa que las utilidades de Tailwind: como en v3, decide la especificidad y luego el orden. */
+@layer utilities {
+/* Mosaico: columnas CSS, cada foto con su proporción. */
+.album-grid:not(._) { columns: 1; column-gap: 1rem; }
+@media (min-width: 640px) { .album-grid:not(._) { columns: 2; } }
+@media (min-width: 1024px) { .album-grid:not(._) { columns: 3; column-gap: 1.25rem; } }
+/* inline-block + padding (no margin): el margen inferior de la última foto de una columna
+   pasaba al principio de la siguiente y dejaba un hueco arriba. */
+.album-item:not(._) { display: inline-block; width: 100%; vertical-align: top; break-inside: avoid; padding-bottom: 1.75rem; }
+@media (min-width: 1024px) { .album-item:not(._) { padding-bottom: 2rem; } }
+.album-thumb:not(._) { cursor: zoom-in; }
+/* Pie como el de las figuras de la web: rayita roja, texto y crédito en versalitas. */
+.album-caption:not(._) { margin-top: 0.75rem; display: flex; align-items: flex-start; gap: 0.6rem; }
+.album-rule:not(._) { flex: none; width: 1.5rem; height: 1px; margin-top: 0.65rem; background: rgb(var(--brand-accent)); }
+.album-text:not(._) { display: block; font-size: 0.8125rem; line-height: 1.35rem; }
+.album-credit:not(._) { display: block; font-size: 0.65rem; line-height: 1rem; text-transform: uppercase; letter-spacing: 0.16em; }
+.album-text:not(._) + .album-credit:not(._) { margin-top: 0.35rem; }
+.album-thumb:focus-visible:not(._) { outline: 2px solid rgb(var(--brand-accent)); outline-offset: 4px; }
+
+
+}

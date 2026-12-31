@@ -59,13 +59,13 @@ export const generalNews: NewsItem[] = [
 		album: "viernes-santo",
 		body: {
 			es: [
-				"A las nueve de la noche del Viernes Santo, 3 de abril, el cortejo salió por la puerta lateral del crucero de la Iglesia Mayor, con una plaza de España abarrotada y un tiempo primaveral. Abrían la procesión tres timbales, la cruz parroquial y un numeroso Grupo Joven, cuya presencia sorprendió este año.",
+				"A las nueve de la noche del Viernes Santo, 3 de abril, el cortejo salió por la puerta lateral del crucero de la Iglesia Mayor, con una plaza de España abarrotada y un tiempo primaveral. Abrían la procesión tres tambores roncos, la cruz de guía y un numeroso Grupo Joven, cuya presencia sorprendió este año.",
 				"La capilla musical GranaMusic acompañó al Santo Sepulcro con composiciones de duelo, y la Asociación Musical de Pitres participó por primera vez tras el palio de Nuestra Señora de los Dolores. En la salida, el capataz del Cristo cedió la primera \"levantá\" a su antecesor y antiguo hermano mayor, José Joaquín Jerónimo Miranda.",
 				"Los dos pasos, portados a varal malagueño, recorrieron Puerta Granada y la carrera oficial y estrenaron un itinerario por Catalanes, San Rafael y la plaza de la Trinidad antes de recogerse en la Iglesia Mayor.",
 				"Formaron el cortejo unos 160 nazarenos. Unos setenta hermanos portaron el paso de la urna y unos sesenta el palio de la Virgen, cuyo trono se exornó con rosas blancas, fresias e hipérico. La cofradía estrenó este año un tul de encaje de Bruselas del siglo XIX y un juego de doce báculos.",
 			],
 			en: [
-				"At nine in the evening on Good Friday, 3 April, the procession left through the side door of the transept of the Iglesia Mayor, before a packed Plaza de España and in spring weather. It was led by three kettledrums, the parish cross and a large Youth Group, whose numbers were a surprise this year.",
+				"At nine in the evening on Good Friday, 3 April, the procession left through the side door of the transept of the Iglesia Mayor, before a packed Plaza de España and in spring weather. It was led by three muffled drums, the guiding cross and a large Youth Group, whose numbers were a surprise this year.",
 				"The GranaMusic ensemble accompanied the Santo Sepulcro with funeral pieces, and the Asociación Musical de Pitres took part for the first time behind the canopy of Nuestra Señora de los Dolores. As the procession left, the foreman of the Christ gave the first \"levantá\" to his predecessor and former hermano mayor, José Joaquín Jerónimo Miranda.",
 				"The two floats, carried on long poles in the Málaga style, passed through Puerta Granada and the official route and followed a new itinerary through Catalanes, San Rafael and the Plaza de la Trinidad before returning to the Iglesia Mayor.",
 				"Some 160 robed brothers took part. About seventy brothers carried the urn float and about sixty the Virgin's canopy, whose float was decorated with white roses, freesias and hypericum. This year the brotherhood presented a nineteenth-century Brussels lace tulle and a set of twelve staffs.",
@@ -105,6 +105,16 @@ export const generalNews: NewsItem[] = [
 			es: "Por tercer año, el Grupo Joven sacó en procesión a su titular en los días previos a la Semana Santa.",
 			en: "For the third year, the Youth Group carried its titular image in procession in the days before Holy Week.",
 		},
+		body: {
+			es: [
+				"El sábado 21 de marzo María Santísima de la Caridad, obra de Israel Cornejo Sánchez y titular del Grupo Joven, salió en procesión desde la Iglesia Mayor de la Encarnación. Era su tercera salida desde que la imagen llegó a la cofradía en marzo de 2024.",
+				"La Virgen, portada al hombro por los jóvenes hermanos, lució un manto bordado en oro, fajín rojo y los rosarios ofrecidos por sus devotos.",
+			],
+			en: [
+				"On Saturday 21 March María Santísima de la Caridad, by Israel Cornejo Sánchez and titular image of the Youth Group, left the Iglesia Mayor de la Encarnación in procession. It was her third procession since the image came to the brotherhood in March 2024.",
+				"The Virgin, carried on the shoulders of the young brothers, wore a mantle embroidered in gold, a red sash and the rosaries offered by her devotees.",
+			],
+		},
 	},
 	{
 		slug: "triduo-cuaresmal-2026",
@@ -134,8 +144,8 @@ export const generalNews: NewsItem[] = [
 		category: "cultos",
 		title: { es: "Uno de los cortejos más extensos que se recuerdan", en: "One of the longest processions in memory" },
 		summary: {
-			es: "El Santo Entierro de 2025 reunió un amplio cortejo de penitentes, mantillas, Grupo Joven y portadores, con la Banda de Música de Alquife tras la Virgen.",
-			en: "The 2025 Santo Entierro brought together a large procession of penitents, ladies in mantilla, Youth Group and bearers, with the Alquife band behind the Virgin.",
+			es: "El Santo Entierro de 2025 reunió un amplio cortejo de penitentes, mantillas, Grupo Joven y portadores, con la Banda de Música Alquife-Hueneja-Lanteira tras la Virgen.",
+			en: "The 2025 Santo Entierro brought together a large procession of penitents, ladies in mantilla, Youth Group and bearers, with the Alquife-Hueneja-Lanteira band behind the Virgin.",
 		},
 		image: "palioNoche",
 		album: "viernes-santo",

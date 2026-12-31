@@ -71,15 +71,14 @@ const translations: typeof es = {
 		        "Before the Iglesia Mayor existed, Christian worship took place in the former main mosque, blessed and turned into the parish of Santiago. It stood in what is now calle Zapateros and used as its bell tower a free-standing minaret, known as the Torrecilla, joined to the building by a wooden drawbridge. It was a small church, ill suited to a growing town. In 1502 a papal bull authorised a new church and endowed it with the property of Motril’s former mosques. Work did not begin until 4 October 1509, when the archbishop of Granada empowered the vicar Gonzalo Hernández de Herrera to start building.",
 		        "Manuel Domínguez García dates the foundation stone to 8 November 1510, the completion of building work to 30 November 1514 and the consecration to 1515. The church occupied the site of the former Alixara mosque, north of the old Nasrid centre. Its construction is attributed to the Granada master builder Alonso Márquez.",
 		        "The Alixara mosque, also called the mosque of the Rock, served the Manjón quarter. To raise the church on that small hill, many Mudéjar houses had to be demolished, and the foundations were laid with stones from the Muslim town wall and from the mosque itself. Beside the door onto the main square, now the plaza de España, a stone tablet in Latin and Gothic lettering recorded that Archbishop Antonio de Rojas had built the church in 1514.",
-		        "The first building did not include all the dependencies visible in photographs taken before the Civil War. Growth continued over several centuries: the transept, chapels, accommodation for clergy and private foundations gradually changed its original organisation. The Iglesia Mayor’s history therefore extends far beyond a single construction date. It encompasses the needs of a parish, the initiatives of its benefactors and successive periods of destruction and recovery."
+		        "The church completed in 1514 did not include all the dependencies visible in photographs taken before the Civil War. Growth continued over several centuries: the transept, chapels, accommodation for clergy and private foundations gradually changed its original organisation. The Iglesia Mayor’s history therefore extends far beyond a single construction date. It encompasses the needs of a parish, the initiatives of its benefactors and successive periods of destruction and recovery."
 		      ]
 		    },
 		    {
 		      "id": "arquitectura",
 		      "title": "The Gothic-Mudéjar church and its interior",
 		      "paragraphs": [
-		        "The sixteenth-century core followed Granada’s Gothic-Mudéjar tradition. It consisted of a rectangular nave with large arches, four pairs of side chapels between the buttresses and a slightly broader main chapel. This arrangement focused attention on the sanctuary while accommodating subsidiary altars around the principal space.",
-		        "That first building covered only the main body of the present church, from the west end, where the choir now stands, to the chancel arch of the transept, where it was closed by a rammed-earth wall. It stood free, with all four façades visible. Its plan was a Latin cross inscribed in a rectangle: a single nave with eight chapels between the buttresses, a raised rectangular main chapel beyond the chancel arch, and a raised choir at the west end. Manuel Gómez-Moreno recorded a nave 23.5 metres long and 8.5 metres wide, and a main chapel only 9 metres wide and 4 deep, so that the whole space led the eye towards the altar.",
+		        "The sixteenth-century core followed Granada’s Gothic-Mudéjar tradition. It covered only the main body of the present church, from the west end, where the choir now stands, to the chancel arch of the transept, where it was closed by a rammed-earth wall. It stood free, with all four façades visible. Its plan was a Latin cross inscribed in a rectangle: a single nave with large arches and eight chapels between the buttresses, a raised rectangular main chapel, slightly broader than the nave, beyond the chancel arch, and a raised choir at the west end. Manuel Gómez-Moreno recorded a nave 23.5 metres long and 8.5 metres wide, and a main chapel only 9 metres wide and 4 deep, so that the whole space led the eye towards the altar.",
 		        "Construction was both careful and quick. The foundations, five bricks wide, were filled with rubble, lime and sand and left to harden for almost a year. On them rose walls about 110 centimetres thick, built with courses of brick framing panels of masonry and rammed earth. The outside was left bare, while the inside received three coats of plaster and was later whitewashed. The building is essentially Mudéjar: reddish brick, almost windowless, with late Gothic pointed diaphragm arches dividing the nave into groin-vaulted bays and resting on Doric-Tuscan piers. Remains of the mosque can still be seen in the western part of the building.",
 		        "The façades were very plain, broken only by simple windows and two brick doorways with pointed arches framed by an alfiz. The main door opened in the south wall onto the main square; the one at the west end was smaller and may once have had a tiled frieze. At first there was no tower: part of the old minaret served as a bell tower. In 1530 a square tower of five storeys in brick and masonry, with paired bell openings on each side, was built at the corner of the north and west walls. The earthquake of 1804 brought it down, and the present bell tower was built in its place.",
 		        "The original interior was very different from today’s. The raised choir, without stalls, rested on two pointed arches supported by a pier that was replaced in 1588 by a jasper column. The high altar stood very high, reached by a flight of nine steps flanked by two small vaulted chapels in private ownership. Its altarpiece was small, of gilded wood and Renaissance design, crowned by a dark crucifix known as the Cristo de Guájar. The baptismal chapel occupied the last chapel on the south side; in 1580 the stonemason Pierre Macera gave it a marble floor and a jasper font."
@@ -117,7 +116,7 @@ const translations: typeof es = {
 		        "By December 1534 the Esclavitud del Santísimo Sacramento was established in the parish. The assembled documentation records its dedication to Eucharistic worship and its practice of accompanying members’ funerals with twelve candles. Sacramental and funerary duties were closely connected: membership involved obligations of worship alongside assistance and accompaniment at death.",
 		        "The Esclavitud renewed its constitutions in 1721 under Archbishop Francisco Perea y Porras. This tradition places the present brotherhood’s sacramental role within a much longer parish history. It represents a devotional inheritance in the same church; it does not, by itself, demonstrate legal continuity between every corporation that worshipped there.",
 		        "The Encarnación was also the setting and departure point for the Santo Entierro. In 1650 Tomás de Aquino y Mercado, a priest and chaplain of the church, described two Good Friday processions: the Nazarenes in the morning and the burial of Christ in the afternoon. His account emphasises the attendance of visitors from other towns, demonstrating the celebrations’ wider importance.",
-		        "The parish’s connection with civic life continued in the eighteenth century. The brotherhood’s historical account records a municipal grant of six hundred reales for the Santo Entierro procession in 1753. When the procession was suspended, its organisers sought permission to spend the money on a new sepulchre for the Recumbent Christ. The episode shows how worship, artistic heritage and municipal involvement converged around celebrations departing from the Iglesia Mayor."
+		        "The parish’s connection with civic life continued in the eighteenth century. The brotherhood’s historical account records a municipal grant of six hundred reales for the Santo Entierro procession in 1753. When the procession was suspended, its organisers sought permission to spend the money on a new sepulchre for the Recumbent Christ, because the float of the urn was badly deteriorated. The episode shows how worship, artistic heritage and municipal involvement converged around celebrations departing from the Iglesia Mayor."
 		      ]
 		    },
 		    {
@@ -161,7 +160,7 @@ const translations: typeof es = {
 		        "The destruction of images and furnishings should be distinguished from the architectural disaster of January 1938. On the twenty-first of that month, ammunition stored in the crypt of the chapel of the Dolores exploded. The blast devastated part of the transept and its chapels, including structures that had survived the earlier damage. Belluga’s foundation ceased to exist as a built space.",
 		        "The explosion brought down the roof of the transept and opened a crater almost six metres deep in the floor, and it also caused casualties. The central nave, the Mudéjar door onto the plaza de España, the torre de la Vela and part of the old wall survived.",
 		        "Analysing the photographs taken after the explosion, López-Guadalupe notes that the building was severed at the arch connecting the transept with Saint Teresa’s altar. The collapse also affected the neighbouring chapel of Saint John Nepomuk, whose decorative remains can be identified in the photographs. The loss extended across a whole sector of the church.",
-		        "The two views dated to 1938 accompanying this section show the exterior of the transept and the ruined chapels. The interior photograph preserved in the archive of the Patronato de la Alhambra y Generalife provides another record of the building’s condition, but its date is unconfirmed. It is presented as historical evidence without assigning it to either episode.",
+		        "The two views, dated to 1938, that accompany this section show the exterior of the transept and the ruined chapels. The interior photograph preserved in the archive of the Patronato de la Alhambra y Generalife provides another record of the building’s condition, but its date is unconfirmed. It is presented as historical evidence without assigning it to either episode.",
 		        "Rebuilding restored a place of worship to the town without recovering everything that had existed before. The brotherhood’s historical account dates the reopening to February 1943, with the transept and main nave restored. Lack of funds prevented the rebuilding of the former chapels. An essential part of the church survived, while spaces that had shaped its appearance and religious life for centuries were left out.",
 		        "The rebuilding was carried out by the Servicio Nacional de Regiones Devastadas under the architect José Robles Jiménez. He followed Ambrosio de Vico’s design for the transept, reused even the stones and bricks from the rubble and removed additions that had disfigured the original appearance of the church. Today the nave is divided into five bays by pointed diaphragm arches, with brick groin vaults and deep chapels between the buttresses, roofed with walkable terraces. The fifth bay, with double chapels, was the old sanctuary and leads into the T-shaped enlargement of 1603: a classical transept and a flat-ended sanctuary, full of light and covered with sail vaults."
 		      ]
@@ -225,7 +224,7 @@ const translations: typeof es = {
 			title: "The Virgin’s altar and the chapel of the Santo Sepulcro",
 			paragraphs: [
 				"The brotherhood funded the two altarpieces where its titular images are venerated in the Iglesia Mayor: the altar of Nuestra Señora de los Dolores and the marble altarpiece in the chapel of the Santo Sepulcro.",
-				"The Virgin’s altar is the work of Motril sculptor Manuel González Ligero. In neo-Baroque style, it is made of wood with gilded carving and polychromy imitating jasper. It was blessed on 31 January 1960; the brotherhood’s 2006 letter dates it to 1959, while its historical account records the date of the blessing.",
+				"The Virgin’s altar is the work of Motril sculptor Manuel González Ligero. In neo-Baroque style, it is made of wood with gilded carving and polychromy imitating jasper. Work on it began in 1959 and it was blessed on 31 January 1960.",
 				"The altar was conceived to accommodate both titular images: beneath the Virgin, a glass-fronted recess was provided to hold the body of Nuestro Padre Jesús. This space ceased to be used when the present chapel of the Santo Sepulcro was created and is now covered over.",
 				"Since 1982 the Santo Sepulcro has been venerated in its processional urn in the chapel beneath the former location of the Iglesia Mayor’s organ, which was destroyed. In June 2005 the renovated chapel and its marble altarpiece, designed by a member and funded by the brotherhood, were blessed. The sketch and photographs of the installation and blessing document this renovation and its contribution to the parish’s artistic heritage.",
 			],
@@ -286,14 +285,14 @@ const translations: typeof es = {
 		intro: {
 			title: "How it is organised",
 			paragraphs: [
-				"The brotherhood is governed by its General Chapter (Cabildo General), made up of its members, and by the Governing Board. The brotherhood's documents also mention the Chapter of Officers (Cabildo de Oficiales). The Archbishop of Granada is Hermano Mayor nato (Senior Brother by right).",
+				"The brotherhood is governed by its General Chapter (Cabildo General), made up of its members, and by the Governing Board. The Archbishop of Granada is Hermano Mayor nato (Senior Brother by right).",
 				"Brothers and sisters take part in the governance of the brotherhood without distinction.",
 			],
 			honoursLink: "See Titles and Honorary Brothers",
 		},
 		officers: {
 			title: "Offices",
-			note: "The current membership will be published here once it is confirmed.",
+			note: "[PEND] The current membership will be published here once it is confirmed.",
 			items: {
 				hermanoMayor: "Comisario Presidente (hermano mayor)",
 				teniente: "Teniente de Hermano Mayor (Deputy Senior Brother)",
@@ -304,7 +303,7 @@ const translations: typeof es = {
 		},
 		vocalias: {
 			title: "Committees",
-			paragraphs: ["The brotherhood's documents mention, among others, committees for charity, formation and youth."],
+			paragraphs: ["The Governing Board shares out its work among committees. Among them are those for charity, formation and youth."],
 			items: {
 				caridad: "Charity committee",
 				formacion: "Formation committee",
@@ -334,11 +333,17 @@ const translations: typeof es = {
 		},
 		listTitle: "Presidents of the brotherhood",
 		items: [
-			{ date: "1931-1932", title: "Manuel Pérez Reyna", text: "President of the brotherhood at its foundation, with José Arroyo as vice-secretary. He led the collections for the first procession and for that of 1932." },
-			{ date: "2006-2007", title: "Abraham Ortega Moreno", text: "Hermano Mayor during the 75th anniversary of the foundation, when the brotherhood offered King Juan Carlos the title of Honorary Hermano Mayor, which he accepted on 31 October 2007." },
-			{ date: "2012", title: "Fernando Jiménez Artillo", text: "Under his leadership the brotherhood added Cardinal Belluga's coat of arms to the jewels of Nuestra Señora de los Dolores, on the 350th anniversary of his birth." },
-			{ date: "2019", title: "María del Carmen Jiménez Artillo", text: "Hermana Mayor in 2019, the year the City Council awarded the brotherhood the Gold Medal of Motril." },
-			{ date: "Until 2022", title: "José Joaquín Jerónimo Miranda", text: "Former secretary and float foreman, he led the brotherhood until 2022." },
+			{ date: "1935-1936", title: "Manuel Pérez Reina", text: "President of the brotherhood from its foundation in 1931, with José Arroyo as vice-secretary. He led the collections for the first procession and for that of 1932." },
+			{ date: "1947-1961", title: "Francisco Rubiño Herrera", text: "Treasurer of the brotherhood in 1935 and designer of the float of Nuestra Señora de la Soledad. His term saw the arrival of the new Recumbent Christ by Domingo Sánchez Mesa, the Dolorosa by Antonio Illanes and the altarpiece of the titular images, blessed in 1960." },
+			{ date: "1961-1966", title: "Joaquín Robles Estévez", text: "In October 1961, the year his term began, the brotherhood named his predecessor, Francisco Rubiño Herrera, and Miguel Chinchilla Bueno Honorary Brothers, and presented its first Honorary Brother medal." },
+			{ date: "1966-1974", title: "Fernando Valdivieso González", text: "He led the brotherhood in the years after the Council, a time of crisis for popular piety. In 1974, the last year of his term, the procession was suspended." },
+			{ date: "1975-1988", title: "Francisco Posadas Estévez", text: "In 1975 the brotherhood returned to the streets with the float of the Urn. During his term young members drove the recovery, and between 1982 and 1986 the float of the Santo Sepulcro was completely renewed." },
+			{ date: "1988-1997", title: "Francisco Blasco Rojas", text: "He was already among the members in 1948, the year the new Recumbent Christ first went out in procession. During his term, in 1989, the refurbishment of the float of Nuestra Señora de los Dolores began." },
+			{ date: "1997-2005", title: "Juan Luis Valdivieso Amate", text: "In June 2005, the year his term ended, the refurbished chapel of the Santo Sepulcro was blessed, with its new marble altarpiece." },
+			{ date: "2005-2010", title: "Abraham Ortega Moreno", text: "Hermano Mayor during the 75th anniversary of the foundation, when the brotherhood offered King Juan Carlos the title of Honorary Hermano Mayor, which he accepted on 31 October 2007." },
+			{ date: "2010-2015", title: "Fernando Jiménez Artillo", text: "Under his leadership the brotherhood added Cardinal Belluga's coat of arms to the jewels of Nuestra Señora de los Dolores, on the 350th anniversary of his birth." },
+			{ date: "2015-2019", title: "María del Carmen Jiménez Artillo", text: "Hermana Mayor when the City Council awarded the brotherhood the Gold Medal of Motril in February 2019." },
+			{ date: "2019-2021", title: "José Joaquín Jerónimo Miranda", text: "Former secretary and float foreman of the brotherhood, he succeeded María del Carmen Jiménez Artillo." },
 			{ date: "Since 2022", title: "David Correa Galeote", text: "Current Hermano Mayor. During his term the 75th anniversary of Nuestro Padre Jesús en su Santo Sepulcro has been celebrated, the new canopy of the Virgin's float has been unveiled and the Youth Group's procession with María Santísima de la Caridad has begun." },
 		],
 	},
@@ -390,7 +395,7 @@ const translations: typeof es = {
 			title: "Hermano Mayor nato",
 			paragraphs: [
 				"The Archbishop of Granada is Honorary Brother and Hermano Mayor nato (Senior Brother by right) of the brotherhood. The first Constitutions of 1935 (art. 7) already provided for this, and the Statutes of 1997 retain it (Estatutos de la Cofradía, art. 13).",
-				"According to the brotherhood's 2019 report, the title has been held by Cardinal Agustín Parrado y García and by Archbishops Balbino Santos Olivera, Rafael García y García de Castro, Emilio Benavent Escuín, José Méndez Asensio, Antonio Cañizares Llovera and Francisco Javier Martínez Fernández.",
+				"The title has been held by Cardinal Agustín Parrado y García and by Archbishops Balbino Santos Olivera, Rafael García y García de Castro, Emilio Benavent Escuín, José Méndez Asensio, Antonio Cañizares Llovera, Francisco Javier Martínez Fernández and José María Gil Tamayo.",
 			],
 		},
 		honorario: {
@@ -447,7 +452,7 @@ const translations: typeof es = {
 		medal: {
 			title: "The medal",
 			paragraphs: [
-				"The brother's medal is a round piece of silver-plated metal that sums up the titular mystery. In the lower part, in half relief, lies the Cristo Yacente, his head inclined to the right, his eyes closed and the wound in his side visible. In the upper part is the brotherhood's coat of arms, with the cross potent, the crown of thorns and the instruments of the Passion. Around it runs the legend \"COFRADÍA DEL SANTO SEPULCRO · MOTRIL ·\". It hangs from a braided white silk cord.",
+				"The brother's medal is a round piece of silver-plated metal that sums up the titular mystery. In the lower part, in half relief, lies the Cristo Yacente, his head inclined to the right, his eyes half open and the wound in his side visible. In the upper part is the brotherhood's coat of arms, with the cross potent, the crown of thorns and the instruments of the Passion. Around it runs the legend \"COFRADÍA DEL SANTO SEPULCRO · MOTRIL ·\". It hangs from a braided white silk cord.",
 				"The brotherhood also awards an Honorary Brother medal to the people and institutions it wishes to honour. The first was presented on 12 October 1961 to the Minister of Housing, José María Martínez Sánchez-Arjona. Different from both is the Gold Medal of Motril, which the City Council awarded to the brotherhood in 2019.",
 			],
 		},
@@ -496,7 +501,7 @@ const translations: typeof es = {
 		navidad: {
 			title: "Christmas campaign for Jesús Abandonado",
 			paragraphs: [
-				"From Christmas 2027, and every year after that, the Youth Group runs a campaign for Jesús Abandonado, the charitable association Nuestra Señora de la Cabeza, which the brotherhood has supported since the 75th anniversary.",
+				"From Christmas 2027, and every year after that, the Youth Group will run a campaign for Jesús Abandonado, the charitable association Nuestra Señora de la Cabeza, which the brotherhood will support on the occasion of the 75th anniversary.",
 			],
 		},
 		viernes: {
@@ -527,7 +532,7 @@ const translations: typeof es = {
 		who: {
 			title: "Who can join",
 			paragraphs: [
-				"Brothers and sisters take part in the governance of the brotherhood without distinction. Members gather around the brotherhood's aims: worship, formation, fellowship and charity.",
+				"Any member of the Catholic faithful who wishes to share the brotherhood's aims may apply to join: worship, formation, fellowship and charity. Brothers and sisters take part in the life and governance of the brotherhood without distinction.",
 			],
 			finesLink: "See the aims of the brotherhood",
 			requirements: "Requirements",

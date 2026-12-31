@@ -1,0 +1,26 @@
+---
+/** "Logotipo del aniversario" (LXXV): explicación a la izquierda y el logotipo, fundido con el fondo, a la derecha. */
+import { Image } from "astro:assets";
+import { images } from "../../data/images";
+import { isImageVisible } from "../../lib/images";
+import type { Locale } from "../../lib/i18n";
+import { getThemeTexts } from "./texts";
+
+interface Props {
+	locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = getThemeTexts(locale);
+const logo = images.logoLxxv;
+---
+
+{isImageVisible("logoLxxv") && (
+	<section class="r-logo" aria-labelledby="logotipo">
+		<div class="r-logo-text">
+			<h2 id="logotipo">{t.logoTitle}</h2>
+			{t.logoText.map((text) => <p>{text}</p>)}
+		</div>
+		<div class="r-logo-mark"><Image src={logo.src} alt={logo.alt[locale]} widths={[400, 800, 1280]} sizes="(min-width: 900px) 29rem, 22rem" loading="lazy" /></div>
+	</section>
+)}

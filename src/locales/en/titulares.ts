@@ -70,7 +70,7 @@ const translations: typeof es = {
 				title: "Sacramental signs of the brotherhood",
 				paragraphs: [
 					"The brotherhood's sacramental character can be seen in its processions. The \"bacalá\", embroidered in gold with the brotherhood's coat of arms at the bottom, is the insignia that identifies it as a sacramental brotherhood. It is carried in the Good Friday procession and accompanies the procession of the Ears of Wheat.",
-					"At Corpus Christi the brotherhood accompanies the Blessed Sacrament in the procession every year and also builds its own altar along the route of the procession.",
+					"At Corpus Christi the brotherhood accompanies the Blessed Sacrament in the procession every year and, on various occasions, has also built its own altar along the route of the procession.",
 				],
 			},
 			{
@@ -145,7 +145,8 @@ const translations: typeof es = {
 					"The restorers consolidated the lifting paint with glue, tissue paper and a heated spatula, and cleaned the surface while respecting the original patina, an essential part of the colour the sculptor intended. Most of the dirt was on the arms, from the handling of the image.",
 					"The crack in the joint of the right shoulder was repaired, small fissures in the hair were sealed and the losses of colour were reintegrated. The fixing bolt in the back, which was wearing away the wood, was also replaced with a stainless-steel system. On 21 March 2009 the restored Christ was shown to the public in the chapel of the Hermandad de la Quinta Angustia, in the Magdalena church in Seville, before returning to Motril.",
 				],
-				gallery: ["yacenteRestauracion01", "yacenteRestauracion02", "yacenteRestauracion03", "yacenteRestauracion05", "yacenteRestauracion07", "yacenteRestaurado2009", "yacenteRx1", "yacenteRx2", "yacenteRx3"],
+				sameEvent: true,
+				gallery: ["yacenteRx1", "yacenteRx2", "yacenteRx3", "yacenteRestauracion01", "yacenteRestauracion02", "yacenteRestauracion03", "yacenteRestauracion05", "yacenteRestauracion07", "yacenteRestaurado2009"],
 			},
 			{
 				id: "autor",
@@ -229,7 +230,7 @@ const translations: typeof es = {
 				id: "autor",
 				title: "The sculptor: Antonio Illanes Rodríguez",
 				paragraphs: [
-					"Antonio Illanes Rodríguez was born in Umbrete (Seville) on 9 October 1901. He trained at the School of Arts and Crafts in Seville under the sculptor Francisco Marco, whom he always regarded as his master, and completed his training with a scholarship in Paris. In 1929 King Alfonso XIII awarded him the Civil Order for his work for the Ibero-American Exposition in Seville.",
+					"Antonio Illanes Rodríguez was born in Umbrete (Seville) on 9 October 1901. He trained at the School of Arts and Crafts in Seville under the sculptor Francisco Marco, whom he always regarded as his master, and completed his training with a scholarship in Paris.",
 					"His best-known work is the religious imagery he made for Holy Week brotherhoods, above all after the war, when so many images had to be replaced. In Seville he carved the Cristo de las Aguas, which won first prize at the 1942 Exhibition of Sacred Art in Madrid, Nuestro Padre Jesús de la Victoria and Nuestra Señora de la Paz for the Hermandad de la Paz, Nuestro Padre Jesús de las Penas for San Roque and the Virgen de las Tristezas for the Vera-Cruz. He also worked for Morón de la Frontera, Dos Hermanas, Andújar, Ciudad Real and many other towns.",
 					"He was also a sculptor of secular subjects in bronze, stone and wood, a member of the Royal Academy of Fine Arts of Santa Isabel de Hungría and the author of several books of memoirs, such as Del viejo estudio and Del nuevo estudio. He died in Seville on 2 May 1976.",
 				],
@@ -315,7 +316,7 @@ const translations: typeof es = {
 					"Israel Cornejo Sánchez was born in Vélez-Málaga in 1979. He trained in wood carving and gilding at the San Telmo School of Art in Málaga and studied at the University of Málaga. His first work was an image of the Virgin for Cieza, in 2000, and his first commission in his home town was for the Vigías brotherhood of Vélez-Málaga.",
 					"Since then his work has reached many brotherhoods in Andalusia and other regions. In Málaga he has made, among others, the group of the Santo Traslado (2011) and María Santísima de la Candelaria; in Granada, Nuestra Señora de los Remedios for the Hermandad de los Estudiantes (2005); and in Caravaca de la Cruz, the Virgen de la Piedad (2012). María Santísima de la Caridad, delivered to the brotherhood in March 2024, is his work for the Youth Group of the Santo Sepulcro.",
 				],
-				figures: ["caridadRostro", "caridadBusto"],
+				images: ["retratoIsraelCornejo"],
 			},
 
 		],

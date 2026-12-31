@@ -1,0 +1,30 @@
+---
+/** "En esta sección": las páginas hermanas, en el mismo listado que se abre, al final de cada página interior. */
+import { images } from "../../data/images";
+import type { NavLink } from "../../data/navigation";
+import { isImageVisible } from "../../lib/images";
+import { localizedPath, type Locale } from "../../lib/i18n";
+import ExpandList from "./ExpandList.astro";
+import { pagePhotos } from "./pagePhotos";
+import { getThemeTexts } from "./texts";
+
+interface Props {
+	items: NavLink[];
+	locale: Locale;
+	/** Segundo tono de fondo, para distinguirse del último capítulo. */
+	alt?: boolean;
+}
+
+const { items, locale, alt = false } = Astro.props;
+// "Hazte hermano" ya cierra todas las páginas del theme.
+const rows = items.filter(({ href }) => localizedPath(href, "es") !== "/cofradia/hazte-hermano").map(({ label, href }) => {
+	const path = localizedPath(href, "es");
+	const key = pagePhotos[path];
+	return { title: label, href, path, photo: key && isImageVisible(key) ? images[key] : undefined };
+});
+---
+
+<section class="r-siblings" data-tone={alt ? "alt" : undefined} aria-labelledby="en-esta-seccion">
+	<h2 id="en-esta-seccion">{getThemeTexts(locale).inThisSection}</h2>
+	<ExpandList id="seccion" items={rows} locale={locale} />
+</section>

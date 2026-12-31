@@ -1,5 +1,6 @@
 ---
 import ContentPage from "../../../../components/page/ContentPage.astro";
+import ProseFigure from "../../../../components/page/ProseFigure.astro";
 import ProseSection from "../../../../components/page/ProseSection.astro";
 import FactList from "../../../../components/page/FactList.astro";
 import Figure from "../../../../components/page/Figure.astro";
@@ -10,6 +11,8 @@ const locale: Locale = Astro.props.locale ?? getLocale(Astro.url.pathname);
 const translations = getTranslations(locale);
 const t = translations.patrimonio;
 const page = t.pasoVirgen;
+/* En /theme-r/ las fotos siguen las reglas de ProseFigure; el diseño actual no cambia. */
+const rompedor = Astro.locals.theme === "rompedor";
 ---
 
 <ContentPage
@@ -24,6 +27,15 @@ const page = t.pasoVirgen;
 	heroImage="palioNoche" image="palioNoche" 
 >
 	<ProseSection title={page.historyTitle} paragraphs={page.historyParagraphs} />
+	{rompedor ? (
+		<>
+			<ProseFigure title={page.stateTitle} paragraphs={[]} {locale} photos={["palioPuerta"]}>
+				<FactList locale={locale} items={page.facts} />
+			</ProseFigure>
+			<ProseFigure title={page.galleryTitle} paragraphs={[]} {locale} photos={["pasoVirgen1935", "pasoVirgen1957", "pasoVirgen1982", "palio1989", "pasoVirgen2006"]} />
+		</>
+	) : (
+	<>
 	<ProseSection title={page.stateTitle}>
 		<FactList locale={locale} items={page.facts} />
 	</ProseSection>
@@ -32,4 +44,6 @@ const page = t.pasoVirgen;
 		<h2 class="font-garamond font-semibold text-brand-black dark:text-brand-pearl !normal-case !text-3xl !leading-tight">{page.galleryTitle}</h2>
 		<ImageGallery images={["pasoVirgen1935", "pasoVirgen1957", "pasoVirgen1982", "palio1989", "pasoVirgen2006"]} locale={locale} />
 	</section>
+	</>
+	)}
 </ContentPage>

@@ -124,8 +124,8 @@ const translations = {
 		navidad: {
 			title: "Campaña de Navidad del Grupo Joven",
 			paragraphs: [
-				"Desde la Navidad de 2027, y cada año en adelante, el Grupo Joven de la cofradía promueve una campaña solidaria para recoger alimentos no perecederos, productos de higiene y artículos de primera necesidad para Jesús Abandonado, y fomenta el voluntariado en la institución.",
-				"Se invita a participar a hermanos, devotos, familias y colaboradores. La caridad de la Navidad quiere prolongarse durante todo el año.",
+				"A partir de la Navidad de 2027, y cada año en adelante, el Grupo Joven de la cofradía promoverá una campaña solidaria para recoger alimentos no perecederos, productos de higiene y artículos de primera necesidad para Jesús Abandonado, y fomentará el voluntariado en la institución.",
+				"Se invitará a participar a hermanos, devotos, familias y colaboradores. La caridad de la Navidad quiere prolongarse durante todo el año.",
 			],
 			link: "Conozca al Grupo Joven",
 		},
@@ -144,8 +144,8 @@ const translations = {
 				{
 					title: "Campaña de Navidad del Grupo Joven",
 					paragraphs: [
-						"Desde la Navidad de 2027, y cada año en adelante, el Grupo Joven organiza una campaña solidaria a favor de Jesús Abandonado. Se recogen alimentos no perecederos, productos de higiene y artículos de primera necesidad, y se anima a colaborar como voluntario en la institución.",
-						"Participan hermanos, devotos, familias y colaboradores de la cofradía.",
+						"A partir de la Navidad de 2027, y cada año en adelante, el Grupo Joven organizará una campaña solidaria a favor de Jesús Abandonado. Se recogerán alimentos no perecederos, productos de higiene y artículos de primera necesidad, y se animará a colaborar como voluntario en la institución.",
+						"Participarán hermanos, devotos, familias y colaboradores de la cofradía.",
 					],
 				},
 			],
@@ -174,7 +174,7 @@ const translations = {
 				{
 					title: "Campaña de Navidad del Grupo Joven",
 					paragraphs: [
-						"Desde la Navidad de 2027, y cada año en adelante, el Grupo Joven organiza una campaña solidaria a favor de Jesús Abandonado: alimentos no perecederos, productos de higiene y artículos de primera necesidad, además del fomento del voluntariado. Participan hermanos, devotos, familias y colaboradores.",
+						"A partir de la Navidad de 2027, y cada año en adelante, el Grupo Joven organizará una campaña solidaria a favor de Jesús Abandonado: alimentos no perecederos, productos de higiene y artículos de primera necesidad, además del fomento del voluntariado. Participarán hermanos, devotos, familias y colaboradores.",
 					],
 				},
 				{

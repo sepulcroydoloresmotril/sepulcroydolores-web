@@ -23,7 +23,7 @@ const translations = {
 			title: "Una procesión oficial",
 			paragraphs: [
 				"El Santo Entierro es la procesión oficial de la ciudad. Lo es por su historia, porque la organizaban los dos cabildos, el civil y el eclesiástico, y por su protocolo actual: acude la Corporación municipal bajo mazas, es decir, con los maceros del Ayuntamiento abriendo paso a los concejales.",
-				"El Ayuntamiento de Motril es Hermano de Honor de la cofradía desde el 10 de marzo de 1951, por su vinculación con la procesión desde sus orígenes. En 2006 la propia cofradía recordaba que la implicación de ambos cabildos daba a este desfile un carácter de oficialidad que aún se mantiene en el sentir de la ciudad y en el protocolo del Viernes Santo.",
+				"El Ayuntamiento de Motril es Hermano de Honor de la cofradía desde el 10 de marzo de 1951, por su vinculación con la procesión desde sus orígenes. La implicación de ambos cabildos daba a este desfile un carácter de oficialidad que aún se mantiene en el sentir de la ciudad y en el protocolo del Viernes Santo.",
 			],
 		},
 		intro: [
