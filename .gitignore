@@ -20,3 +20,12 @@ pnpm-debug.log*
 # macOS-specific files
 .DS_Store
 .vercel
+
+
+.data/
+work/
+.temp/
+DATA/
+DRIVE/
+MODELS3D/
+outputs/
