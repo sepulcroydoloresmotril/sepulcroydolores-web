@@ -1,0 +1,116 @@
+/*
+ * TPV de la buñuelada con el diseño Rompedor (/theme-r/bunuelada).
+ * Solo cambia el aspecto: la composición y los tamaños táctiles son los de src/components/bunuelada/bunuelada.css.
+ */
+html.theme-r { --garamond: "Big Shoulders Display", "Arial Narrow", sans-serif; font-family: "IBM Plex Sans", system-ui, sans-serif; }
+
+/* El papel conserva los colores de impresión del TPV. */
+@media screen {
+	html.theme-r {
+		--rojo: rgb(153 27 30); --rojo-pulsado: rgb(120 20 23); --acento: rgb(153 27 30);
+		--fondo: rgb(242 239 234); --superficie: rgb(226 221 212); --superficie-2: rgb(206 201 193);
+		--linea: rgb(188 182 173); --linea-fuerte: rgb(14 14 14); --texto: rgb(14 14 14); --suave: rgb(74 70 67);
+		--perla: rgb(242 239 234); --titular: rgb(153 27 30);
+		--panel: rgb(14 14 14); --sobre-panel: rgb(242 239 234); --panel-suave: rgb(184 178 170); --panel-rojo: rgb(242 84 90); --panel-linea: rgb(68 66 63); --panel-2: rgb(46 46 46);
+	}
+	html.theme-r.dark {
+		--rojo: rgb(179 38 43); --rojo-pulsado: rgb(140 28 32); --acento: rgb(242 84 90);
+		--fondo: rgb(10 10 10); --superficie: rgb(26 26 26); --superficie-2: rgb(46 46 46);
+		--linea: rgb(68 66 63); --linea-fuerte: rgb(242 239 234); --texto: rgb(242 239 234); --suave: rgb(169 163 156);
+		--titular: rgb(194 43 48);
+		--panel: rgb(242 239 234); --sobre-panel: rgb(10 10 10); --panel-suave: rgb(74 70 67); --panel-rojo: rgb(153 27 30); --panel-linea: rgb(188 182 173); --panel-2: rgb(214 208 199);
+	}
+
+	/* Esquinas rectas y rótulos condensados */
+	.theme-r :is(.boton-principal, .boton-secundario, .modo) { border-radius: 0; }
+	.theme-r :is(.boton-principal, .boton-secundario, .segmentos button, .billetes button) { font-family: var(--garamond); font-weight: 700; letter-spacing: .04em; text-transform: uppercase; }
+	.theme-r .boton-principal { font-size: 1.6rem; }
+	.theme-r .boton-secundario { font-size: 1.2rem; border-width: 2px; }
+	.theme-r :is(.segmentos, .billetes) button { font-size: 1.3rem; }
+	.theme-r :is(input, select) { border-width: 2px; }
+	.theme-r body h2 { font-weight: 900; font-size: 2rem; line-height: .95; color: var(--titular); }
+
+	/* Cabecera */
+	.theme-r .cabecera { background: var(--fondo); color: var(--texto); border-bottom-color: transparent; }
+	.theme-r .marca img { width: 2rem; height: 2rem; }
+	.theme-r:not(.dark) .marca img { content: url("/img/bunuelada/escudo-claro.webp"); }
+	.theme-r .marca p { font-weight: 900; font-size: 1.3rem; line-height: .95; letter-spacing: .04em; }
+	.theme-r .cabecera nav button { font-family: var(--garamond); font-size: 1.25rem; letter-spacing: .05em; color: var(--texto); }
+	.theme-r .cabecera nav button[aria-current] { color: var(--acento); }
+	.theme-r .estado span { color: var(--suave); }
+	.theme-r :is(.estado-sin-conexion, .estado-acceso, .estado-error) span { color: var(--acento); }
+	.theme-r :is(.estado-sin-conexion, .estado-acceso, .estado-error) .luz { border-color: var(--acento); }
+	.theme-r:not(.dark) .estado-al-dia .luz { background: #1f7a43; border-color: #1f7a43; }
+	.theme-r .modo { border: 2px solid var(--linea-fuerte); color: var(--texto); }
+
+	/* Venta: bloques de color, sin filetes */
+	.theme-r :is(.rejilla, .productos section) { gap: .375rem; }
+	.theme-r .producto { border: 0; }
+	.theme-r .producto-nombre { font-weight: 900; font-size: 2.6rem; line-height: .9; }
+	.theme-r .producto-nombre small { font-family: "IBM Plex Sans", system-ui, sans-serif; }
+	.theme-r .producto-precio { font-family: var(--garamond); font-weight: 900; font-size: 2.1rem; line-height: 1; }
+	.theme-r .producto-cantidad { background: var(--texto); color: var(--fondo); border: 0; font-family: var(--garamond); font-weight: 900; font-size: 1.8rem; }
+	.theme-r .elegido, .theme-r .elegido:active { background: var(--rojo); color: var(--perla); }
+	.theme-r .elegido .producto-cantidad { background: var(--perla); color: rgb(153 27 30); }
+
+	/* El pedido va en el panel invertido: dentro cambian las variables, no las reglas. */
+	.theme-r :is(.pedido, .barra) {
+		--superficie: var(--panel); --texto: var(--sobre-panel); --suave: var(--panel-suave); --acento: var(--panel-rojo); --titular: var(--sobre-panel);
+		--linea: var(--panel-linea); --superficie-2: var(--panel-2);
+		background: var(--panel); color: var(--sobre-panel); border: 0;
+	}
+	.theme-r .linea-nombre { font-family: var(--garamond); font-size: 1.5rem; line-height: 1; text-transform: uppercase; }
+	.theme-r .linea-nombre small { font-family: "IBM Plex Sans", system-ui, sans-serif; margin-top: .25rem; }
+
+	/* Cobro y ventanas */
+	.theme-r .dialogo { background: var(--fondo); border-top-width: .5rem; }
+	.theme-r .dialogo::backdrop { background: rgb(10 10 10 / .8); }
+	.theme-r .dialogo-inicio::backdrop { background: #0a0a0a url("/img/bunuelada/fondo.webp") center / cover; }
+	.theme-r .cobro-pie { background: var(--fondo); }
+	.theme-r .cuentas dd { font-family: var(--garamond); font-weight: 900; font-size: 2.8rem; line-height: 1; }
+	.theme-r .cuentas .cambio dd { font-size: 4rem; }
+	.theme-r .teclado button { background: var(--superficie); font-family: var(--garamond); font-weight: 900; font-size: 2rem; }
+	.theme-r .hecha-importe { font-family: var(--garamond); color: var(--titular); font-size: clamp(6rem, 24vw, 10rem); line-height: .85; }
+
+	/* Liquidación e historial */
+	.theme-r .titulo { min-height: 0; padding-top: 2rem; background: none; color: var(--texto); }
+	.theme-r .titulo h1 { font-weight: 900; font-size: clamp(4.25rem, 13vw, 10rem); line-height: .82; letter-spacing: -.01em; color: var(--titular); }
+	.theme-r .titulo p { margin-top: 1rem; }
+	.theme-r .titulo :is(.boton-secundario, select) { background: transparent; color: var(--texto); border-color: var(--linea-fuerte); }
+	.theme-r .cifras { gap: .375rem; background: none; border: 0; }
+	.theme-r .cifras dd { font-family: var(--garamond); font-size: 2.8rem; line-height: 1.05; }
+	.theme-r .panel { border: 0; border-top: 4px solid var(--linea-fuerte); }
+	.theme-r .aviso { border: 0; background: var(--panel); color: var(--sobre-panel); --acento: var(--panel-rojo); --linea-fuerte: var(--sobre-panel); }
+	.theme-r .aviso .boton-secundario:active { background: var(--panel-2); }
+	.theme-r .resultado tfoot td { font-family: var(--garamond); font-size: 2.4rem; line-height: 1; color: var(--titular); }
+	.theme-r .cerrado h1 { font-weight: 900; font-size: 3.5rem; line-height: .88; color: var(--titular); }
+	.theme-r .historial-total { font-family: var(--garamond); font-weight: 900; font-size: 1.6rem; }
+}
+
+@media screen and (min-width: 64rem) {
+	/* La marca en una línea, como en la barra de la web. */
+	.theme-r .marca span { display: inline; }
+	.theme-r .marca span + span::before { content: "· "; }
+}
+@media screen and (max-width: 60rem) {
+	.theme-r .producto-nombre { font-size: 2.1rem; }
+	.theme-r .cabecera nav button { font-size: 1.15rem; }
+}
+@media screen and (max-width: 44rem) {
+	.theme-r .marca p { font-size: 1.2rem; }
+	.theme-r .cabecera nav button { font-size: 1.2rem; }
+	.theme-r .producto-nombre { font-size: 1.9rem; }
+	.theme-r .producto-precio { font-size: 1.7rem; }
+	.theme-r body h2 { font-size: 1.7rem; }
+	.theme-r .cuentas dd { font-size: 2rem; }
+	.theme-r .cuentas .cambio dd { font-size: 2.7rem; }
+	.theme-r .cifras dd { font-size: 2.2rem; }
+}
+@media screen and (max-width: 44rem) and (max-height: 42rem) {
+	.theme-r .cuentas dd { font-size: 1.6rem; }
+	.theme-r .cuentas .cambio dd { font-size: 2rem; }
+	.theme-r .teclado button { font-size: 1.6rem; }
+}
+@media screen and (max-width: 22rem) {
+	.theme-r .producto-nombre { font-size: 1.5rem; }
+}

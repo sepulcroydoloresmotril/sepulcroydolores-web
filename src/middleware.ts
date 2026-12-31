@@ -17,8 +17,8 @@ export const onRequest = defineMiddleware((context, next) => {
   const themed = isThemePath(context.url.pathname);
   const pathname = stripTheme(context.url.pathname);
   if (themed) context.locals.theme = "rompedor";
-  // Páginas propias del theme, no la copia de otra (src/pages/theme-r/): el generador de publicaciones de Instagram y el manto.
-  const ownPage = /^\/theme-r\/(?:instagram|(?:en\/)?manto|manto\/cuadritos)\/?$/.test(context.url.pathname);
+  // Páginas propias del theme, no la copia de otra (src/pages/theme-r/): el generador de publicaciones de Instagram, el TPV de la buñuelada y el manto.
+  const ownPage = /^\/theme-r\/(?:instagram|bunuelada|(?:en\/)?manto|manto\/cuadritos)\/?$/.test(context.url.pathname);
 
   // LXXV oculto: las rutas del aniversario (es y en) responden 404.
   // Páginas ocultas temporalmente (src/lib/hiddenPages.ts): 404 siempre.

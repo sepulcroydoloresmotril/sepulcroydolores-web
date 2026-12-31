@@ -1,5 +1,7 @@
 {
   "extends": "astro/tsconfigs/strict",
+  // nextjs-astro es otro proyecto, con su propia configuración.
+  "exclude": ["dist", "nextjs-astro"],
   "compilerOptions": {
     "ignoreDeprecations": "6.0",
     "baseUrl": ".",
