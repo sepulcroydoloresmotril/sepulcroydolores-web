@@ -1,7 +1,8 @@
-// Deja el TPV de la buñuelada disponible sin conexión. Su ámbito es /bunuelada: no afecta al resto de la web.
+// Deja el TPV de la buñuelada disponible sin conexión. Su ámbito es /bunuelada o /theme-r/bunuelada: no afecta al resto de la web.
 const CACHE = "bunuelada-v1";
-const PAGINA = "/bunuelada";
-const FIJOS = ["/bunuelada.webmanifest", "/img/bunuelada/escudo-oscuro.webp", "/img/slider/slider2.webp", "/img/bunuelada/icono-180.png", "/img/bunuelada/icono-192.png"];
+const PAGINA = new URL(self.registration.scope).pathname;
+const ROMPEDOR = PAGINA.startsWith("/theme-r/");
+const FIJOS = [ROMPEDOR ? "/bunuelada-rompedor.webmanifest" : "/bunuelada.webmanifest", "/img/bunuelada/escudo-oscuro.webp", ...(ROMPEDOR ? ["/img/bunuelada/escudo-claro.webp"] : []), "/img/bunuelada/fondo.webp", "/img/bunuelada/icono-180.png", "/img/bunuelada/icono-192.png"];
 
 /** Guarda la página y, siguiendo sus enlaces, todos los scripts, estilos y tipografías que necesita. */
 async function guardarTodo() {

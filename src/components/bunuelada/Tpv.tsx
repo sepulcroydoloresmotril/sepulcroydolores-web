@@ -1,6 +1,7 @@
 import { useState } from "preact/hooks";
 import { euros, horaDe, jornadaDe } from "@/lib/bunuelada/nucleo";
 import { Acceso } from "./Acceso";
+import { CabeceraPapel } from "./CabeceraPapel";
 import { CerrarPuesto, PuestoCerrado } from "./CierrePuesto";
 import { Historial } from "./Historial";
 import { Liquidacion } from "./Liquidacion";
@@ -66,26 +67,32 @@ export default function Tpv() {
 		: conexion === "acceso" ? "Sesión caducada"
 		: `${conexion === "sin-conexion" ? "Sin conexión" : conexion === "error" ? "Error del servidor" : "Enviando"}${pendientes ? ` · ${pendientes} sin enviar` : ""}`;
 
-	// La luz dice si hay conexión; el texto solo sale cuando hay algo que atender.
-	const atender = conexion === "acceso" ? "Volver a entrar" : pendientes ? `${pendientes} sin enviar` : conexion === "error" ? "Error" : "";
+	// La luz dice si el puesto está abierto y con conexión; el texto solo sale cuando hay algo que atender.
+	const atender = conexion === "acceso" ? "Volver a entrar" : pendientes ? `${pendientes} sin enviar` : conexion === "error" ? "Error" : cierre ? "Cerrado" : "";
+	const luz = conexion === "al-dia" && pendientes ? "enviando" : conexion === "al-dia" && cierre ? "cerrado" : conexion;
+
+	// Hasta que el dispositivo entra, el TPV no llega a dibujarse.
+	if (!entrado) return <Acceso rol="puesto" inicio alEntrar={() => setEntrado(true)} />;
+
+	const detalle = `${fechaLarga(fecha)}${responsable && leido ? ` · Datos de las ${horaDe(leido)}` : ""}`;
 
 	return (
 		<>
 			<header class="cabecera">
 				<div class="marca">
 					<img src="/img/bunuelada/escudo-oscuro.webp" alt="" width="42" height="42" />
-					<p>SEPULCRO<br />DOLORES</p>
+					<p><span>SEPULCRO</span> <span>DOLORES</span></p>
 				</div>
 				<nav aria-label="Secciones">
 					{VISTAS.map(([v, nombre]) => (
 						<button type="button" key={v} aria-current={vista === v ? "page" : undefined} onClick={() => ir(v)}>{nombre}</button>
 					))}
 				</nav>
-				<button type="button" class={`estado estado-${conexion === "al-dia" && pendientes ? "enviando" : conexion}`} onClick={() => (conexion === "acceso" ? setPidiendo("puesto") : void sincronizar())} title={estado} aria-label={`${puesto}. ${estado}. ${conexion === "acceso" ? "Volver a entrar" : "Sincronizar"}`}>
+				<button type="button" class={`estado estado-${luz}`} onClick={() => (conexion === "acceso" ? setPidiendo("puesto") : void sincronizar())} title={estado} aria-label={`${puesto}${cierre ? " cerrado" : ""}. ${estado}. ${conexion === "acceso" ? "Volver a entrar" : "Sincronizar"}`}>
 					<b><i class="luz" />{puesto}</b>
 					{atender && <span>{atender}</span>}
 				</button>
-				{entrado && !cierre && (
+				{!cierre && (
 					<button type="button" class="modo" onClick={() => setCerrando(true)} aria-label="Cerrar puesto" title="Cerrar puesto">
 						<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4H5v16h5M9.5 12H20M16 8l4 4-4 4" /></svg>
 					</button>
@@ -97,10 +104,11 @@ export default function Tpv() {
 				<main class="zona-venta"><VentaVista cerrada={cierre && <PuestoCerrado puesto={puesto} cierre={cierre} ventas={propias} />} /></main>
 			) : (
 				<main>
+					<CabeceraPapel titulo={vista === "liquidacion" ? "Liquidación" : "Historial"} detalle={detalle} />
 					<div class="titulo">
 						<div>
 							<h1>{vista === "liquidacion" ? "Liquidación" : "Historial"}</h1>
-							<p>{fechaLarga(fecha)}{responsable && leido ? ` · Datos de las ${horaDe(leido)}` : ""}</p>
+							<p>{detalle}</p>
 						</div>
 						{responsable ? (
 							<div class="titulo-controles no-imprimir">
@@ -126,7 +134,7 @@ export default function Tpv() {
 					{responsable && !jornada && !error && <p class="vacio-texto">Cargando la jornada…</p>}
 
 					{vista === "liquidacion" && (responsable
-						? jornada && <Liquidacion jornada={jornada} fecha={fecha} operar={operar} reabrir={reabrir} />
+						? jornada && <Liquidacion jornada={jornada} fecha={fecha} operar={operar} reabrir={reabrir} detalle={detalle} />
 						: <p class="vacio-texto">La liquidación solo la ve el responsable.</p>)}
 
 					{vista === "historial" && (responsable
@@ -143,9 +151,7 @@ export default function Tpv() {
 
 			{cerrando && <CerrarPuesto puesto={puesto} ventas={propias} alCerrar={() => { setCerrando(false); setVista("venta"); }} />}
 
-			{!entrado ? (
-				<Acceso key="inicio" rol="puesto" inicio alEntrar={() => setEntrado(true)} />
-			) : pidiendo && (
+			{pidiendo && (
 				<Acceso
 					key={pidiendo}
 					rol={pidiendo}

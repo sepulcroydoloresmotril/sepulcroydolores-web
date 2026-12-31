@@ -1,0 +1,45 @@
+---
+/** Documento del TPV. La aplicación es la misma en los dos themes; cambian los estilos y la dirección. */
+import "./bunuelada.css";
+import Tpv from "./Tpv";
+
+interface Props {
+	rompedor?: boolean;
+}
+const { rompedor = false } = Astro.props;
+const ruta = rompedor ? "/theme-r/bunuelada" : "/bunuelada";
+const manifiesto = rompedor ? "/bunuelada-rompedor.webmanifest" : "/bunuelada.webmanifest";
+---
+
+<!doctype html>
+<html lang="es" class:list={["dark", { "theme-r": rompedor }]} data-ruta={ruta}>
+	<head>
+		<meta charset="UTF-8" />
+		<title>Buñuelada - Sistema de ventas</title>
+		<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+		<meta name="robots" content="noindex, nofollow" />
+		<meta name="theme-color" content={rompedor ? "#0a0a0a" : "#191919"} />
+		<meta name="format-detection" content="telephone=no" />
+		<link rel="preload" as="image" href="/img/bunuelada/fondo.webp" />
+		<link rel="manifest" href={manifiesto} />
+		<link rel="icon" href="/img/bunuelada/icono-192.png" />
+		<link rel="apple-touch-icon" href="/img/bunuelada/icono-180.png" />
+		<meta name="mobile-web-app-capable" content="yes" />
+		<meta name="apple-mobile-web-app-title" content="Buñuelada" />
+		<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+		<script is:inline>
+			// Antes de pintar, para que no parpadee. La misma preferencia que el resto de la web.
+			if (localStorage.getItem("theme") === "light") document.documentElement.classList.remove("dark");
+		</script>
+	</head>
+	<body>
+		<Tpv client:only="preact" />
+		<noscript>Esta aplicación necesita JavaScript.</noscript>
+	</body>
+</html>
+<script>
+	// En desarrollo no se registra, para no guardar versiones antiguas mientras se edita.
+	if (import.meta.env.PROD && "serviceWorker" in navigator) {
+		navigator.serviceWorker.register("/bunuelada-sw.js", { scope: document.documentElement.dataset.ruta }).catch(() => {});
+	}
+</script>
