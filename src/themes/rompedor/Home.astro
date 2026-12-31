@@ -1,0 +1,174 @@
+---
+/** Portada del theme Rompedor. Textos de src/locales/{es,en}/home.ts y de ./texts.ts. */
+import { Picture, getImage } from "astro:assets";
+import { images, type ImageKey } from "../../data/images";
+import { homePhotos } from "../../data/siteImages";
+import Layout from "../../layouts/Layout.astro";
+import { isImageVisible } from "../../lib/images";
+import { getTranslations, type Locale } from "../../lib/i18n";
+import { getHolyWeekCountdown } from "../../lib/viernesSanto";
+import ExpandList from "./ExpandList.astro";
+import { getThemeTexts } from "./texts";
+import { opticalInset } from "./title";
+
+interface Props {
+	locale: Locale;
+	registrationUrl: string;
+	/** Una foto por apartado de "Nuestra misión", en el orden de los textos. */
+	missionPhotos: ImageKey[];
+}
+
+const { locale, registrationUrl, missionPhotos } = Astro.props;
+const translations = getTranslations(locale);
+const home = translations.home;
+const t = getThemeTexts(locale);
+
+const { goodFriday, days, fridayOfSorrows } = getHolyWeekCountdown();
+const intl = locale === "en" ? "en-GB" : "es-ES";
+const fullDate = (date: Date) => date.toLocaleDateString(intl, { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+const shortDate = (date: Date) => date.toLocaleDateString(intl, { day: "numeric", month: "long", timeZone: "UTC" });
+const ticker = t.ticker(fullDate(goodFriday));
+
+const fill = await getImage({ src: homePhotos.procesion, width: 1500, format: "webp", quality: 80 });
+const dolores = images.doloresEstudio1;
+const yacente = images.yacenteEstudio2;
+const [yacenteWork, doloresWork] = home.heritage.works;
+
+const mission = home.mission.cards.map((card, index) => {
+	const key = missionPhotos[index];
+	return { title: card.title, text: card.description, photo: key && isImageVisible(key) ? images[key] : undefined };
+});
+---
+
+<Layout title={home.meta.title} description={home.meta.description} keywords={home.meta.keywords} image="/img/social/portada.webp" locale={locale} header footer>
+	<Fragment slot="head">
+		<link rel="preload" as="image" href={fill.src} fetchpriority="high" />
+	</Fragment>
+	<main id="contenido" class="r-home">
+		<section class="r-cover">
+			<h1 class="r-giant">
+				<span class="r-line r-red" style={opticalInset(t.heroTop)}>{t.heroTop}</span>{" "}<span class="r-line r-fill" style={`${opticalInset(t.heroBottom)}; background-image: url("${fill.src}")`}>{t.heroBottom}</span>
+			</h1>
+			<div class="r-cover-foot">
+				<p>{/* El nombre se parte siempre tras la "y"; Motril, en su propia línea. */}
+					<span>{translations.brand.line1}</span> <span>{translations.brand.line2}</span> <span>Motril</span>
+				</p>
+				<a href={registrationUrl} target={registrationUrl.startsWith("http") ? "_blank" : undefined} rel={registrationUrl.startsWith("http") ? "noopener" : undefined} class="r-btn r-btn-big">{home.hero.membershipCta}</a>
+			</div>
+		</section>
+
+		<div class="r-ticker" data-ticker>
+			<div class="r-ticker-run" aria-hidden="true">
+				{[0, 1, 2, 3].map(() => <span>{ticker.map((text) => <span>{text}</span>)}</span>)}
+			</div>
+			<button type="button" class="r-ticker-pause" aria-pressed="false">{t.pauseTicker}</button>
+		</div>
+
+		<section class="r-dolores">
+			<p class="r-vertical" aria-hidden="true">{t.sorrowsWord}</p>
+			<Picture src={dolores.src} alt={dolores.alt[locale]} formats={["webp"]} widths={[480, 800, 1067]} sizes="(min-width: 900px) 50vw, 80vw" loading="lazy" />
+			<div class="r-dolores-text">
+				<h2>{doloresWork.title}</h2>
+				<p>{doloresWork.description}</p>
+				<p>{t.sorrowsNote}</p>
+				<p class="r-verse" lang="la">Stabat Mater dolorósa<br />iuxta Crucem lacrimósa,<br />dum pendébat Fílius.</p>
+			</div>
+		</section>
+
+		<section class="r-count">
+			<p class="r-count-number">{days === 0 ? t.todayWord : days}</p>
+			<div>
+				<h2>{days === 0 ? t.todayTitle : t.countdown(days)}</h2>
+				<p>{t.goodFriday(fullDate(goodFriday))} {fridayOfSorrows && t.fridayOfSorrows(shortDate(fridayOfSorrows))} {t.monthly}</p>
+			</div>
+		</section>
+
+		<section class="r-dolores is-mirrored">
+			<p class="r-vertical" aria-hidden="true">{t.sepulchreWord}</p>
+			<Picture src={yacente.src} alt={yacente.alt[locale]} formats={["webp"]} widths={[480, 800, 1200, 1600]} sizes="(min-width: 900px) 60vw, 80vw" loading="lazy" />
+			<div class="r-dolores-text">
+				<h2>{t.yacenteTitle}</h2>
+				<p>{yacenteWork.description}</p>
+			</div>
+		</section>
+
+		<section class="r-history" aria-labelledby="historia-title">
+			<p class="r-outline" aria-hidden="true">{t.years[0][0]}—{new Date().getFullYear()}</p>
+			<div class="r-history-head">
+				<h2 id="historia-title">{t.historyTitle}</h2>
+				<div class="r-steps" data-years-steps hidden>
+					<button type="button" data-step="-1" aria-label={t.previousYears} disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H4M10 5l-7 7 7 7" /></svg></button>
+					<button type="button" data-step="1" aria-label={t.nextYears}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17M14 5l7 7-7 7" /></svg></button>
+				</div>
+			</div>
+			<div class="r-years" data-years tabindex="0" role="region" aria-label={t.timelineLabel}>
+				<ol>{t.years.map(([year, text]) => <li><p class="r-year">{year}</p><p>{text}</p></li>)}</ol>
+			</div>
+		</section>
+
+		<section class="r-panel" aria-labelledby="identidad-title">
+			<h2 id="identidad-title">{home.identity.title}</h2>
+			<ul class="r-words">
+				{home.identity.cards.map((card) => <li><h3>{card.title}</h3><p>{card.description}</p></li>)}
+			</ul>
+		</section>
+
+		<section class="r-mission" aria-labelledby="mision-title">
+			<div class="r-split">
+				<h2 id="mision-title">{home.mission.title}</h2>
+				<p>{home.mission.description}</p>
+			</div>
+			<ExpandList id="mision" items={mission} locale={locale} />
+		</section>
+	</main>
+</Layout>
+
+<script>
+	import { onPage } from "../../scripts/onPage";
+
+	// La cinta solo se mueve mientras está a la vista.
+	onPage("rompedor-ticker", (signal) => {
+		const ticker = document.querySelector<HTMLElement>("[data-ticker]");
+		if (!ticker) return;
+		const observer = new IntersectionObserver(([entry]) => ticker.classList.toggle("is-running", entry.isIntersecting));
+		observer.observe(ticker);
+		ticker.querySelector("button")?.addEventListener("click", (event) => {
+			const paused = ticker.classList.toggle("is-paused");
+			(event.currentTarget as HTMLButtonElement).setAttribute("aria-pressed", String(paused));
+		}, { signal });
+		signal.addEventListener("abort", () => observer.disconnect());
+	});
+
+	// Cronología: flechas para avanzar y difuminado en el lado por el que queda contenido.
+	onPage("rompedor-years", (signal) => {
+		const track = document.querySelector<HTMLElement>("[data-years]");
+		const steps = document.querySelector<HTMLElement>("[data-years-steps]");
+		if (!track || !steps) return;
+		const [previous, next] = [...steps.querySelectorAll<HTMLButtonElement>("button")];
+		const update = () => {
+			const room = track.scrollWidth - track.clientWidth;
+			const before = track.scrollLeft > 4;
+			const after = track.scrollLeft < room - 4;
+			steps.hidden = room < 8;
+			previous.disabled = !before;
+			next.disabled = !after;
+			track.classList.toggle("has-before", before);
+			track.classList.toggle("has-after", after);
+		};
+		steps.addEventListener("click", (event) => {
+			const button = (event.target as Element).closest<HTMLButtonElement>("button");
+			const item = track.querySelector("li");
+			if (!button || !item) return;
+			// Avanza los años que caben en pantalla, dejando uno de referencia.
+			const width = item.getBoundingClientRect().width;
+			const visible = Math.max(1, Math.floor(track.clientWidth / width) - 1);
+			const smooth = !matchMedia("(prefers-reduced-motion: reduce)").matches;
+			track.scrollBy({ left: Number(button.dataset.step) * width * visible, behavior: smooth ? "smooth" : "auto" });
+		}, { signal });
+		track.addEventListener("scroll", update, { passive: true, signal });
+		const observer = new ResizeObserver(update);
+		observer.observe(track);
+		signal.addEventListener("abort", () => observer.disconnect());
+		update();
+	});
+</script>

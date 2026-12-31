@@ -1,0 +1,31 @@
+---
+import ContentPage from "../../../components/page/ContentPage.astro";
+import ProseSection from "../../../components/page/ProseSection.astro";
+import Pending from "../../../components/page/Pending.astro";
+import { getLocale, getTranslations, localizedPath, type Locale } from "../../../lib/i18n";
+import { isLxxvVisible } from "../../../lib/lxxv";
+
+const locale: Locale = Astro.props.locale ?? getLocale(Astro.url.pathname);
+const translations = getTranslations(locale);
+const t = translations.obraSocial.jesusAbandonado;
+const collabParagraphs = isLxxvVisible() ? [...t.collab.paragraphs, ...t.collab.lxxv] : t.collab.paragraphs;
+---
+
+<ContentPage
+	title={translations.nav.labels.jesusAbandonado}
+	metaTitle={t.meta.title}
+	description={t.meta.description}
+	keywords={t.meta.keywords}
+	path="/obra-social/jesus-abandonado"
+	locale={locale}
+	eyebrow={t.eyebrow}
+	lead={t.lead}
+>
+	<ProseSection title={t.collab.title} paragraphs={collabParagraphs} />
+	<ProseSection title={t.navidad.title} paragraphs={t.navidad.paragraphs}>
+		<p><a href={localizedPath("/cofradia/grupo-joven", locale)}>{t.navidad.link}</a></p>
+	</ProseSection>
+	<ProseSection title={t.datos.title}>
+		<Pending locale={locale} missing={t.datos.missing} />
+	</ProseSection>
+</ContentPage>

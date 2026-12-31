@@ -8,15 +8,15 @@ const translations = getTranslations(locale);
 const speakers = translations.conferences.speakers.items;
 ---
 
-<section id="speakers" class="max-w-7xl mx-5 xl:mx-auto my-24 mt-12 xl:px-6 [1025px]:px-0">
+<section id="speakers">
     <SectionTitle>{translations.conferences.speakers.title}</SectionTitle>
     <p
-        class="max-w-xl mx-auto text-xl text-brand-black/70 dark:text-brand-pearl/80 text-center [text-wrap:pretty] mt-0"
+        class="max-w-2xl text-xl text-brand-black/70 dark:text-brand-pearl/80 [text-wrap:pretty] mt-0"
     >
         {translations.conferences.speakers.description}
     </p>
     <div
-        class="grid grid-cols-1 my-16 sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-8"
+        class="grid grid-cols-1 mt-7 md:grid-cols-3 gap-x-8 gap-y-8"
     >
         {
             speakers.map((speaker, id) => (

@@ -1,0 +1,77 @@
+---
+/** Cabecera de página interior: titular gigante en las secciones, palabra vertical y foto en las páginas de detalle (ver headlines.ts). */
+import { Picture, getImage } from "astro:assets";
+import Breadcrumbs from "../../components/page/Breadcrumbs.astro";
+import { images, type ImageEntry } from "../../data/images";
+import { branding } from "../../data/siteImages";
+import type { NavLink } from "../../data/navigation";
+import type { Locale } from "../../lib/i18n";
+import { sharedTransition } from "../../lib/viewTransitions";
+import { photoFocus, detailWord, fallbackPhoto, isMirrored, pageCaption, pageHeadline } from "./headlines";
+import { composeTitle, emWidth, keepRanges, opticalInset, splitRepeated } from "./title";
+
+interface Props {
+	title: string;
+	/** Fecha y categoría (noticias y álbumes). */
+	meta?: string;
+	lead?: string;
+	crumbs: NavLink[];
+	locale: Locale;
+	path: string;
+	photo?: ImageEntry;
+	position?: string;
+}
+
+const { title, lead, crumbs, locale, path, photo, position } = Astro.props;
+const caption = pageCaption(path, locale);
+const meta = caption?.meta ?? Astro.props.meta;
+const word = detailWord(path, locale, meta);
+const giant = composeTitle(title, pageHeadline(path, locale));
+const [first, second] = giant.lines;
+const source: ImageEntry = photo ?? images[fallbackPhoto(path)];
+const fill = await getImage({ src: source.src, width: Math.min(source.src.width, 1600), format: "webp", quality: 80 });
+// El titular gigante es el h1 si dice lo mismo que el título (con o sin artículo).
+const plain = (text: string) => text.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").trim();
+const isTitle = plain(giant.lines.join(" ")).includes(plain(keepRanges(title)));
+const Giant = isTitle ? "h1" : "p";
+// Lo que el título repite del titular queda solo para lectores de pantalla.
+const [repeated, rest] = caption ? [`${giant.lines.join(" ")}. `, caption.subtitle] : splitRepeated(title, giant.lines);
+---
+
+{word ? (
+	<header class:list={["r-hero is-detail", { "is-right": isMirrored(path) }]}>
+		<p class="r-vertical" style={`--long: ${Math.round(emWidth(word) * 100) / 100}`} aria-hidden="true">{word}</p>
+		<Breadcrumbs items={crumbs} locale={locale} class="r-crumbs" />
+		{photo ? <Picture
+			src={photo.src}
+			alt={photo.alt[locale]}
+			formats={["webp"]}
+			widths={[640, 1080, 1600, 2000]}
+			sizes="100vw"
+			loading="eager"
+			fetchpriority="high"
+			style={`object-position: ${photoFocus(path) ?? position ?? photo.focus ?? "center 30%"}`}
+			pictureAttributes={{ "data-vt": "hero", style: sharedTransition(path, "foto") }}
+		/> : (
+			/* Sin foto: el escudo delineado, como en la otra cabecera. */
+			<div class="r-emblem" aria-hidden="true"><img src={branding.contorno.src} alt="" width="636" height="640" /></div>
+		)}
+		<div class="r-box">
+			<h1 data-long={title.length > 55 ? "" : undefined}>{keepRanges(title)}</h1>
+			{lead && <p>{lead}</p>}
+			{meta && <p class="r-meta">{meta}</p>}
+		</div>
+	</header>
+) : (
+	<header class:list={["r-hero is-giant", { "has-title": !isTitle }]}>
+		<Breadcrumbs items={crumbs} locale={locale} class="r-crumbs" />
+		<Giant class:list={["r-giant", { "has-accent": /[ÁÉÍÓÚÑ]/i.test(first) && second }]} style={giant.style} aria-hidden={isTitle ? undefined : "true"}>
+			{second && <span class="r-line r-red" style={opticalInset(first)}>{first}</span>}{" "}<span class="r-line r-fill" style={`${opticalInset(second ?? first)}; background-image: url("${fill.src}"); background-position: ${photoFocus(path) ?? position ?? source.focus ?? "center 35%"}`}>{second ?? first}</span>
+		</Giant>
+		<div class="r-hero-text">
+			{!isTitle && <h1>{repeated && <span class="sr-only">{repeated}</span>}{keepRanges(rest)}</h1>}
+			{lead && <p class="r-lead">{lead}</p>}
+			{meta && <p class="r-meta">{meta}</p>}
+		</div>
+	</header>
+)}

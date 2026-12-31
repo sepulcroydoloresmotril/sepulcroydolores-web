@@ -1,0 +1,9 @@
+---
+import LegalDocument from "../../components/page/LegalDocument.astro";
+import { getLocale, getTranslations, type Locale } from "../../lib/i18n";
+
+const locale: Locale = Astro.props.locale ?? getLocale(Astro.url.pathname);
+const translations = getTranslations(locale);
+---
+
+<LegalDocument doc={translations.legal.cookies} path="/cookies" locale={locale} />

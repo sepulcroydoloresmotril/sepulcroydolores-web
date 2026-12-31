@@ -1,0 +1,15 @@
+---
+/** Año en hueco y día y mes en rojo del pie de foto del tema Rompedor (ver photoDate.ts). */
+import type { PhotoDate } from "./photoDate";
+
+interface Props {
+	date: PhotoDate;
+}
+
+const { date } = Astro.props;
+---
+
+<span class="fig-date">
+	<span class="fig-year">{date.years.map((year) => <span>{year}</span>)}</span>
+	{date.label && <span class="fig-day">{date.label}</span>}
+</span>

@@ -1,13 +1,13 @@
 const englishHomeTranslations = {
 	meta: {
 		title: "Cofradía del Santo Sepulcro y Nuestra Señora de los Dolores",
-		description: "Official website of the Cofradía del Santo Sepulcro y Nuestra Señora de los Dolores: history, heritage, activities and contact in Motril.",
-		keywords: "Cofradía Santo Sepulcro Nuestra Señora Dolores Motril, brotherhood, Holy Week, heritage, CIF G18252254",
+		description: "Official website of the Cofradía del Santo Sepulcro y Nuestra Señora de los Dolores de Motril: Sacramental Brotherhood of the Iglesia Mayor, sacred images, history, worship, heritage and contact.",
+		keywords: "Cofradía Santo Sepulcro Nuestra Señora Dolores Motril, sacramental brotherhood, Holy Week, Holy Burial, Recumbent Christ, Iglesia Mayor, heritage, CIF G18252254",
 	},
 	hero: {
 		imageAlt: "The Holy Sepulchre during its penitential procession through the streets of Motril",
 		eyebrow: "Official website of the Cofradía del Santo Sepulcro y Nuestra Señora de los Dolores · Motril",
-		description: "Living memory, heritage and shared faith around Motril's Holy Burial.",
+		description: "The Santo Sepulcro (Holy Sepulchre) and Our Lady of Sorrows, Sacramental Brotherhood of the Iglesia Mayor de la Encarnación and protagonists of Motril's Holy Burial every Good Friday.",
 		historyCta: "Discover our history",
 		membershipCta: "Membership 2026",
 		pillars: ["Sacramental brotherhood", "Heritage of Motril", "Good Friday"],
@@ -17,27 +17,37 @@ const englishHomeTranslations = {
 	history: {
 		eyebrow: "Historical memory",
 		title: "A history that belongs to Motril",
-		description: "Devotion to the Holy Burial has its roots in the religious traditions of the Church of the Incarnation and runs through centuries of history, transformation and rebuilding.",
+		description: "The present brotherhood was founded in 1931, but it carries on the devotion of the brotherhoods that came before it in the Iglesia Mayor de la Encarnación: the Blessed Sacrament, the Holy Burial, the Seven Sorrows and the Charity of the Holy Sepulchre.",
 		milestones: [
 			{
-				period: "Since the 17th century",
-				title: "The origins of the Holy Burial",
-				description: "The procession became established as a city celebration linked to the rite of the Descent from the Cross and the memory of the Passion.",
+				period: "Since 1534",
+				title: "A devotional heritage",
+				description: "The Slavery of the Blessed Sacrament and the Holy Burial of the two councils, documented in 1650, made the Iglesia Mayor the sacramental and processional heart of Motril.",
 			},
 			{
-				period: "1616 · 1816",
-				title: "Tradition and the city's support",
-				description: "Records document the organization of the processions and the city's support for the celebration of the Holy Burial.",
+				period: "1740",
+				title: "The Brotherhood of the Seven Sorrows",
+				description: "Founded in Cardinal Belluga's chapel of the Sorrows, the source of the Stabat Mater of Friday of Sorrows.",
 			},
 			{
-				period: "1938 · Post-war period",
-				title: "Loss, rebuilding and continuity",
-				description: "After the destruction of the Church of the Incarnation and much of its heritage, the brotherhood recovered its identity with new images and devotional objects.",
+				period: "1816",
+				title: "The Charity of the Holy Sepulchre",
+				description: "Its statutes, sent by Ferdinand VII to the Archdiocese of Granada in a royal provision, joined worship of Jesus Christ in his Holy Sepulchre with relief of the poor.",
 			},
 			{
-				period: "2023 · 75th anniversary",
-				title: "A brotherhood with a future",
-				description: "The anniversary celebrated an institution that continues to care for its heritage, educate its members and welcome new generations.",
+				period: "1931 · 1952",
+				title: "Foundation and rebuilding",
+				description: "Constituted in 1931 and canonically erected in 1935, it lost its heritage in the Civil War and the 1938 explosion. After reorganizing in 1947, it restored its worship with the Recumbent Christ (1948) and Illanes' Our Lady of Sorrows.",
+			},
+			{
+				period: "Since 2007",
+				title: "A sacramental brotherhood",
+				description: "Sacramental Brotherhood of the Iglesia Mayor, with King Juan Carlos as Honorary Hermano Mayor, it unites worship, formation and charity and welcomes new generations.",
+			},
+			{
+				period: "2024",
+				title: "María Santísima de la Caridad, our future",
+				description: "The Youth Group receives its own sacred image, the work of Israel Cornejo Sánchez, whose title recalls the Charity of the Holy Sepulchre of 1816.",
 			},
 		],
 	},
@@ -47,17 +57,17 @@ const englishHomeTranslations = {
 		description: "After the loss of its original heritage, the brotherhood began an artistic renewal that shaped the images that accompany its penitential procession today.",
 		works: [
 			{
-				period: "1947 · Granada school",
-				title: "The Recumbent Christ",
-				description: "A work by Domingo Sánchez Mesa, marked by serene expression and neo-Baroque tradition.",
+				period: "1948 · Domingo Sánchez Mesa",
+				title: "Our Lord Jesus Christ Recumbent",
+				description: "Carving by Domingo Sánchez Mesa, blessed on 21 March 1948. It is the Holy Sepulchre that processes every Good Friday.",
 			},
 			{
-				period: "1951 · Seville school",
+				period: "1951 · Antonio Illanes",
 				title: "Our Lady of Sorrows",
-				description: "An image by Antonio Illanes Rodríguez, an expression of Motril's restrained Dolorosa.",
+				description: "Image by Antonio Illanes, blessed on 1 April 1952. She accompanies Christ in the Holy Burial, the city's official procession.",
 			},
 		],
-		imageAlt: "Photograph of the Recumbent Christ of the Brotherhood",
+		imageAlt: "Photograph of the Santo Sepulcro of the Brotherhood",
 		imageCaption: "Living heritage · Holy Sepulchre",
 	},
 	identity: {
@@ -67,15 +77,15 @@ const englishHomeTranslations = {
 		cards: [
 			{
 				title: "Sacramental",
-				description: "Eucharistic worship, participation in Corpus Christi and Christian formation as part of brotherhood life.",
+				description: "Sacramental Brotherhood of the Iglesia Mayor since 2007, heir to the Slavery of the Blessed Sacrament of 1534: Eucharistic worship and Corpus Christi.",
 			},
 			{
 				title: "Heritage of Motril",
-				description: "A historic presence linked to the Church of the Incarnation, Holy Week and the collective memory of the city.",
+				description: "Heir to the devotions of the Iglesia Mayor and of Cardinal Belluga, with its Good Friday Holy Burial as the city's official procession.",
 			},
 			{
 				title: "Active community",
-				description: "Social work, formation, youth and participation in the religious and cultural life of Motril.",
+				description: "Charity, formation, the Youth Group and its Holy Hour, and participation in the religious and cultural life of Motril.",
 			},
 		],
 	},
@@ -85,7 +95,7 @@ const englishHomeTranslations = {
 		cards: [
 			{
 				title: "Worship and sacramental life",
-				description: "We take an active part in the religious life of our community, promoting worship, prayer and participation in liturgical celebrations. Every Good Friday we hold our Station of Penance and also take part in celebrations such as Corpus Christi.",
+				description: "We take an active part in the religious life of our community, promoting worship, prayer and participation in liturgical celebrations. Every Good Friday we hold our Station of Penance in the Holy Burial and, as a Sacramental Brotherhood, we also take part in Corpus Christi.",
 			},
 			{
 				title: "Evangelization activities",
@@ -101,7 +111,7 @@ const englishHomeTranslations = {
 			},
 			{
 				title: "Social action and service",
-				description: "We develop solidarity and community support initiatives, including charity sweet sales supporting the Nazarene Sisters, collaborations with social organizations such as the Jesús Abandonado Social Dining Hall in Motril, and financial contributions to help meet the needs of our church.",
+				description: "Through our charity committee we carry out solidarity and community support initiatives, in collaboration with other organizations in Motril, including charity sweet sales supporting the Nazarene Sisters and financial contributions to help meet the needs of our church.",
 			},
 			{
 				title: "Youth and volunteering",

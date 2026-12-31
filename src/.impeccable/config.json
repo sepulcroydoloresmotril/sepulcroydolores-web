@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "broken-image",
+        "value": "*",
+        "files": [
+          "src/components/page/PhotoViewer.astro"
+        ],
+        "createdAt": "2026-12-10T06:43:17.673Z",
+        "reason": "Claude: img del visor dentro de <dialog> cerrado; el script le asigna src al abrir (PhotoViewer.astro:119)"
+      }
+    ]
+  }
+}

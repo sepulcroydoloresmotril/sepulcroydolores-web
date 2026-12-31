@@ -1,0 +1,71 @@
+/* Misma capa que las utilidades de Tailwind: como en v3, decide la especificidad y luego el orden. */
+@layer utilities {
+.pageBody:not(._) :global(h2), .pageBody:not(._) :global(section[id]) { scroll-margin-top: 8rem; }
+/* Enlaces sueltos en el contenido (fuera de un bloque de texto): mismo estilo que los de ProseSection. */
+.pageBody:not(._) :global(a:not([class])) { color: #991b1e; text-decoration: underline; text-underline-offset: 3px; }
+:global(html.dark) .pageBody:not(._) :global(a:not([class])) { color: rgb(var(--brand-accent)); }
+.pageSurface[aria-busy="true"]:not(._) .pageBody:not(._) { opacity: 0.55; transition: opacity 0.2s ease; }
+.hero:not(._) { border-bottom: 1px solid rgb(var(--line)); }
+/* En oscuro el contenido va en gris elevado y la cabecera en negro; las tarjetas suben un escalón más. */
+:global(.dark) .pageSurface:not(._) { background: rgb(35 35 35); --surface: 45 45 45; --surface-2: 56 56 56; --line: 70 70 70; --brand-accent: 245 106 102; }
+.heroTitle:not(._) { font-size: clamp(2.6rem, 5.2vw, 5rem); line-height: 1; }
+.hero.withImage:not(._) .heroTitle:not(._) { font-size: clamp(2.5rem, 4.4vw, 4.6rem); }
+/* Cabecera con imagen: ocupa toda la pantalla; foto a sangre. */
+.hero.withImage:not(._) { display: flex; flex-direction: column; min-height: 100vh; min-height: 100dvh; }
+.hero.withImage:not(._) .heroText:not(._) { flex: none; }
+.heroFigure:not(._) { position: relative; flex: 1 1 auto; min-height: 45svh; margin: 0; overflow: hidden; background: #232323; }
+.heroFigure:not(._) :global(picture), .heroImage:not(._) { position: absolute; inset: 0; width: 100%; height: 100%; }
+.heroImage:not(._) { object-fit: cover; object-position: center 25%; }
+.heroFigure.emblem:not(._) { background: #e8e3d8; }
+.heroFigure.emblem:not(._)::before { display: none; }
+.heroPlaceholder:not(._) {
+	display: grid; place-items: center;
+	background: radial-gradient(120% 90% at 70% 40%, #2a2a2a 0%, #1d1d1d 60%, #191919 100%);
+}
+.heroWatermark:not(._) { position: relative; z-index: 2; width: min(62%, 22rem); height: auto; opacity: .09; }
+.heroFigure.emblem:not(._) .heroImage:not(._) { object-fit: contain; padding: 2.5rem; }
+/* Degradado hacia el texto para fundir la foto con el negro de la cabecera. */
+.heroFigure:not(._)::before {
+	content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+	background: linear-gradient(to bottom, #191919, transparent 22%);
+}
+.heroCaption:not(._) {
+	position: absolute; z-index: 2; inset: auto 0 0 0; padding: 3.5rem 1.5rem 1.1rem;
+	font-size: 0.75rem; line-height: 1.25rem; color: rgb(244 242 239 / 0.85);
+	background: linear-gradient(to top, rgb(0 0 0 / 0.75), transparent);
+}
+@media (prefers-reduced-motion: no-preference) {
+	.heroImage:not(._) { animation: hero-in 1.8s var(--ease-out-expo) both, hero-brightness 250ms ease-out both; }
+	.heroCopy:not(._) { animation: hero-rise 1.1s var(--ease-out-expo) .1s both; }
+	/*
+	 * Al llegar navegando (desde una tarjeta, el menú, las migas…) la transición presenta la foto y el título:
+	 * viajan desde la tarjeta o aparecen con su fundido. No repiten su entrada; la foto, además, no puede hacer
+	 * zoom (durante la transición se encaja en su hueco y al terminar saltaría). El resto de la cabecera entra
+	 * escalonado. El título no lleva animación propia: si la tuviera, al terminar la transición bajaría a la
+	 * opacidad de su animación y parpadearía.
+	 */
+	:global(html.vt-arrival) .heroImage:not(._),
+	:global(html.vt-arrival) .heroCopy:not(._) { animation: none; }
+	:global(html.vt-arrival) .heroText:not(._) > :first-child:not(.heroCopy),
+	:global(html.vt-arrival) .heroCopy:not(._) > :not(h1) {
+		animation: hero-follow 700ms var(--ease-out-expo) both;
+		animation-delay: 140ms;
+	}
+	:global(html.vt-arrival) .heroCopy:not(._) > :nth-child(2) { animation-delay: 200ms; }
+	:global(html.vt-arrival) .heroCopy:not(._) > :nth-child(3) { animation-delay: 260ms; }
+	:global(html.vt-arrival) .heroCopy:not(._) > :nth-child(4) { animation-delay: 320ms; }
+	:global(html.vt-arrival) .heroCaption:not(._) { animation: hero-follow 600ms var(--ease-out-expo) 380ms both; }
+}
+@keyframes hero-follow { from { opacity: 0; transform: translateY(0.75rem); } }
+@keyframes hero-in { from { transform: scale(1.08); } }
+@keyframes hero-brightness { from { filter: brightness(.55); } to { filter: brightness(1); } }
+@keyframes hero-rise { from { opacity: 0; transform: translateY(1rem); } }
+@media (min-width: 900px) {
+	/* El texto crece hacia abajo: la longitud de la entradilla no desplaza el título. */
+	.hero.withImage:not(._) { justify-content: flex-start; }
+	.hero.withImage:not(._) .heroText:not(._) { padding-top: clamp(10rem, 32svh, 20rem); padding-right: calc(48vw + 3rem); max-width: none; margin: 0; padding-left: max(3rem, calc((100vw - 71.25rem) / 2)); }
+	.heroFigure:not(._) { position: absolute; top: 57px; /* bajo el menú fijo, que desde 640px mide 57px: min-h-12 + py-1 + borde */ right: 0; bottom: 0; width: 48vw; min-height: 0; }
+	.heroFigure:not(._)::before { background: linear-gradient(to right, #191919, transparent 18%); }
+}
+
+}

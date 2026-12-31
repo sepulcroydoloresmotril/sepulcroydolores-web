@@ -21,11 +21,13 @@ pnpm-debug.log*
 .DS_Store
 .vercel
 
-
+# Material de referencia local (documentos, fotos y modelos)
 .data/
 work/
 .temp/
 DATA/
 DRIVE/
-MODELS3D/
 outputs/
+
+# Modelos 3D: solo en local, pesan demasiado para el repositorio
+MODELS3D/

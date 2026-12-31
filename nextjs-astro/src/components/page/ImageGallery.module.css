@@ -1,0 +1,35 @@
+/* Misma capa que las utilidades de Tailwind: como en v3, decide la especificidad y luego el orden. */
+@layer utilities {
+/* Mosaico: columnas CSS, cada foto con su proporción. */
+.album-grid:not(._) { columns: 1; column-gap: 1rem; }
+@media (min-width: 640px) { .album-grid:not(._) { columns: var(--photo-tablet-columns, 2); } }
+@media (min-width: 1024px) { .album-grid:not(._) { columns: var(--photo-columns, 3); column-gap: 1.25rem; } }
+.photo-grid:not(._) { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.75rem 1.25rem; align-items: start; }
+@media (min-width: 640px) { .photo-grid:not(._) { grid-template-columns: var(--photo-tablet-template); } }
+@media (min-width: 1024px) { .photo-grid:not(._) { grid-template-columns: var(--photo-desktop-template); } }
+.photo-grid:not(._) .album-item:not(._) { padding-bottom: 0; min-width: 0; }
+.photo-grid:not(._) :global(img) { max-height: none; height: auto; }
+/* Dos vistas horizontales junto a una vertical, manteniendo el orden de lectura. */
+.photo-paired:not(._) :global(img) { max-height: none; object-fit: cover; }
+@media (min-width: 640px) {
+	.photo-paired:not(._) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+	.photo-paired:not(._) .album-item:nth-child(1):not(._) { grid-column: 1; grid-row: 1; }
+	.photo-paired:not(._) .album-item:nth-child(2):not(._) { grid-column: 1; grid-row: 2; }
+	.photo-paired:not(._) .album-item:nth-child(3):not(._) { grid-column: 2; grid-row: 1 / span 2; }
+}
+
+/* inline-block + padding (no margin): el margen inferior de la última foto de una columna
+   pasaba al principio de la siguiente y dejaba un hueco arriba. */
+.album-item:not(._) { display: inline-block; width: 100%; vertical-align: top; break-inside: avoid; padding-bottom: 1.75rem; }
+@media (min-width: 1024px) { .album-item:not(._) { padding-bottom: 2rem; } }
+.album-thumb:not(._) { cursor: zoom-in; }
+/* Pie como el de las figuras de la web: rayita roja, texto y crédito en versalitas. */
+.album-caption:not(._) { margin-top: 0.75rem; display: flex; align-items: flex-start; gap: 0.6rem; }
+.album-rule:not(._) { flex: none; width: 1.5rem; height: 1px; margin-top: 0.65rem; background: rgb(var(--brand-accent)); }
+.album-text:not(._) { display: block; font-size: 0.8125rem; line-height: 1.35rem; }
+.album-credit:not(._) { display: block; font-size: 0.65rem; line-height: 1rem; text-transform: uppercase; letter-spacing: 0.16em; }
+.album-text:not(._) + .album-credit:not(._) { margin-top: 0.35rem; }
+.album-thumb:focus-visible:not(._) { outline: 2px solid rgb(var(--brand-accent)); outline-offset: 4px; }
+
+
+}

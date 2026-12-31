@@ -1,0 +1,24 @@
+---
+import { branding } from "../../data/siteImages";
+/**
+ * Hueco para una foto que falta (tarjetas, miniaturas): fondo gris con el escudo
+ * delineado como marca de agua, el mismo recurso que las cabeceras sin foto.
+ * El tamaño lo da `class` (alto o proporción); el escudo ocupa un 78 % del alto.
+ */
+interface Props {
+	class?: string;
+}
+
+const { class: className = "" } = Astro.props;
+---
+
+<div class:list={["image-placeholder grid place-items-center overflow-hidden bg-surface-2", className]} aria-hidden="true">
+	<img src={branding.contorno.src} alt="" width="640" height="640" loading="lazy" decoding="async" />
+</div>
+
+<style>
+	.image-placeholder { container-type: size; }
+	/* Escudo blanco: tenue en oscuro, invertido en claro. */
+	.image-placeholder img { height: 78cqh; width: auto; max-width: 78cqw; opacity: 0.16; filter: invert(1); }
+	:global(.dark) .image-placeholder img { opacity: 0.18; filter: none; }
+</style>

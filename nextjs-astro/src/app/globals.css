@@ -1,0 +1,498 @@
+@layer v3-leading, theme, base, components, utilities;
+@import "tailwindcss";
+
+/* Tailwind 3 `darkMode: 'class'`: el tema oscuro depende de `.dark` en <html> (o en un ancestro). */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+ * Port de tailwind.config.mjs (v3) a v4.
+ * Los colores que dependen de variables CSS por tema (--brand-gold, --surface...) usan `@theme inline`:
+ * así la utilidad evalúa `rgb(var(--x))` en el propio elemento y respeta los cambios de variable
+ * en subárboles (.surface-dark). Con @theme normal se resolverían en :root y se perdería.
+ * La opacidad (`text-brand-accent/70`) la resuelve v4 con color-mix sobre ese valor.
+ */
+@theme {
+	/* Ancho de las secciones: 1140px de contenido útil. `site` sin relleno; `site-x` con el relleno lateral de lg (2 × 3rem). v4 saca max-w-* de --container-*. */
+	--container-site: 71.25rem;
+	--container-site-x: 77.25rem;
+
+	/* Mismos fallbacks que defaultTheme.fontFamily.serif / .sans de Tailwind 3. */
+	--font-roman: "Roman SD", ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
+	--font-lato: Lato, ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+	--font-garamond: "EB Garamond Variable", "EB Garamond", ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
+
+	--color-brand-black: #191919;
+	--color-brand-red: #991b1e;
+	--color-brand-pearl: #f4f2ef;
+	--color-brand-white: #f4f2ef;
+
+	--ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+	--tracking-cofrade: 0.3em; /* Espaciado para subtítulos y branding */
+
+	/* v4 renombró las sombras: restauramos el valor de v3 para `shadow-sm` (en v4 sería el de `shadow-xs`). */
+	--shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+}
+
+@theme inline {
+	/* Dorado de marca (acento secundario y escaso); se aclara en oscuro. */
+	--color-brand-gold: rgb(var(--brand-gold));
+	/* Rojo para texto, enlaces e indicadores: #991B1E en claro, aclarado en oscuro para contraste AA. */
+	--color-brand-accent: rgb(var(--brand-accent));
+	/* En v3: backgroundColor.surface / surface-2, borderColor.line / line-strong, divideColor.line, textColor.muted. */
+	--color-surface: rgb(var(--surface));
+	--color-surface-2: rgb(var(--surface-2));
+	--color-line: rgb(var(--line));
+	--color-line-strong: rgb(var(--line-strong));
+	--color-muted: rgb(var(--muted));
+}
+
+/*
+ * `space-y-*` como en Tailwind 3: margen superior en cada hijo salvo el primero (`> * ~ *`, sin [hidden]).
+ * v4 pone margen inferior en todos menos el último, lo que cambia el resultado cuando un hijo trae su propio
+ * margen (p. ej. `m-0`) o hay hermanos invisibles. Se anula el margen inferior de v4 y se aplica el de v3.
+ */
+@utility space-y-* {
+	/* Invalida el cálculo de v4 (margin-block-* con --tw-space-y-reverse): sin clase propia, el margen queda en 0. */
+	& > * {
+		--tw-space-y-reverse: v3;
+	}
+	& > :not([hidden]) ~ :not([hidden]) {
+		margin-top: calc(var(--spacing) * --value(number));
+		margin-bottom: 0;
+	}
+}
+
+/* v3 `outline-none` = contorno transparente de 2px (visible en modo alto contraste); v4 lo cambió a `outline-style: none`. */
+@utility outline-none {
+	outline: 2px solid transparent;
+	outline-offset: 2px;
+}
+
+/*
+ * Capa de compatibilidad v3 -> v4 (guía oficial de actualización).
+ */
+@layer base {
+	/* Color de borde por defecto: gray-200 (v3) en lugar de currentColor (v4). */
+	*,
+	::after,
+	::before,
+	::backdrop,
+	::file-selector-button {
+		border-color: var(--color-gray-200, currentColor);
+	}
+	/* Botones: cursor pointer (v3) en lugar de default (v4). */
+	button:not(:disabled),
+	[role="button"]:not(:disabled) {
+		cursor: pointer;
+	}
+	/* Placeholder: gray-400 (v3) en lugar del color de texto al 50 % (v4). */
+	input::placeholder,
+	textarea::placeholder {
+		color: var(--color-gray-400);
+	}
+	/* <dialog>: el preflight de v4 ya no centra con margin auto. */
+	dialog {
+		margin: auto;
+	}
+	/* Ring por defecto de v3 (3px azul). */
+	:root {
+		--default-ring-width: 3px;
+		--default-ring-color: var(--color-blue-500);
+	}
+}
+
+/*
+ * ===== Port íntegro del <style is:global> de src/layouts/Layout.astro =====
+ * Las reglas de especificidad baja (valores por defecto de elementos) van en @layer base para que
+ * las utilidades las sobrescriban como en v3. En v4 todo CSS sin capa gana a las utilidades,
+ * por eso solo se dejan sin capa las que en v3 ya ganaban por especificidad (h1.font-garamond, #header-nav...).
+ */
+
+/*
+ * Paleta: el rojo de la cofradía manda; el dorado queda para el LXXV y algún filete.
+ * Superficies sólidas por tema (nada de transparencias que en oscuro se pierden).
+ */
+:root {
+	color-scheme: light;
+	--brand-gold: 114 91 40; /* #725B28 */
+	--brand-accent: 153 27 30; /* #991B1E */
+	--surface: 252 251 249; /* tarjetas, bloques */
+	--surface-2: 235 230 223; /* bloques destacados */
+	--line: 222 215 208; /* filetes */
+	--line-strong: 186 176 167;
+	--muted: 92 84 80; /* texto secundario: 6,4:1 sobre perla */
+	--scrollbar-thumb: rgba(25, 25, 25, 0.28);
+	--scrollbar-track: transparent;
+	--ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1); /* curva única de la web */
+}
+/* Oscuro y secciones siempre oscuras: rojo vivo (#F2545A): 5,2:1 sobre el fondo y 4,6:1 sobre surface. */
+:root.dark,
+.surface-dark {
+	--brand-gold: 191 162 94; /* #BFA25E */
+	--brand-accent: 242 84 90; /* #F2545A */
+	--surface: 35 35 35; /* #232323 */
+	--surface-2: 45 45 45; /* #2D2D2D */
+	--line: 62 62 62; /* #3E3E3E */
+	--line-strong: 96 96 96;
+	--muted: 176 176 176; /* #B0B0B0 */
+}
+:root.dark {
+	color-scheme: dark;
+	--scrollbar-thumb: rgba(244, 242, 239, 0.22);
+}
+@font-face {
+	font-family: "Roman SD";
+	src: url("/fonts/roman_sd.ttf") format("truetype");
+	font-weight: 400;
+	font-style: normal;
+}
+
+@layer base {
+	html {
+		font-family: "Lato", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Open Sans", "Helvetica Neue", sans-serif;
+	}
+}
+/* En la capa de utilidades: como en Tailwind 3, una regla más específica de un componente puede ganarles. */
+@layer utilities {
+h1.font-garamond,
+h2.font-garamond,
+h3.font-garamond {
+	text-transform: uppercase;
+	font-weight: 500;
+	line-height: 1.05;
+}
+h1.font-garamond {
+	font-weight: 700;
+	font-size: clamp(2.35rem, 5vw, 4.5rem);
+}
+h2.font-garamond {
+	font-size: clamp(1.9rem, 3.5vw, 3.25rem);
+}
+h3.font-garamond {
+	font-size: clamp(1.2rem, 2vw, 1.7rem);
+}
+}
+@layer base {
+	html {
+		scroll-padding-top: 8rem;
+	}
+}
+/* Menú móvil abierto: scroll bloqueado, con el hueco de la barra para que nada se desplace. */
+@layer utilities {
+html.menu-locked {
+	overflow: hidden;
+	padding-right: var(--scrollbar-gap, 0px);
+}
+html.menu-locked #header-nav {
+	width: calc(100% - var(--scrollbar-gap, 0px));
+}
+}
+@layer base {
+	h1,
+	h2,
+	h3 {
+		text-wrap: balance;
+	}
+	:focus-visible {
+		outline: 2px solid rgb(var(--brand-accent));
+		outline-offset: 3px;
+	}
+	::selection {
+		color: #fff;
+		background: #991b1e;
+	}
+	html {
+		accent-color: #991b1e;
+		caret-color: rgb(var(--brand-accent));
+	}
+	a {
+		text-underline-offset: 0.22em;
+		text-decoration-thickness: 1px;
+	}
+	:where(table, time, .tabular) {
+		font-variant-numeric: tabular-nums lining-nums;
+	}
+	body {
+		margin: 0;
+		padding: 0;
+		box-sizing: border-box;
+		width: 100%;
+		/* clip y no hidden: hidden convierte el body en contenedor de scroll cuando <html> bloquea
+		   el scroll (visor de fotos, menú móvil) y los sticky saltan de sitio. */
+		overflow-x: clip;
+	}
+}
+
+::-webkit-scrollbar {
+	width: 8px;
+	background: transparent;
+}
+::-webkit-scrollbar-track {
+	background: var(--scrollbar-track);
+}
+::-webkit-scrollbar-thumb {
+	background: var(--scrollbar-thumb);
+	border-radius: 5px;
+}
+::-webkit-scrollbar-thumb:hover {
+	background: color-mix(in srgb, var(--scrollbar-thumb) 70%, transparent);
+}
+
+/* Cambio de tema: todo cambia a la vez (sin transiciones de color a destiempo). */
+html.theme-switching *,
+html.theme-switching *::before,
+html.theme-switching *::after {
+	transition: none !important;
+}
+
+/*
+ * Transiciones entre páginas: fundido breve.
+ * La cabecera tiene nombre propio para quedarse fija; la foto y el título de una tarjeta
+ * viajan a la cabecera de la página a la que enlaza (ver lib/viewTransitions.ts).
+ * Las clases vt-leaving / vt-in / vt-arrival las gestiona components/transitions/NavigationEvents.tsx.
+ */
+::view-transition-old(root),
+::view-transition-new(root) {
+	animation-duration: 250ms;
+	animation-timing-function: var(--ease-out-expo);
+}
+/* React quita el nombre `root` al <html> durante la transición y la página nueva no se captura. */
+html { view-transition-name: root !important; }
+#header-nav {
+	view-transition-name: site-header;
+}
+/* Solo de tarjeta a cabecera (ver NavigationEvents). */
+html.vt-leaving [data-vt="hero"],
+html.vt-in [data-vt="card"] {
+	view-transition-name: none !important;
+}
+/* Al abrir el visor de fotos solo viaja la foto; lo demás no se pinta por encima del visor. */
+html.vt-viewer [data-vt],
+html.vt-viewer #header-nav {
+	view-transition-name: none !important;
+}
+/*
+ * El texto de la cabecera (migas, antetítulo, entradilla) es su propio grupo en la página nueva:
+ * Chrome congela la imagen de `root` durante la transición y sus animaciones de entrada no se verían.
+ * Como grupo propio se pinta en vivo, sin fundido propio: lo presentan sus animaciones (ContentPage.module.css).
+ * En la página que se deja no lleva nombre: se va con el fundido de la página.
+ */
+.hero-text { view-transition-name: hero-texto; }
+html.vt-leaving .hero-text,
+html.vt-viewer .hero-text { view-transition-name: none !important; }
+::view-transition-old(hero-texto),
+::view-transition-new(hero-texto) { animation: none; }
+/* El menú fijo queda siempre por encima de la foto y el título que viajan. */
+::view-transition-group(site-header) { z-index: 10; }
+::view-transition-group(site-header) {
+	animation-duration: 250ms;
+	animation-timing-function: var(--ease-out-expo);
+}
+::view-transition-group(*.vt-foto),
+::view-transition-group(*.vt-titulo) {
+	animation-duration: 450ms;
+	animation-timing-function: var(--ease-out-expo);
+}
+::view-transition-old(*.vt-foto),
+::view-transition-new(*.vt-foto),
+::view-transition-old(*.vt-titulo),
+::view-transition-new(*.vt-titulo) {
+	animation-duration: 450ms;
+	animation-timing-function: var(--ease-out-expo);
+}
+/* La foto cambia de proporción al viajar: se recorta, no se deforma. */
+::view-transition-old(*.vt-foto),
+::view-transition-new(*.vt-foto) {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+/* El texto no se estira: cada versión se funde a su tamaño, anclada arriba a la izquierda. */
+::view-transition-old(*.vt-titulo),
+::view-transition-new(*.vt-titulo) {
+	width: 100%;
+	height: 100%;
+	object-fit: none;
+	object-position: left top;
+}
+/* Reducir movimiento: se conserva el fundido, nada se desplaza. */
+@media (prefers-reduced-motion: reduce) {
+	::view-transition-group(*) {
+		animation: none;
+	}
+}
+
+/* Centinela de NavigationEvents: solo existe para que React arranque la transición del documento. */
+.vt-sentinel {
+	position: fixed;
+	top: 0;
+	left: 0;
+	width: 1px;
+	height: 1px;
+	pointer-events: none;
+}
+::view-transition-group(.vt-sentinel) {
+	display: none;
+}
+
+/*
+ * Precedencia de line-height como en Tailwind 3. En v3, `sm:text-lg` (variante, al final del CSS) fijaba su
+ * line-height por encima de un `leading-8` sin variante; en v4 `leading-*` gana siempre (--tw-leading).
+ * Normales: en la capa de utilidades, ganan por especificidad (0,3,0) y pierden ante cualquier `!leading-*`.
+ * Con `!`: en la capa v3-leading, declarada la primera, cuyos !important ganan a los de utilities.
+ * Si la misma variante trae su propio leading (`sm:leading-8`), se respeta.
+ */
+@layer utilities {
+	@media (width >= 40rem) {
+		[class~="sm:text-xs"]:not([class*="sm:leading-"]):not([class*="sm:!leading-"]) { line-height: var(--text-xs--line-height); }
+		[class~="sm:text-sm"]:not([class*="sm:leading-"]):not([class*="sm:!leading-"]) { line-height: var(--text-sm--line-height); }
+		[class~="sm:text-base"]:not([class*="sm:leading-"]):not([class*="sm:!leading-"]) { line-height: var(--text-base--line-height); }
+		[class~="sm:text-lg"]:not([class*="sm:leading-"]):not([class*="sm:!leading-"]) { line-height: var(--text-lg--line-height); }
+		[class~="sm:text-xl"]:not([class*="sm:leading-"]):not([class*="sm:!leading-"]) { line-height: var(--text-xl--line-height); }
+		[class~="sm:text-2xl"]:not([class*="sm:leading-"]):not([class*="sm:!leading-"]) { line-height: var(--text-2xl--line-height); }
+		[class~="sm:text-3xl"]:not([class*="sm:leading-"]):not([class*="sm:!leading-"]) { line-height: var(--text-3xl--line-height); }
+		[class~="sm:text-4xl"]:not([class*="sm:leading-"]):not([class*="sm:!leading-"]) { line-height: var(--text-4xl--line-height); }
+		[class~="sm:text-5xl"]:not([class*="sm:leading-"]):not([class*="sm:!leading-"]) { line-height: var(--text-5xl--line-height); }
+		[class~="sm:text-6xl"]:not([class*="sm:leading-"]):not([class*="sm:!leading-"]) { line-height: var(--text-6xl--line-height); }
+		[class~="sm:text-7xl"]:not([class*="sm:leading-"]):not([class*="sm:!leading-"]) { line-height: var(--text-7xl--line-height); }
+		[class~="sm:text-8xl"]:not([class*="sm:leading-"]):not([class*="sm:!leading-"]) { line-height: var(--text-8xl--line-height); }
+		[class~="sm:text-9xl"]:not([class*="sm:leading-"]):not([class*="sm:!leading-"]) { line-height: var(--text-9xl--line-height); }
+	}
+	@media (width >= 48rem) {
+		[class~="md:text-xs"]:not([class*="md:leading-"]):not([class*="md:!leading-"]) { line-height: var(--text-xs--line-height); }
+		[class~="md:text-sm"]:not([class*="md:leading-"]):not([class*="md:!leading-"]) { line-height: var(--text-sm--line-height); }
+		[class~="md:text-base"]:not([class*="md:leading-"]):not([class*="md:!leading-"]) { line-height: var(--text-base--line-height); }
+		[class~="md:text-lg"]:not([class*="md:leading-"]):not([class*="md:!leading-"]) { line-height: var(--text-lg--line-height); }
+		[class~="md:text-xl"]:not([class*="md:leading-"]):not([class*="md:!leading-"]) { line-height: var(--text-xl--line-height); }
+		[class~="md:text-2xl"]:not([class*="md:leading-"]):not([class*="md:!leading-"]) { line-height: var(--text-2xl--line-height); }
+		[class~="md:text-3xl"]:not([class*="md:leading-"]):not([class*="md:!leading-"]) { line-height: var(--text-3xl--line-height); }
+		[class~="md:text-4xl"]:not([class*="md:leading-"]):not([class*="md:!leading-"]) { line-height: var(--text-4xl--line-height); }
+		[class~="md:text-5xl"]:not([class*="md:leading-"]):not([class*="md:!leading-"]) { line-height: var(--text-5xl--line-height); }
+		[class~="md:text-6xl"]:not([class*="md:leading-"]):not([class*="md:!leading-"]) { line-height: var(--text-6xl--line-height); }
+		[class~="md:text-7xl"]:not([class*="md:leading-"]):not([class*="md:!leading-"]) { line-height: var(--text-7xl--line-height); }
+		[class~="md:text-8xl"]:not([class*="md:leading-"]):not([class*="md:!leading-"]) { line-height: var(--text-8xl--line-height); }
+		[class~="md:text-9xl"]:not([class*="md:leading-"]):not([class*="md:!leading-"]) { line-height: var(--text-9xl--line-height); }
+	}
+	@media (width >= 64rem) {
+		[class~="lg:text-xs"]:not([class*="lg:leading-"]):not([class*="lg:!leading-"]) { line-height: var(--text-xs--line-height); }
+		[class~="lg:text-sm"]:not([class*="lg:leading-"]):not([class*="lg:!leading-"]) { line-height: var(--text-sm--line-height); }
+		[class~="lg:text-base"]:not([class*="lg:leading-"]):not([class*="lg:!leading-"]) { line-height: var(--text-base--line-height); }
+		[class~="lg:text-lg"]:not([class*="lg:leading-"]):not([class*="lg:!leading-"]) { line-height: var(--text-lg--line-height); }
+		[class~="lg:text-xl"]:not([class*="lg:leading-"]):not([class*="lg:!leading-"]) { line-height: var(--text-xl--line-height); }
+		[class~="lg:text-2xl"]:not([class*="lg:leading-"]):not([class*="lg:!leading-"]) { line-height: var(--text-2xl--line-height); }
+		[class~="lg:text-3xl"]:not([class*="lg:leading-"]):not([class*="lg:!leading-"]) { line-height: var(--text-3xl--line-height); }
+		[class~="lg:text-4xl"]:not([class*="lg:leading-"]):not([class*="lg:!leading-"]) { line-height: var(--text-4xl--line-height); }
+		[class~="lg:text-5xl"]:not([class*="lg:leading-"]):not([class*="lg:!leading-"]) { line-height: var(--text-5xl--line-height); }
+		[class~="lg:text-6xl"]:not([class*="lg:leading-"]):not([class*="lg:!leading-"]) { line-height: var(--text-6xl--line-height); }
+		[class~="lg:text-7xl"]:not([class*="lg:leading-"]):not([class*="lg:!leading-"]) { line-height: var(--text-7xl--line-height); }
+		[class~="lg:text-8xl"]:not([class*="lg:leading-"]):not([class*="lg:!leading-"]) { line-height: var(--text-8xl--line-height); }
+		[class~="lg:text-9xl"]:not([class*="lg:leading-"]):not([class*="lg:!leading-"]) { line-height: var(--text-9xl--line-height); }
+	}
+	@media (width >= 80rem) {
+		[class~="xl:text-xs"]:not([class*="xl:leading-"]):not([class*="xl:!leading-"]) { line-height: var(--text-xs--line-height); }
+		[class~="xl:text-sm"]:not([class*="xl:leading-"]):not([class*="xl:!leading-"]) { line-height: var(--text-sm--line-height); }
+		[class~="xl:text-base"]:not([class*="xl:leading-"]):not([class*="xl:!leading-"]) { line-height: var(--text-base--line-height); }
+		[class~="xl:text-lg"]:not([class*="xl:leading-"]):not([class*="xl:!leading-"]) { line-height: var(--text-lg--line-height); }
+		[class~="xl:text-xl"]:not([class*="xl:leading-"]):not([class*="xl:!leading-"]) { line-height: var(--text-xl--line-height); }
+		[class~="xl:text-2xl"]:not([class*="xl:leading-"]):not([class*="xl:!leading-"]) { line-height: var(--text-2xl--line-height); }
+		[class~="xl:text-3xl"]:not([class*="xl:leading-"]):not([class*="xl:!leading-"]) { line-height: var(--text-3xl--line-height); }
+		[class~="xl:text-4xl"]:not([class*="xl:leading-"]):not([class*="xl:!leading-"]) { line-height: var(--text-4xl--line-height); }
+		[class~="xl:text-5xl"]:not([class*="xl:leading-"]):not([class*="xl:!leading-"]) { line-height: var(--text-5xl--line-height); }
+		[class~="xl:text-6xl"]:not([class*="xl:leading-"]):not([class*="xl:!leading-"]) { line-height: var(--text-6xl--line-height); }
+		[class~="xl:text-7xl"]:not([class*="xl:leading-"]):not([class*="xl:!leading-"]) { line-height: var(--text-7xl--line-height); }
+		[class~="xl:text-8xl"]:not([class*="xl:leading-"]):not([class*="xl:!leading-"]) { line-height: var(--text-8xl--line-height); }
+		[class~="xl:text-9xl"]:not([class*="xl:leading-"]):not([class*="xl:!leading-"]) { line-height: var(--text-9xl--line-height); }
+	}
+	@media (width >= 96rem) {
+		[class~="2xl:text-xs"]:not([class*="2xl:leading-"]):not([class*="2xl:!leading-"]) { line-height: var(--text-xs--line-height); }
+		[class~="2xl:text-sm"]:not([class*="2xl:leading-"]):not([class*="2xl:!leading-"]) { line-height: var(--text-sm--line-height); }
+		[class~="2xl:text-base"]:not([class*="2xl:leading-"]):not([class*="2xl:!leading-"]) { line-height: var(--text-base--line-height); }
+		[class~="2xl:text-lg"]:not([class*="2xl:leading-"]):not([class*="2xl:!leading-"]) { line-height: var(--text-lg--line-height); }
+		[class~="2xl:text-xl"]:not([class*="2xl:leading-"]):not([class*="2xl:!leading-"]) { line-height: var(--text-xl--line-height); }
+		[class~="2xl:text-2xl"]:not([class*="2xl:leading-"]):not([class*="2xl:!leading-"]) { line-height: var(--text-2xl--line-height); }
+		[class~="2xl:text-3xl"]:not([class*="2xl:leading-"]):not([class*="2xl:!leading-"]) { line-height: var(--text-3xl--line-height); }
+		[class~="2xl:text-4xl"]:not([class*="2xl:leading-"]):not([class*="2xl:!leading-"]) { line-height: var(--text-4xl--line-height); }
+		[class~="2xl:text-5xl"]:not([class*="2xl:leading-"]):not([class*="2xl:!leading-"]) { line-height: var(--text-5xl--line-height); }
+		[class~="2xl:text-6xl"]:not([class*="2xl:leading-"]):not([class*="2xl:!leading-"]) { line-height: var(--text-6xl--line-height); }
+		[class~="2xl:text-7xl"]:not([class*="2xl:leading-"]):not([class*="2xl:!leading-"]) { line-height: var(--text-7xl--line-height); }
+		[class~="2xl:text-8xl"]:not([class*="2xl:leading-"]):not([class*="2xl:!leading-"]) { line-height: var(--text-8xl--line-height); }
+		[class~="2xl:text-9xl"]:not([class*="2xl:leading-"]):not([class*="2xl:!leading-"]) { line-height: var(--text-9xl--line-height); }
+	}
+}
+@layer v3-leading {
+	@media (width >= 40rem) {
+		[class~="sm:!text-xs"]:not([class*="sm:leading-"]):not([class*="sm:!leading-"]) { line-height: var(--text-xs--line-height) !important; }
+		[class~="sm:!text-sm"]:not([class*="sm:leading-"]):not([class*="sm:!leading-"]) { line-height: var(--text-sm--line-height) !important; }
+		[class~="sm:!text-base"]:not([class*="sm:leading-"]):not([class*="sm:!leading-"]) { line-height: var(--text-base--line-height) !important; }
+		[class~="sm:!text-lg"]:not([class*="sm:leading-"]):not([class*="sm:!leading-"]) { line-height: var(--text-lg--line-height) !important; }
+		[class~="sm:!text-xl"]:not([class*="sm:leading-"]):not([class*="sm:!leading-"]) { line-height: var(--text-xl--line-height) !important; }
+		[class~="sm:!text-2xl"]:not([class*="sm:leading-"]):not([class*="sm:!leading-"]) { line-height: var(--text-2xl--line-height) !important; }
+		[class~="sm:!text-3xl"]:not([class*="sm:leading-"]):not([class*="sm:!leading-"]) { line-height: var(--text-3xl--line-height) !important; }
+		[class~="sm:!text-4xl"]:not([class*="sm:leading-"]):not([class*="sm:!leading-"]) { line-height: var(--text-4xl--line-height) !important; }
+		[class~="sm:!text-5xl"]:not([class*="sm:leading-"]):not([class*="sm:!leading-"]) { line-height: var(--text-5xl--line-height) !important; }
+		[class~="sm:!text-6xl"]:not([class*="sm:leading-"]):not([class*="sm:!leading-"]) { line-height: var(--text-6xl--line-height) !important; }
+		[class~="sm:!text-7xl"]:not([class*="sm:leading-"]):not([class*="sm:!leading-"]) { line-height: var(--text-7xl--line-height) !important; }
+		[class~="sm:!text-8xl"]:not([class*="sm:leading-"]):not([class*="sm:!leading-"]) { line-height: var(--text-8xl--line-height) !important; }
+		[class~="sm:!text-9xl"]:not([class*="sm:leading-"]):not([class*="sm:!leading-"]) { line-height: var(--text-9xl--line-height) !important; }
+	}
+	@media (width >= 48rem) {
+		[class~="md:!text-xs"]:not([class*="md:leading-"]):not([class*="md:!leading-"]) { line-height: var(--text-xs--line-height) !important; }
+		[class~="md:!text-sm"]:not([class*="md:leading-"]):not([class*="md:!leading-"]) { line-height: var(--text-sm--line-height) !important; }
+		[class~="md:!text-base"]:not([class*="md:leading-"]):not([class*="md:!leading-"]) { line-height: var(--text-base--line-height) !important; }
+		[class~="md:!text-lg"]:not([class*="md:leading-"]):not([class*="md:!leading-"]) { line-height: var(--text-lg--line-height) !important; }
+		[class~="md:!text-xl"]:not([class*="md:leading-"]):not([class*="md:!leading-"]) { line-height: var(--text-xl--line-height) !important; }
+		[class~="md:!text-2xl"]:not([class*="md:leading-"]):not([class*="md:!leading-"]) { line-height: var(--text-2xl--line-height) !important; }
+		[class~="md:!text-3xl"]:not([class*="md:leading-"]):not([class*="md:!leading-"]) { line-height: var(--text-3xl--line-height) !important; }
+		[class~="md:!text-4xl"]:not([class*="md:leading-"]):not([class*="md:!leading-"]) { line-height: var(--text-4xl--line-height) !important; }
+		[class~="md:!text-5xl"]:not([class*="md:leading-"]):not([class*="md:!leading-"]) { line-height: var(--text-5xl--line-height) !important; }
+		[class~="md:!text-6xl"]:not([class*="md:leading-"]):not([class*="md:!leading-"]) { line-height: var(--text-6xl--line-height) !important; }
+		[class~="md:!text-7xl"]:not([class*="md:leading-"]):not([class*="md:!leading-"]) { line-height: var(--text-7xl--line-height) !important; }
+		[class~="md:!text-8xl"]:not([class*="md:leading-"]):not([class*="md:!leading-"]) { line-height: var(--text-8xl--line-height) !important; }
+		[class~="md:!text-9xl"]:not([class*="md:leading-"]):not([class*="md:!leading-"]) { line-height: var(--text-9xl--line-height) !important; }
+	}
+	@media (width >= 64rem) {
+		[class~="lg:!text-xs"]:not([class*="lg:leading-"]):not([class*="lg:!leading-"]) { line-height: var(--text-xs--line-height) !important; }
+		[class~="lg:!text-sm"]:not([class*="lg:leading-"]):not([class*="lg:!leading-"]) { line-height: var(--text-sm--line-height) !important; }
+		[class~="lg:!text-base"]:not([class*="lg:leading-"]):not([class*="lg:!leading-"]) { line-height: var(--text-base--line-height) !important; }
+		[class~="lg:!text-lg"]:not([class*="lg:leading-"]):not([class*="lg:!leading-"]) { line-height: var(--text-lg--line-height) !important; }
+		[class~="lg:!text-xl"]:not([class*="lg:leading-"]):not([class*="lg:!leading-"]) { line-height: var(--text-xl--line-height) !important; }
+		[class~="lg:!text-2xl"]:not([class*="lg:leading-"]):not([class*="lg:!leading-"]) { line-height: var(--text-2xl--line-height) !important; }
+		[class~="lg:!text-3xl"]:not([class*="lg:leading-"]):not([class*="lg:!leading-"]) { line-height: var(--text-3xl--line-height) !important; }
+		[class~="lg:!text-4xl"]:not([class*="lg:leading-"]):not([class*="lg:!leading-"]) { line-height: var(--text-4xl--line-height) !important; }
+		[class~="lg:!text-5xl"]:not([class*="lg:leading-"]):not([class*="lg:!leading-"]) { line-height: var(--text-5xl--line-height) !important; }
+		[class~="lg:!text-6xl"]:not([class*="lg:leading-"]):not([class*="lg:!leading-"]) { line-height: var(--text-6xl--line-height) !important; }
+		[class~="lg:!text-7xl"]:not([class*="lg:leading-"]):not([class*="lg:!leading-"]) { line-height: var(--text-7xl--line-height) !important; }
+		[class~="lg:!text-8xl"]:not([class*="lg:leading-"]):not([class*="lg:!leading-"]) { line-height: var(--text-8xl--line-height) !important; }
+		[class~="lg:!text-9xl"]:not([class*="lg:leading-"]):not([class*="lg:!leading-"]) { line-height: var(--text-9xl--line-height) !important; }
+	}
+	@media (width >= 80rem) {
+		[class~="xl:!text-xs"]:not([class*="xl:leading-"]):not([class*="xl:!leading-"]) { line-height: var(--text-xs--line-height) !important; }
+		[class~="xl:!text-sm"]:not([class*="xl:leading-"]):not([class*="xl:!leading-"]) { line-height: var(--text-sm--line-height) !important; }
+		[class~="xl:!text-base"]:not([class*="xl:leading-"]):not([class*="xl:!leading-"]) { line-height: var(--text-base--line-height) !important; }
+		[class~="xl:!text-lg"]:not([class*="xl:leading-"]):not([class*="xl:!leading-"]) { line-height: var(--text-lg--line-height) !important; }
+		[class~="xl:!text-xl"]:not([class*="xl:leading-"]):not([class*="xl:!leading-"]) { line-height: var(--text-xl--line-height) !important; }
+		[class~="xl:!text-2xl"]:not([class*="xl:leading-"]):not([class*="xl:!leading-"]) { line-height: var(--text-2xl--line-height) !important; }
+		[class~="xl:!text-3xl"]:not([class*="xl:leading-"]):not([class*="xl:!leading-"]) { line-height: var(--text-3xl--line-height) !important; }
+		[class~="xl:!text-4xl"]:not([class*="xl:leading-"]):not([class*="xl:!leading-"]) { line-height: var(--text-4xl--line-height) !important; }
+		[class~="xl:!text-5xl"]:not([class*="xl:leading-"]):not([class*="xl:!leading-"]) { line-height: var(--text-5xl--line-height) !important; }
+		[class~="xl:!text-6xl"]:not([class*="xl:leading-"]):not([class*="xl:!leading-"]) { line-height: var(--text-6xl--line-height) !important; }
+		[class~="xl:!text-7xl"]:not([class*="xl:leading-"]):not([class*="xl:!leading-"]) { line-height: var(--text-7xl--line-height) !important; }
+		[class~="xl:!text-8xl"]:not([class*="xl:leading-"]):not([class*="xl:!leading-"]) { line-height: var(--text-8xl--line-height) !important; }
+		[class~="xl:!text-9xl"]:not([class*="xl:leading-"]):not([class*="xl:!leading-"]) { line-height: var(--text-9xl--line-height) !important; }
+	}
+	@media (width >= 96rem) {
+		[class~="2xl:!text-xs"]:not([class*="2xl:leading-"]):not([class*="2xl:!leading-"]) { line-height: var(--text-xs--line-height) !important; }
+		[class~="2xl:!text-sm"]:not([class*="2xl:leading-"]):not([class*="2xl:!leading-"]) { line-height: var(--text-sm--line-height) !important; }
+		[class~="2xl:!text-base"]:not([class*="2xl:leading-"]):not([class*="2xl:!leading-"]) { line-height: var(--text-base--line-height) !important; }
+		[class~="2xl:!text-lg"]:not([class*="2xl:leading-"]):not([class*="2xl:!leading-"]) { line-height: var(--text-lg--line-height) !important; }
+		[class~="2xl:!text-xl"]:not([class*="2xl:leading-"]):not([class*="2xl:!leading-"]) { line-height: var(--text-xl--line-height) !important; }
+		[class~="2xl:!text-2xl"]:not([class*="2xl:leading-"]):not([class*="2xl:!leading-"]) { line-height: var(--text-2xl--line-height) !important; }
+		[class~="2xl:!text-3xl"]:not([class*="2xl:leading-"]):not([class*="2xl:!leading-"]) { line-height: var(--text-3xl--line-height) !important; }
+		[class~="2xl:!text-4xl"]:not([class*="2xl:leading-"]):not([class*="2xl:!leading-"]) { line-height: var(--text-4xl--line-height) !important; }
+		[class~="2xl:!text-5xl"]:not([class*="2xl:leading-"]):not([class*="2xl:!leading-"]) { line-height: var(--text-5xl--line-height) !important; }
+		[class~="2xl:!text-6xl"]:not([class*="2xl:leading-"]):not([class*="2xl:!leading-"]) { line-height: var(--text-6xl--line-height) !important; }
+		[class~="2xl:!text-7xl"]:not([class*="2xl:leading-"]):not([class*="2xl:!leading-"]) { line-height: var(--text-7xl--line-height) !important; }
+		[class~="2xl:!text-8xl"]:not([class*="2xl:leading-"]):not([class*="2xl:!leading-"]) { line-height: var(--text-8xl--line-height) !important; }
+		[class~="2xl:!text-9xl"]:not([class*="2xl:leading-"]):not([class*="2xl:!leading-"]) { line-height: var(--text-9xl--line-height) !important; }
+	}
+}

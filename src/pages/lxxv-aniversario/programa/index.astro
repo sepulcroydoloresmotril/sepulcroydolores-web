@@ -1,0 +1,71 @@
+---
+import ContentPage from "../../../components/page/ContentPage.astro";
+import Timeline from "../../../components/page/Timeline.astro";
+import Callout from "../../../components/page/Callout.astro";
+import { getLocale, getTranslations, localizedPath, type Locale } from "../../../lib/i18n";
+
+const locale: Locale = Astro.props.locale ?? getLocale(Astro.url.pathname);
+const translations = getTranslations(locale);
+const t = translations.lxxv.programa;
+const note = translations.lxxv.common.programNote;
+/* En /theme-r/ cada eje lleva su cabecera: número perfilado, "Eje N" y nombre en dos líneas, y flecha a su página. */
+const rompedor = Astro.locals.theme === "rompedor";
+const splitAxis = (title: string) => {
+	const match = title.match(/^((\S+)\s+(\d+))\.\s*(.+)$/);
+	return match ? { kicker: match[1], word: match[2], number: match[3], name: match[4] } : { kicker: "", word: "", number: "", name: title };
+};
+---
+
+<ContentPage
+	title={t.title}
+	metaTitle={t.meta.title}
+	description={t.meta.description}
+	keywords={t.meta.keywords}
+	path="/lxxv-aniversario/programa"
+	locale={locale}
+	eyebrow={t.eyebrow}
+	lead={t.lead}
+	heroImage="altarBendicionDolorosa1952"
+	image="altarBendicionDolorosa1952"
+>
+	<Callout variant="note">{note}</Callout>
+	{
+		rompedor ? t.axes.map((axis) => {
+			const { kicker, word, number, name } = splitAxis(axis.title);
+			const linked = axis.href !== "/lxxv-aniversario/programa";
+			const Head = linked ? "a" : "div";
+			return (
+				<section id={axis.id} aria-labelledby={`${axis.id}-title`} class="r-program-axis">
+					<Head class="r-program-head" href={linked ? localizedPath(axis.href, locale) : undefined} aria-label={linked ? `${axis.title}. ${t.goTo}` : undefined}>
+						<span class="r-program-mark" aria-hidden="true">
+							{word && (
+								<span class="r-program-word">
+									{/* Medida: el ancho de un "1" a cuerpo del número, igual en todos los ejes. */}
+									<span class="r-program-ghost">1</span>
+									<span class="r-program-letters">{[...word].map((letter) => <span>{letter}</span>)}</span>
+								</span>
+							)}
+							<span class="r-program-number">{number}</span>
+						</span>
+						<h2 id={`${axis.id}-title`}>{kicker && <span class="sr-only">{kicker}. </span>}{name}</h2>
+						{linked && <svg class="r-program-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17M14 5l7 7-7 7" /></svg>}
+					</Head>
+					<p class="r-program-intro">{axis.intro}</p>
+					<Timeline items={axis.items} />
+				</section>
+			);
+		}) :
+		t.axes.map((axis) => (
+			<section id={axis.id} aria-labelledby={`${axis.id}-title`}>
+				<h2 id={`${axis.id}-title`} class="font-garamond font-semibold text-brand-black dark:text-brand-pearl !normal-case !text-3xl !leading-tight">{axis.title}</h2>
+				<p class="mt-3 mb-8 max-w-3xl font-lato leading-7 text-brand-black/80 dark:text-brand-pearl/80">{axis.intro}</p>
+				<Timeline items={axis.items} />
+				{axis.href !== "/lxxv-aniversario/programa" && (
+					<p class="mt-6 font-lato text-sm">
+						<a href={localizedPath(axis.href, locale)}>{t.goTo}</a>
+					</p>
+				)}
+			</section>
+		))
+	}
+</ContentPage>

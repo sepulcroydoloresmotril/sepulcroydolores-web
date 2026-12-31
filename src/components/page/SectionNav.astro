@@ -1,0 +1,92 @@
+---
+import type { NavLink } from "../../data/navigation";
+import { getTranslations, type Locale } from "../../lib/i18n";
+
+interface Props {
+	items: NavLink[];
+	locale: Locale;
+	class?: string;
+	/** Apartados mínimos para mostrar el menú (por defecto 2). */
+	minItems?: number;
+}
+
+const { items, locale, class: className = "", minItems = 2 } = Astro.props;
+const t = getTranslations(locale);
+
+// La página actual ya está identificada por el título y las migas de pan.
+// Los enlaces a apartados o filtros de esa página siguen siendo navegación útil.
+const normalizePath = (path: string) => path.replace(/\/+$/, "") || "/";
+const currentPath = normalizePath(Astro.url.pathname);
+const excludeCurrentPage = (links: NavLink[]): NavLink[] => links
+	.filter((item) => item.href.startsWith("#") || item.href.includes("?") || item.href.includes("#") || normalizePath(item.href) !== currentPath)
+	.map((item) => ({ ...item, children: item.children ? excludeCurrentPage(item.children) : undefined }));
+const shown = excludeCurrentPage(items);
+
+
+const base = "block rounded-full border px-4 py-2 font-lato text-sm leading-5 transition focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent lg:rounded-none lg:border-0 lg:border-l-2 lg:py-2 lg:pl-4 lg:-ml-px";
+const idle = "border-brand-black/20 text-brand-black/75 hover:border-brand-accent hover:text-brand-accent dark:border-brand-pearl/25 dark:text-brand-pearl/75 dark:hover:text-brand-accent lg:border-transparent lg:hover:border-brand-accent";
+const active = "border-brand-red bg-brand-red font-bold text-brand-pearl lg:bg-transparent lg:border-brand-red lg:text-brand-accent ";
+// Los grupos (con subapartados) se pliegan como acordeón: solo uno abierto a la vez.
+const firstGroup = shown.findIndex((item) => item.children?.length);
+---
+
+{
+	shown.length >= minItems && (
+		<nav aria-label={t.nav.sectionNav} class:list={["section-nav", className]}>
+			<p class="mb-3 hidden font-lato text-[0.65rem] font-bold uppercase tracking-[0.22em] text-brand-accent lg:block">{t.nav.sectionNav}</p>
+			<ul class="-mx-6 flex gap-2 overflow-x-auto px-6 pb-2 lg:mx-0 lg:flex-col lg:gap-0 lg:overflow-visible lg:border-l lg:border-line lg:px-0 lg:pb-0">
+				{shown.map((item, index) =>
+					item.children?.length ? (
+						<li class="shrink-0">
+							{/* Móvil: el grupo es una pastilla que lleva a su primer subapartado. */}
+							<a href={item.href} class:list={[base, idle, "lg:hidden"]}>{item.label}</a>
+							{/* Escritorio: acordeón con los subapartados. */}
+							<details name="section-nav-groups" open={index === firstGroup} class="section-group hidden lg:block">
+								<summary class:list={[base, idle, "flex cursor-pointer list-none items-center justify-between gap-3 font-bold"]}>
+									{item.label}
+									<svg class="section-chevron h-3 w-3 shrink-0 transition-transform duration-300" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+										<path d="M3 4.5 6 7.5 9 4.5" />
+									</svg>
+								</summary>
+								<ul class="list-none pb-2 pl-0">
+									{item.children.map((child) => (
+										<li>
+											<a
+												href={child.href}
+												aria-current={child.current ? "page" : undefined}
+												class:list={[base, child.current ? active : idle, "lg:py-1.5 lg:pl-8 lg:text-[0.8125rem]"]}
+											>
+												{child.label}
+											</a>
+										</li>
+									))}
+								</ul>
+							</details>
+						</li>
+					) : (
+						<li class="shrink-0">
+							<a href={item.href} aria-current={item.current ? "page" : undefined} class:list={[base, item.current ? active : idle]}>
+								{item.label}
+							</a>
+						</li>
+					),
+				)}
+			</ul>
+		</nav>
+	)
+}
+
+<style>
+	@media (min-width: 1024px) {
+		.section-nav { display: flex; flex-direction: column; max-height: calc(100vh - 11.5rem); max-height: calc(100dvh - 11.5rem); }
+		.section-nav > p { flex: none; }
+		.section-nav > ul {
+			min-height: 0; overflow-x: hidden; overflow-y: auto;
+			overscroll-behavior-y: contain; scrollbar-gutter: stable;
+			scrollbar-width: thin; scrollbar-color: rgb(var(--brand-accent) / .55) transparent;
+			scroll-padding-block: .5rem; padding-right: .5rem; padding-bottom: .25rem;
+		}
+	}
+	.section-group summary::-webkit-details-marker { display: none; }
+	.section-group[open] .section-chevron { transform: rotate(180deg); }
+</style>

@@ -1,20 +1,21 @@
 ---
+import { speakerPhotos } from "../data/siteImages";
 const id = 1
 
 const SPEAKERS = [
     {
         name: 'David',
-        src: '/img/speakers/david',
+        src: speakerPhotos.david.src,
         alt: 'David',
     },
     {
         name: 'Jose Gabriel',
-        src: '/img/speakers/jose_gabriel',
+        src: speakerPhotos.jose_gabriel.src,
         alt: 'Jose Gabriel',
     }, 
     {
         name: 'Domingo',
-        src: '/img/speakers/domingo',
+        src: speakerPhotos.domingo.src,
         alt: 'Domingo',
     }
 ]
@@ -27,7 +28,7 @@ const speaker = SPEAKERS[id]
     <div
         id={`${id}`}
         role='tooltip'
-        class='absolute z-10 invisible inline-block px-3 py-2 text-sm font-medium text-brand-black dark:text-brand-pearl transition-opacity duration-300 bg-brand-pearl dark:bg-brand-black/80 rounded-lg shadow-sm opacity-0 tooltip'
+        class='absolute z-10 invisible inline-block px-3 py-2 text-sm font-medium text-brand-black dark:text-brand-pearl transition-opacity duration-300 bg-brand-pearl dark:bg-surface-2 rounded-lg shadow-sm opacity-0 tooltip'
     >
         {speaker.name}
         <div class='tooltip-arrow' data-popper-arrow></div>

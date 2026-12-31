@@ -1,0 +1,42 @@
+---
+import ContentPage from "../../../../components/page/ContentPage.astro";
+import ProseSection from "../../../../components/page/ProseSection.astro";
+import Timeline from "../../../../components/page/Timeline.astro";
+import { getLocale, getTranslations, type Locale } from "../../../../lib/i18n";
+import { isLxxvVisible } from "../../../../lib/lxxv";
+
+const locale: Locale = Astro.props.locale ?? getLocale(Astro.url.pathname);
+const t = getTranslations(locale).historia;
+const page = t.cronologia;
+---
+
+<ContentPage heroImage="iglesiaMayorLinterna1930"
+	title={page.title}
+	metaTitle={page.meta.title}
+	description={page.meta.description}
+	keywords={page.meta.keywords}
+	path="/cofradia/historia/cronologia"
+	locale={locale}
+	eyebrow={page.eyebrow}
+	lead={page.lead}
+	image="iglesiaMayorExterior"
+>
+	<section id="antecedentes" class="space-y-6">
+		<ProseSection id="antecedentes-intro" title={page.heritage.title} paragraphs={[page.heritage.intro]} />
+		<Timeline items={page.heritage.items} />
+	</section>
+
+	<section id="cofradia-actual" class="space-y-6">
+		<ProseSection id="actual-intro" title={page.current.title} paragraphs={[page.current.intro]} />
+		<Timeline items={page.current.items} />
+	</section>
+
+	{
+		isLxxvVisible() && (
+			<section id="lxxv" class="space-y-6">
+				<ProseSection id="lxxv-intro" title={page.lxxv.title} paragraphs={[page.lxxv.intro]} />
+				<Timeline items={page.lxxv.items.map((item) => ({ ...item, lxxv: true }))} />
+			</section>
+		)
+	}
+</ContentPage>

@@ -1,0 +1,96 @@
+---
+/**
+ * Generador de publicaciones de Instagram (carrusel 4:5) con el estilo del theme Rompedor.
+ * Oculto: sin enlaces, sin indexar y con contraseña (INSTAGRAM_PASSWORD, ver src/lib/instagramAccess.ts).
+ */
+import { INSTAGRAM_PASSWORD } from "astro:env/server";
+import { ACCESS_COOKIE, ACCESS_MAX_AGE, ACCESS_PATH, HOME_PATH, accessToken, isAuthorized, samePassword } from "../../lib/instagramAccess";
+import { rompedorFonts, rompedorPreloads } from "../../themes/rompedor/fonts";
+import Studio from "../../themes/rompedor/instagram/Studio.astro";
+
+export const prerender = false;
+
+const password = INSTAGRAM_PASSWORD ?? "";
+let error = "";
+
+if (Astro.request.method === "POST") {
+	const form = await Astro.request.formData();
+	if (form.get("accion") === "salir") {
+		// Cerrar sesión vuelve a la pantalla de la contraseña.
+		Astro.cookies.delete(ACCESS_COOKIE, { path: ACCESS_PATH });
+		return Astro.redirect(ACCESS_PATH, 303);
+	}
+	if (password && samePassword(String(form.get("password") ?? ""), password)) {
+		Astro.cookies.set(ACCESS_COOKIE, accessToken(password), {
+			path: ACCESS_PATH,
+			httpOnly: true,
+			secure: Astro.url.protocol === "https:",
+			sameSite: "strict",
+			maxAge: ACCESS_MAX_AGE,
+		});
+		return Astro.redirect(ACCESS_PATH, 303);
+	}
+	// Una pausa en cada fallo frena a quien pruebe contraseñas a ciegas.
+	await new Promise((resolve) => setTimeout(resolve, 800));
+	error = password ? "Contraseña incorrecta." : "El acceso no está configurado.";
+	Astro.response.status = 401;
+}
+
+const allowed = Boolean(password) && isAuthorized(Astro.cookies.get(ACCESS_COOKIE)?.value, password);
+Astro.response.headers.set("Cache-Control", "private, no-store");
+---
+
+<!doctype html>
+<html lang="es">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="robots" content="noindex, nofollow" />
+		<title>Publicaciones de Instagram</title>
+		{rompedorPreloads.map((href) => <link rel="preload" href={href} as="font" type="font/woff2" crossorigin />)}
+		<style set:html={rompedorFonts}></style>
+	</head>
+	<body class="ig-page">
+		{allowed ? (
+			<Studio />
+		) : (
+			<div class="ig-gate" role="dialog" aria-modal="true" aria-labelledby="ig-gate-title">
+				<form class="ig-gate-box" method="post" action={ACCESS_PATH}>
+					<h1 id="ig-gate-title">Acceso</h1>
+					<p>Generador de publicaciones de Instagram.</p>
+					<label for="ig-password">Contraseña</label>
+					<input id="ig-password" name="password" type="password" autocomplete="current-password" required autofocus />
+					{error && <p class="ig-gate-error" role="alert">{error}</p>}
+					<button type="submit">Entrar</button>
+					<a class="ig-gate-back" href={HOME_PATH}>Volver a la web</a>
+				</form>
+			</div>
+		)}
+	</body>
+</html>
+
+<style is:global>
+	:root {
+		--ig-bg: rgb(242 239 234);
+		--ig-ink: rgb(14 14 14);
+		--ig-mute: rgb(74 70 67);
+		--ig-line: rgb(206 201 193);
+		--ig-red: rgb(153 27 30);
+		--display: "Big Shoulders Display", "Arial Narrow", sans-serif;
+		--text: "IBM Plex Sans", system-ui, sans-serif;
+	}
+	*, *::before, *::after { box-sizing: border-box; }
+	html, body { margin: 0; }
+	body.ig-page { min-height: 100vh; background: var(--ig-bg); color: var(--ig-ink); font-family: var(--text); font-size: 1rem; line-height: 1.5; }
+	:focus-visible { outline: 3px solid var(--ig-red); outline-offset: 2px; }
+
+	.ig-gate { position: fixed; inset: 0; display: grid; place-items: center; padding: 1.25rem; background: rgb(10 10 10 / .92); }
+	.ig-gate-box { width: min(100%, 24rem); padding: 2rem; background: var(--ig-bg); border-top: 6px solid var(--ig-red); }
+	.ig-gate-box h1 { margin: 0; font-family: var(--display); font-weight: 900; font-size: 4rem; line-height: .9; text-transform: uppercase; color: var(--ig-red); }
+	.ig-gate-box p { margin: .5rem 0 1.5rem; color: var(--ig-mute); }
+	.ig-gate-box label { display: block; font-weight: 500; margin-bottom: .35rem; }
+	.ig-gate-box input { width: 100%; padding: .7rem .8rem; border: 2px solid var(--ig-ink); border-radius: 0; background: #fff; font: inherit; }
+	.ig-gate-box .ig-gate-error { margin: .75rem 0 0; color: var(--ig-red); font-weight: 500; }
+	.ig-gate-back { display: block; margin-top: 1rem; text-align: center; font-weight: 500; color: var(--ig-ink); text-decoration: underline; text-underline-offset: .2em; }
+	.ig-gate-box button { margin-top: 1.25rem; width: 100%; padding: .8rem; border: 0; border-radius: 0; background: var(--ig-red); color: #fff; font-family: var(--display); font-weight: 900; font-size: 1.5rem; letter-spacing: .04em; text-transform: uppercase; cursor: pointer; }
+</style>

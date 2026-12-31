@@ -1,0 +1,8 @@
+/* Misma capa que las utilidades de Tailwind: como en v3, decide la especificidad y luego el orden. */
+@layer utilities {
+.image-placeholder:not(._) { container-type: size; }
+/* Escudo blanco: tenue en oscuro, invertido en claro. */
+.image-placeholder:not(._) img:not(._) { height: 78cqh; width: auto; max-width: 78cqw; opacity: 0.16; filter: invert(1); }
+:global(.dark) .image-placeholder:not(._) img:not(._) { opacity: 0.18; filter: none; }
+
+}

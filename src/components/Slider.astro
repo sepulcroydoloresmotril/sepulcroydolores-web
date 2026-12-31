@@ -1,16 +1,17 @@
 ---
+import { Image } from "astro:assets";
 import SLIDER from '../constants/slider.ts'
 ---
 
 <div class="slider relative flex w-screen h-screen overflow-scroll" >
     {
-        SLIDER.map((item, index) => {
+        SLIDER.map((item) => {
             return (
                 <picture>
-                    <source srcset={`/img/${item.name}.webp`} type="image/webp" />
-                    <img
+                    
+                    <Image
                         class="absolute inset-0 w-full h-full object-cover object-left-top opacity-35 -z-10"
-                        src={`/img/${item.name}.jpg`}
+                        src={item.src} format="webp" quality={82}
                         alt={item.alt}
                         data-class="absolute inset-0 w-full h-full object-cover object-left-top opacity-35 -z-10"
                     />

@@ -1,0 +1,32 @@
+---
+import ContentPage from "../../components/page/ContentPage.astro";
+import ProseSection from "../../components/page/ProseSection.astro";
+import CardGrid from "../../components/page/CardGrid.astro";
+import { getLocale, getTranslations, type Locale } from "../../lib/i18n";
+
+const locale: Locale = Astro.props.locale ?? getLocale(Astro.url.pathname);
+const t = getTranslations(locale).titulares;
+const page = t.index;
+
+const items = [
+	{ ...page.cards.sacramento, href: "/titulares/santisimo-sacramento", image: "custodiaDetalle" as const },
+	{ ...page.cards.yacente, href: "/titulares/cristo-yacente", image: "yacenteEstudio1" as const },
+	{ ...page.cards.dolores, href: "/titulares/virgen-de-los-dolores", image: "doloresEstudio1" as const },
+	{ ...page.cards.caridad, href: "/titulares/maria-santisima-de-la-caridad", image: "caridadRostro" as const },
+];
+---
+
+<ContentPage heroImage="triduo2026Altar"
+	title={page.title}
+	metaTitle={page.meta.title}
+	description={page.meta.description}
+	keywords={page.meta.keywords}
+	path="/titulares"
+	locale={locale}
+	eyebrow={page.eyebrow}
+	lead={page.lead}
+	image="yacenteUrna2009"
+>
+	<ProseSection title={page.intro.title} paragraphs={page.intro.paragraphs} />
+	<CardGrid items={items} locale={locale} columns={2} />
+</ContentPage>

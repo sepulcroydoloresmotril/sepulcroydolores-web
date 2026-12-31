@@ -1,0 +1,33 @@
+---
+import { getTranslations, type Locale } from "../../lib/i18n";
+
+interface Props {
+	locale: Locale;
+	/** Qué falta, p. ej. "horario de las misas". */
+	missing?: string;
+	/** Versión en línea (una etiqueta pequeña) en lugar de bloque. */
+	inline?: boolean;
+	class?: string;
+}
+
+const { locale, missing, inline = false, class: className = "" } = Astro.props;
+const t = getTranslations(locale);
+---
+
+{
+	inline ? (
+		<span class:list={["pending-marker inline-block font-lato text-xs italic text-brand-accent", className]}>
+			{t.common.pending}
+			{missing ? `: ${missing}` : ""}
+		</span>
+	) : (
+		<div role="note" class:list={["pending-block border-t border-line pt-3 font-lato", className]}>
+			<p class="text-xs font-bold uppercase tracking-[0.18em] text-brand-accent">{t.common.pending}</p>
+			{missing && (
+				<p class="mt-1 text-sm leading-6 text-brand-black/70 dark:text-brand-pearl/70">
+					{t.common.pendingMissing} {missing}
+				</p>
+			)}
+		</div>
+	)
+}

@@ -1,0 +1,46 @@
+---
+import ContentPage from "../../../../components/page/ContentPage.astro";
+import ProseSection from "../../../../components/page/ProseSection.astro";
+import Timeline from "../../../../components/page/Timeline.astro";
+import type { ImageKey } from "../../../../data/images";
+import { getLocale, getTranslations, localizeHref, type Locale } from "../../../../lib/i18n";
+
+const locale: Locale = Astro.props.locale ?? getLocale(Astro.url.pathname);
+const t = getTranslations(locale).cofradia.hermanosMayores;
+/* Retrato de cada hermano mayor, por su nombre (igual en los dos idiomas). */
+const portraits: Record<string, ImageKey> = {
+	"Manuel Pérez Reina": "perezReina",
+	"Francisco Rubiño Herrera": "rubinoHerrera",
+	"Joaquín Robles Estévez": "roblesEstevez",
+	"Fernando Valdivieso González": "valdiviesoGonzalez",
+	"Francisco Posadas Estévez": "posadasEstevez",
+	"Francisco Blasco Rojas": "blascoRojas",
+	"Juan Luis Valdivieso Amate": "valdiviesoAmate",
+	"Abraham Ortega Moreno": "ortegaMoreno",
+	"Fernando Jiménez Artillo": "jimenezArtilloFernando",
+	"María del Carmen Jiménez Artillo": "jimenezArtilloCarmen",
+	"José Joaquín Jerónimo Miranda": "jeronimoMiranda",
+	"David Correa Galeote": "correaGaleote",
+};
+const items = t.items.map((item) => ({ ...item, image: portraits[item.title] }));
+---
+
+<ContentPage heroImage="grupo1948"
+	title={t.title}
+	metaTitle={t.meta.title}
+	description={t.meta.description}
+	keywords={t.meta.keywords}
+	path="/cofradia/junta-de-gobierno/hermanos-mayores"
+	locale={locale}
+	eyebrow={t.eyebrow}
+	lead={t.lead}
+>
+	<ProseSection id="alcance" title={t.intro.title} paragraphs={t.intro.paragraphs}>
+		<p><a href={localizeHref("/cofradia/titulos-y-honores", locale)}>{t.intro.honoursLink}</a></p>
+	</ProseSection>
+
+	<section aria-labelledby="relacion" class="max-w-3xl">
+		<h2 id="relacion" class="mb-6 font-garamond font-semibold text-brand-black dark:text-brand-pearl !normal-case !text-3xl sm:!text-4xl !leading-tight">{t.listTitle}</h2>
+		<Timeline items={items} />
+	</section>
+</ContentPage>

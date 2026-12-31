@@ -1,0 +1,28 @@
+---
+import ContentPage from "../../../../components/page/ContentPage.astro";
+import ProseFigure from "../../../../components/page/ProseFigure.astro";
+import { getLocale, getTranslations, type Locale } from "../../../../lib/i18n";
+
+const locale: Locale = Astro.props.locale ?? getLocale(Astro.url.pathname);
+const t = getTranslations(locale).cofradia.sede;
+const page = t.retablos;
+---
+
+<ContentPage
+	title={page.title}
+	metaTitle={`${page.title} | ${t.title}`}
+	description={page.summary}
+	keywords={t.meta.keywords}
+	path="/cofradia/sede-canonica/altar-y-capilla"
+	locale={locale}
+	eyebrow={t.eyebrow}
+	lead={page.summary}
+	heroImage="bocetoCapilla"
+	image="bocetoCapilla"
+>
+	<ProseFigure id="retablos" title={t.retablos.title} paragraphs={t.retablos.paragraphs} {locale}
+		figures={[
+			{ image: "doloresRetablo", pair: "retabloUrnaAntiguo", before: t.retablos.paragraphs.length },
+			{ image: "bocetoCapilla", pair: "obraCapilla", before: t.retablos.paragraphs.length },
+		]} />
+</ContentPage>

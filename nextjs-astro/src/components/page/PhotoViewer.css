@@ -1,0 +1,7 @@
+/* Misma capa que las utilidades de Tailwind: como en v3, decide la especificidad y luego el orden. */
+@layer utilities {
+/* Reglas globales del visor (bloqueo de scroll); en Astro iban como :global() en PhotoViewer/AlbumGallery. */
+html.viewer-open { overflow: hidden; padding-right: var(--scrollbar-gap, 0px); }
+html.viewer-open #header-nav:not(._) { width: calc(100% - var(--scrollbar-gap, 0px)); }
+
+}

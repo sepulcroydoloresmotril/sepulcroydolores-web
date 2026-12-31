@@ -1,0 +1,64 @@
+/* Misma capa que las utilidades de Tailwind: como en v3, decide la especificidad y luego el orden. */
+@layer utilities {
+/* Visor */
+.album-viewer:not(._) {
+	width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0;
+	border: 0; background: #0e0e0e; color: #f4f2ef;
+}
+.album-viewer:not(._)::backdrop { background: rgb(0 0 0 / 0.7); }
+.album-viewer[open]:not(._) { display: block; }
+.viewer-frame:not(._) { position: relative; height: 100%; display: flex; align-items: center; justify-content: center; padding: 3.5rem 1rem 1rem; }
+@media (min-width: 768px) { .viewer-frame:not(._) { padding: 3.5rem 5.5rem 1.5rem; } }
+.viewer-figure:not(._) { margin: 0; display: flex; flex-direction: column; align-items: center; width: 100%; height: 100%; }
+.viewer-stage:not(._) { flex: 1 1 auto; min-height: 0; width: 100%; display: flex; align-items: center; justify-content: center; }
+.viewer-img:not(._) { max-width: 100%; max-height: 100%; object-fit: contain; user-select: none; }
+.viewer-caption:not(._) { flex: none; width: 100%; max-width: 62rem; margin-top: 1rem; display: flex; align-items: flex-start; gap: 0.75rem; }
+.viewer-rule:not(._) { flex: none; width: 2rem; height: 1px; margin-top: 0.75rem; background: #f56a66; }
+.viewer-text:not(._) { display: block; font-size: 0.875rem; line-height: 1.5rem; color: rgb(244 242 239 / 0.85); }
+.viewer-credit:not(._) { display: block; margin-top: 0.3rem; font-size: 0.7rem; line-height: 1.1rem; text-transform: uppercase; letter-spacing: 0.16em; color: rgb(244 242 239 / 0.55); }
+.viewer-count:not(._) { flex: none; margin-left: auto; padding-left: 1rem; font-size: 0.75rem; letter-spacing: 0.12em; color: rgb(244 242 239 / 0.6); }
+
+.viewer-btn:not(._) {
+	position: absolute; z-index: 2; display: inline-flex; align-items: center; justify-content: center;
+	width: 2.75rem; height: 2.75rem; border: 1px solid rgb(244 242 239 / 0.25); background: rgb(20 20 20 / 0.6);
+	color: #f4f2ef; cursor: pointer; transition: border-color 0.2s, color 0.2s;
+}
+.viewer-btn:hover:not(._) { border-color: #f56a66; color: #f56a66; }
+.viewer-btn:focus-visible:not(._) { outline: 2px solid #f56a66; outline-offset: 2px; }
+.viewer-btn:not(._) svg:not(._) { width: 1.25rem; height: 1.25rem; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.viewer-close:not(._) { top: 0.5rem; right: 0.5rem; }
+.viewer-nav:not(._) { top: 50%; transform: translateY(-50%); }
+.viewer-prev:not(._) { left: 0.5rem; }
+.viewer-next:not(._) { right: 0.5rem; }
+@media (min-width: 768px) {
+	.viewer-close:not(._) { top: 1rem; right: 1rem; }
+	.viewer-prev:not(._) { left: 1.25rem; }
+	.viewer-next:not(._) { right: 1.25rem; }
+}
+/* En móvil las flechas bajan junto al pie para no tapar la foto. */
+@media (max-width: 767px) {
+	.viewer-frame:not(._) { padding-bottom: 4.5rem; }
+	.viewer-nav:not(._) { top: auto; bottom: 0.75rem; transform: none; }
+	.viewer-prev:not(._) { left: 1rem; }
+	.viewer-next:not(._) { left: 4.25rem; right: auto; }
+}
+@media (prefers-reduced-motion: no-preference) {
+	.album-viewer[open]:not(._) { animation: viewer-in 0.25s ease-out; }
+	.viewer-img.is-entering:not(._) { animation: viewer-img-in 200ms var(--ease-out-expo); }
+	/* Al pasar de foto, la nueva entra por el lado del paso. */
+	.viewer-img.is-entering[data-dir="next"]:not(._) { animation: viewer-img-next 240ms var(--ease-out-expo); }
+	.viewer-img.is-entering[data-dir="prev"]:not(._) { animation: viewer-img-prev 240ms var(--ease-out-expo); }
+}
+/* Cierre: el visor y el fondo oscuro se funden a la vez, con curva suave (sin corte). */
+@media (prefers-reduced-motion: no-preference) {
+	.album-viewer.is-closing:not(._),
+	.album-viewer.is-closing:not(._)::backdrop { animation: viewer-out 350ms ease-in-out forwards; }
+}
+.album-viewer.is-closing:not(._) { pointer-events: none; }
+@keyframes viewer-in { from { opacity: 0; } }
+@keyframes viewer-out { to { opacity: 0; } }
+@keyframes viewer-img-in { from { opacity: 0.25; } }
+@keyframes viewer-img-next { from { opacity: 0.25; transform: translateX(3%); } }
+@keyframes viewer-img-prev { from { opacity: 0.25; transform: translateX(-3%); } }
+
+}

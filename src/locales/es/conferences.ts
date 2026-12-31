@@ -7,14 +7,15 @@ const spanishConferencesTranslations = {
 	hero: {
 		imageAlt: "Fotografía antigua de Nuestro Padre Jesús en su Santo Sepulcro",
 		title: "Ciclo de Conferencias",
+		eyebrow: "Formación cofrade",
 		subtitle: "LXXV Aniversario de la hechura de Nuestro Padre Jesús en su Santo Sepulcro",
 	},
 	background: {
 		title: "Motivación",
 		paragraphs: [
-			"El pasado mes de marzo, nuestra cofradía del Santo Sepulcro y Nuestra Señora de los Dolores celebraba con gozo el inicio del 75 aniversario de la realización de la talla del Cristo Yacente por Domingo Sánchez Mesa, lo que suponía la revitalización de la semana santa motrileña tras la contienda civil española y el inicio de nuevo de la celebración de las procesiones penitenciales.",
-			"Con tal motivo, al final de esta importante efeméride, nuestra cofradía organiza tres sesiones de formación cofrade sobre diferentes temáticas relacionadas con la religiosidad popular, el arte y la historia.",
-			"Es por ello, que le invitamos a estas interesantes charlas en donde se unen e interconectan las diferentes facetas y aspectos de la vida de la cofradía y del resto de hermandades de nuestra ciudad. De este modo, podremos profundizar en la importancia evangelizadora de nuestra corporación, en la contribución de las cofradías del Santo Entierro a la historia del arte y en el papel de nuestra hermandad en el contexto histórico-artístico de Motril.",
+			"En marzo de 2023, nuestra cofradía del Santo Sepulcro y Nuestra Señora de los Dolores celebró con gozo el inicio del 75 aniversario de la realización de la talla del Cristo Yacente por Domingo Sánchez Mesa, lo que supuso la revitalización de la semana santa motrileña tras la contienda civil española y el inicio de nuevo de la celebración de las procesiones penitenciales.",
+			"Con tal motivo, al final de esta importante efeméride, nuestra cofradía organizó tres sesiones de formación cofrade sobre diferentes temáticas relacionadas con la religiosidad popular, el arte y la historia.",
+			"En estas charlas se unieron e interconectaron las diferentes facetas y aspectos de la vida de la cofradía y del resto de hermandades de nuestra ciudad. De este modo, pudimos profundizar en la importancia evangelizadora de nuestra corporación, en la contribución de las cofradías del Santo Entierro a la historia del arte y en el papel de nuestra hermandad en el contexto histórico-artístico de Motril.",
 		],
 		imageAlt: "Nuestro Padre Jesús en su Santo Sepulcro",
 	},
@@ -62,8 +63,8 @@ const spanishConferencesTranslations = {
 				id: 1,
 				title: "Hermandades y Cofradías nos formamos en evangelización",
 				description: [
-					"Esta charla versará sobre la Carta Pastoral sobre piedad popular de los obispos del sur (junio de 2023), en donde se nos manifiesta la importancia de la religiosidad popular en la vida del cristiano.",
-					"Nuestro ponente nos exhortará sobre la importancia de crear en torno al culto a nuestras imágenes una escuela de compromiso cristiano que nos haga ser semilla de evangelización en nuestra sociedad de hoy en día.",
+					"Esta charla versó sobre la Carta Pastoral sobre piedad popular de los obispos del sur (junio de 2023), en donde se nos manifiesta la importancia de la religiosidad popular en la vida del cristiano.",
+					"Nuestro ponente nos exhortó sobre la importancia de crear en torno al culto a nuestras imágenes una escuela de compromiso cristiano que nos haga ser semilla de evangelización en nuestra sociedad de hoy en día.",
 				],
 				date: "19 de enero de 2024",
 				time: "19:30",
@@ -75,8 +76,8 @@ const spanishConferencesTranslations = {
 				id: 2,
 				title: "Hermandad de Caridad del Santo Sepulcro de Motril y sus estatutos de 1816",
 				description: [
-					"Esta interesante ponencia nos permitirá conocer los datos inéditos hasta la fecha de la fundación de nuestra corporación. Nos expondrá los resultados de una investigación en la que se ha podido documentar la existencia de una corporación del Santo Entierro a los inicios del siglo XIX (estatutos de 1816).",
-					"Igualmente, nos expondrá los acontecimientos más importantes de nuestra cofradía desde ese momento.",
+					"Esta interesante ponencia nos permitió conocer los datos inéditos hasta la fecha de la fundación de nuestra corporación. Nos expuso los resultados de una investigación en la que se ha podido documentar la existencia de una corporación del Santo Entierro a los inicios del siglo XIX (estatutos de 1816).",
+					"Igualmente, nos expuso los acontecimientos más importantes de nuestra cofradía desde ese momento.",
 				],
 				date: "2 de febrero de 2024",
 				time: "19:30",
@@ -90,8 +91,8 @@ const spanishConferencesTranslations = {
 				description: [
 					"Las cofradías del Santo Entierro son un ente vertebrador de la religiosidad española, pues es de las representaciones artísticas más comunes de la pasión de Nuestro Señor.",
 					"Esto es debido a que la celebración de la ceremonia del desclavamiento es el origen de los desfiles procesionales actuales de nuestra sociedad, recordándonos la primigenia celebración de la Pascua del Redentor.",
-					"Nos adentraremos en la importancia artística de la representación del cuerpo de Cristo yacente sobre la fría losa del Sepulcro como culmen de la imaginería religiosa española, desde el impactante grupo escultórico de Jacobo Florentino, pasando por las majestuosas tallas de Gregorio Fernández, hasta los contemporáneos de Sánchez-Mesa o Prados López.",
-					"Igualmente, el ponente nos expondrá los símbolos y signos vinculados a esta iconografía.",
+					"Nos adentramos en la importancia artística de la representación del cuerpo de Cristo yacente sobre la fría losa del Sepulcro como culmen de la imaginería religiosa española, desde el impactante grupo escultórico de Jacobo Florentino, pasando por las majestuosas tallas de Gregorio Fernández, hasta los contemporáneos de Sánchez-Mesa o Prados López.",
+					"Igualmente, el ponente nos expuso los símbolos y signos vinculados a esta iconografía.",
 				],
 				date: "9 de febrero de 2024",
 				time: "19:30",

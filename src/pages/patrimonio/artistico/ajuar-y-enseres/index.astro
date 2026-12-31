@@ -1,0 +1,37 @@
+---
+import ContentPage from "../../../../components/page/ContentPage.astro";
+import ProseSection from "../../../../components/page/ProseSection.astro";
+import { getLocale, getTranslations, type Locale } from "../../../../lib/i18n";
+
+const locale: Locale = Astro.props.locale ?? getLocale(Astro.url.pathname);
+const translations = getTranslations(locale);
+const t = translations.patrimonio;
+const page = t.ajuar;
+---
+
+<ContentPage heroImage="palioPuerta"
+	title={page.title}
+	metaTitle={page.meta.title}
+	description={page.meta.description}
+	keywords={page.meta.keywords}
+	path="/patrimonio/artistico/ajuar-y-enseres"
+	locale={locale}
+	eyebrow={page.eyebrow}
+	lead={page.lead}
+	image="doloresSalida"
+>
+	<ProseSection title={page.overviewTitle} paragraphs={page.overviewParagraphs} />
+	<ProseSection title={page.survivorsTitle} paragraphs={[page.survivorsIntro]}>
+		<ul class="list-disc space-y-2 pl-6">
+			{page.survivors.map((item) => <li>{item}</li>)}
+		</ul>
+	</ProseSection>
+	<section aria-labelledby="inventario" class="space-y-8">
+		<ProseSection id="inventario" title={page.sectionsTitle} />
+		{
+			page.sections.map((s) => (
+				<ProseSection title={s.title} paragraphs={s.paragraphs} level={3} />
+			))
+		}
+	</section>
+</ContentPage>

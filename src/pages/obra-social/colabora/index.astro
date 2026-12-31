@@ -1,0 +1,34 @@
+---
+import ContentPage from "../../../components/page/ContentPage.astro";
+import ProseSection from "../../../components/page/ProseSection.astro";
+import FactList from "../../../components/page/FactList.astro";
+import { getLocale, getTranslations, localizedPath, type Locale } from "../../../lib/i18n";
+import { isLxxvVisible } from "../../../lib/lxxv";
+
+const locale: Locale = Astro.props.locale ?? getLocale(Astro.url.pathname);
+const translations = getTranslations(locale);
+const t = translations.obraSocial.colabora;
+const empresasParagraphs = isLxxvVisible() ? [t.empresas.text, t.empresas.lxxv] : [t.empresas.text];
+---
+
+<ContentPage
+	title={translations.nav.labels.colabora}
+	metaTitle={t.meta.title}
+	description={t.meta.description}
+	keywords={t.meta.keywords}
+	path="/obra-social/colabora"
+	locale={locale}
+	eyebrow={t.eyebrow}
+	lead={t.lead}
+>
+	<ProseSection title={t.donativos.title} paragraphs={[t.donativos.text]}>
+		<FactList
+			locale={locale}
+			items={[{ term: t.donativos.bizum }, { term: t.donativos.account }, { term: t.donativos.cash }]}
+		/>
+	</ProseSection>
+	<ProseSection title={t.empresas.title} paragraphs={empresasParagraphs} />
+	<ProseSection title={t.contacto.title} paragraphs={[t.contacto.text]}>
+		<p><a href={localizedPath("/contacto", locale)}>{translations.obraSocial.common.contactLink}</a></p>
+	</ProseSection>
+</ContentPage>

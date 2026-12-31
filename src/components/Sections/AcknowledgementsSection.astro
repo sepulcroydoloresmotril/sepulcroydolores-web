@@ -1,4 +1,5 @@
 ---
+import { institutionLogos } from "../../data/siteImages";
 import SectionTitle from "../SectionTitle.astro";
 import { getTranslations, type Locale } from "../../lib/i18n";
 
@@ -9,10 +10,10 @@ const PUBLIC_MOTRIL_CULTURA_URL = "http://www.motril.es/index.php?id=152";
 const PUBLIC_MOTRIL_AYTO_URL  = "http://www.motril.es";
 ---
 
-<section id="acknowledgements" class="max-w-7xl mx-auto my-24">
+<section id="acknowledgements">
     <SectionTitle>{translations.conferences.acknowledgements.title}</SectionTitle>
-    <div 
-        class="grid grid-cols-1 my-16 sm:grid-cols-2 gap-24 sm:gap-0"
+    <div
+        class="grid grid-cols-1 mt-7 sm:grid-cols-2 gap-24 sm:gap-0"
 
         data-class="flex flex-row justify-evenly gap-6 py-12"
     >
@@ -23,11 +24,11 @@ const PUBLIC_MOTRIL_AYTO_URL  = "http://www.motril.es";
         >
             <picture>
                 <source
-                    srcset="/img/logos/area_cultura_motril.webp"
+                    srcset={institutionLogos.cultura.src}
                     type="image/webp"
                 />
                 <img
-                    src="/img/logos/area_cultura_motril.png"
+                    src={institutionLogos.cultura.src}
                     alt={translations.conferences.acknowledgements.cultureAlt}
                     class="h-20 mx-auto w-auto"
                 />
@@ -42,9 +43,9 @@ const PUBLIC_MOTRIL_AYTO_URL  = "http://www.motril.es";
             target="_blank"
         >
             <picture>
-                <source srcset="/img/logos/ayto_motril.webp" type="image/webp" />
+                <source srcset={institutionLogos.ayuntamiento.src} type="image/webp" />
                 <img
-                    src="/img/logos/ayto_motril.png"
+                    src={institutionLogos.ayuntamiento.src}
                     alt={translations.conferences.acknowledgements.councilAlt}
                     class="h-20 mx-auto w-auto"
                 />

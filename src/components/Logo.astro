@@ -1,15 +1,16 @@
 ---
+import { branding } from "../data/siteImages";
 const { class: astro_class = '', isDark = false } = Astro.props
-const imgName = isDark ? '/img/escudo_dark' : '/img/escudo_light'
+const logo = isDark ? branding.dark : branding.light
 ---
 
 <picture>
-    <source srcset={imgName + '.webp'} type="image/webp" />
+    <source srcset={logo.src} type="image/webp" />
     <img
         {...Astro.props}
         class={`max-w-full aspect-square ${astro_class}`}
-        srcset={imgName + '.webp'}
-        src={imgName + '.png'}
+        srcset={logo.src}
+        src={logo.src}
         alt="Escudo de la Cofradía del Santo Sepulcro y Nuestra Señora de los Dolores"
     />
 </picture>

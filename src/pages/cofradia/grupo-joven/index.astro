@@ -1,0 +1,43 @@
+---
+import ContentPage from "../../../components/page/ContentPage.astro";
+import ProseSection from "../../../components/page/ProseSection.astro";
+import { getLocale, getTranslations, localizeHref, type Locale } from "../../../lib/i18n";
+import { isLxxvVisible } from "../../../lib/lxxv";
+
+const locale: Locale = Astro.props.locale ?? getLocale(Astro.url.pathname);
+const t = getTranslations(locale).cofradia.grupoJoven;
+const lxxv = isLxxvVisible();
+---
+
+<ContentPage heroImage="horaSantaVelas"
+	title={t.title}
+	metaTitle={t.meta.title}
+	description={t.meta.description}
+	keywords={t.meta.keywords}
+	path="/cofradia/grupo-joven"
+	locale={locale}
+	eyebrow={t.eyebrow}
+	lead={t.lead}
+>
+	<ProseSection id="quienes-son" title={t.who.title} paragraphs={t.who.paragraphs} />
+
+	<ProseSection id="maria-santisima-de-la-caridad" title={t.caridad.title} paragraphs={[t.caridad.text]}>
+		<p><a href={localizeHref("/titulares/maria-santisima-de-la-caridad", locale)}>{t.caridad.link}</a></p>
+	</ProseSection>
+
+	<ProseSection id="hora-santa-joven" title={t.horaSanta.title} paragraphs={[t.horaSanta.text]}>
+		<p><a href={localizeHref("/cultos/tercer-domingo#hora-santa-joven", locale)}>{t.horaSanta.link}</a></p>
+	</ProseSection>
+
+	<ProseSection id="viernes-santo" title={t.viernes.title} paragraphs={t.viernes.paragraphs} />
+
+	{lxxv && <ProseSection id="navidad" title={t.navidad.title} paragraphs={t.navidad.paragraphs} />}
+
+	<ProseSection id="unirse" title={t.join.title} paragraphs={t.join.paragraphs}>
+		<p>
+			<a href={localizeHref("/contacto", locale)}>{t.join.contactLink}</a>
+			·
+			<a href={localizeHref("/cofradia/hazte-hermano", locale)}>{t.join.memberLink}</a>
+		</p>
+	</ProseSection>
+</ContentPage>

@@ -1,0 +1,47 @@
+---
+import ContentPage from "../../../components/page/ContentPage.astro";
+import ProseSection from "../../../components/page/ProseSection.astro";
+import { publicaciones } from "../../../data/publicaciones";
+import { getLocale, getTranslations, type Locale } from "../../../lib/i18n";
+
+const locale: Locale = Astro.props.locale ?? getLocale(Astro.url.pathname);
+const translations = getTranslations(locale);
+const t = translations.actualidad;
+const p = t.publicaciones;
+const intl = locale === "en" ? "en-GB" : "es-ES";
+const formatDate = (value: string) => (/^\d{4}$/.test(value) ? value : new Date(value).toLocaleDateString(intl, { dateStyle: "long", timeZone: "UTC" }));
+---
+
+<ContentPage heroImage="revistaAlmeria1912"
+	title={translations.nav.labels.publicaciones}
+	metaTitle={p.meta.title}
+	description={p.meta.description}
+	keywords={p.meta.keywords}
+	path="/actualidad/publicaciones"
+	locale={locale}
+	eyebrow={p.eyebrow}
+	lead={p.lead}
+>
+	<ProseSection id="revista" title={p.revistaTitle} paragraphs={[p.revistaText]} />
+
+	<ProseSection id="publicaciones" title={p.listTitle}>
+		<ul class="list-none space-y-4 p-0">
+			{
+				publicaciones.map((item) => (
+					<li class="rounded-md border border-line bg-surface p-5">
+						<p class="font-lato text-[0.65rem] font-bold uppercase tracking-[0.2em] text-brand-accent">
+							{p.kinds[item.kind]} · {formatDate(item.date)}
+						</p>
+						<h3 class="mt-1 font-garamond !text-2xl !normal-case !leading-tight font-semibold text-brand-black dark:text-brand-pearl">{item.title[locale]}</h3>
+						{item.description && <p class="mt-2 text-base leading-7">{item.description[locale]}</p>}
+						{item.href && (
+							<p class="mt-3"><a href={item.href} target="_blank" rel="noopener">{p.download} →</a></p>
+						)}
+					</li>
+				))
+			}
+		</ul>
+	</ProseSection>
+
+
+</ContentPage>

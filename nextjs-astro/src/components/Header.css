@@ -1,0 +1,149 @@
+/* Misma capa que las utilidades de Tailwind: como en v3, decide la especificidad y luego el orden. */
+@layer utilities {
+/* Estilos de Header (en Astro eran un <style> con ámbito; aquí globales porque los ids/clases los usa el JS y los selectores :global). */
+.brand-mark:not(._), .header-title:not(._) { height: 26px; }
+.brand-mark:not(._) { width: 26px; }
+.header-title:not(._) { font-size: 16px; line-height: 13px; justify-content: space-between; }
+.header-title:not(._) > span:not(._) { text-box: trim-both cap alphabetic; }
+/* Raya roja de la marca: algo más alta que las dos líneas de texto. */
+.header-title:not(._)::before { content: ""; position: absolute; left: 0; top: -4px; bottom: -4px; width: 2px; background: #991b1e; }
+/* DOLORES se espacia para ocupar el mismo ancho que SEPULCRO (el margen anula el espacio tras la última letra). */
+.header-title:not(._) > span:last-child:not(._) { letter-spacing: 0.11em; margin-right: -0.11em; }
+#header-nav:not(._) { border-bottom: 1px solid rgb(244 242 239 / .12); --brand-accent: 242 84 90; }
+.dropdown-inner:not(._) { --brand-gold: 191 162 94; --brand-accent: 242 84 90; }
+
+/* La superficie se funde con el scroll; el blur permanece en una capa propia
+   para evitar el salto de backdrop-filter: none a blur(). */
+#header-nav:not(._) { isolation: isolate; }
+#header-nav:not(._)::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	z-index: -1;
+	pointer-events: none;
+	opacity: var(--header-surface-opacity, 0);
+	box-shadow: 0 10px 30px -18px rgba(0, 0, 0, 0.6);
+	background: rgba(20, 20, 20, 0.88);
+	backdrop-filter: saturate(140%) blur(16px);
+	-webkit-backdrop-filter: saturate(140%) blur(16px);
+}
+
+#header-nav.menu-open:not(._)::before { opacity: 1; }
+
+/* Sin scroll, la cabecera va sobre la imagen oscura del hero. */
+#header-nav:not(.is-scrolled):not(._) {
+	--brand-gold: 191 162 94;
+}
+
+/* Sección activa: texto pleno y un filete rojo bajo la etiqueta. */
+.nav-link:not(._) { position: relative; }
+.nav-link:not(._)::after {
+	content: ""; position: absolute; left: 50%; bottom: 2px; height: 2px; width: 0;
+	background: #c8282c; transform: translateX(-50%);
+	transition: width .35s var(--ease-out-expo);
+}
+.nav-link[data-active]:not(._)::after, .nav-link:hover:not(._)::after { width: 1.1rem; }
+.nav-link[data-active]:not(._) { color: #f4f2ef; }
+
+/* LXXV: sin cápsula; texto dorado con un rombo delante. */
+.nav-lxxv:not(._) .nav-link:not(._) { display: inline-flex; align-items: center; gap: .45rem; }
+.nav-lxxv:not(._) .nav-link:not(._)::before {
+	content: ""; width: 5px; height: 5px; flex: none;
+	background: currentColor; transform: rotate(45deg);
+}
+.nav-lxxv:not(._) .nav-link:not(._)::after { background: rgb(var(--brand-gold)); }
+
+.nav-lxxv:not(._) .nav-link:not(._) {
+	color: rgb(var(--brand-gold));
+}
+
+.dropdown:not(._) {
+	display: none;
+}
+
+.nav-item.is-open:not(._) > .dropdown:not(._) {
+	display: block;
+}
+
+.nav-item.is-open:not(._) .nav-toggle:not(._) svg:not(._) {
+	transform: rotate(180deg);
+}
+
+html:not(.dark) #header-nav.is-scrolled:not(._) { --brand-accent: 153 27 30; border-bottom-color: rgb(25 25 25 / .1); }
+html:not(.dark) #header-nav.is-scrolled.menu-open:not(._) { --brand-accent: 242 84 90; }
+html:not(.dark) #header-nav:not(._)::before {
+	box-shadow:
+		0 4px 18px -8px rgba(0, 0, 0, 0.12),
+		0 0 0 1px rgba(25, 25, 25, 0.1);
+	background: rgba(244, 242, 239, 0.97);
+}
+
+html:not(.dark) #header-nav.is-scrolled:not(._) .logo-dark:not(._) {
+	display: none;
+}
+
+html:not(.dark) #header-nav.is-scrolled:not(._) .logo-light:not(._) {
+	display: block;
+}
+
+html:not(.dark) #header-nav.is-scrolled:not(._) .header-title:not(._),
+html:not(.dark) #header-nav.is-scrolled:not(._) .theme-toggle-desktop:not(._),
+html:not(.dark) #header-nav.is-scrolled:not(._) .language-switch:not(._),
+html:not(.dark) #header-nav.is-scrolled:not(._) .menu-toggle:not(._),
+html:not(.dark) #header-nav.is-scrolled:not(._) .nav-link:not(._),
+html:not(.dark) #header-nav.is-scrolled:not(._) .nav-toggle:not(._) {
+	color: #191919;
+}
+
+html:not(.dark) #header-nav.is-scrolled:not(._) .nav-link[data-active]:not(._) { color: #191919; }
+html:not(.dark) #header-nav.is-scrolled:not(._) .nav-lxxv:not(._) .nav-link:not(._) { color: #725b28; }
+html:not(.dark) #header-nav.is-scrolled:not(._) .nav-link:not(.nav-lxxv .nav-link):hover:not(._) { color: #991b1e; }
+
+html:not(.dark) #header-nav.is-scrolled:not(._) .theme-toggle-desktop:not(._),
+html:not(.dark) #header-nav.is-scrolled:not(._) .menu-toggle:not(._) {
+	border-color: rgba(25, 25, 25, 0.35);
+}
+
+html:not(.dark) #header-nav.is-scrolled:not(._) .language-switch:not(._) {
+	border-color: rgba(25, 25, 25, 0.35);
+	background: rgba(25, 25, 25, 0.04);
+}
+
+html:not(.dark) #header-nav.is-scrolled:not(._) .language-switch:not(._) a[aria-current="true"]:not(._) {
+	background: #191919;
+	color: #f4f2ef;
+}
+
+/* El menú móvil abierto siempre es oscuro: la barra superior también. */
+html:not(.dark) #header-nav.menu-open:not(._)::before {
+	background: rgba(25, 25, 25, 0.95);
+}
+
+html:not(.dark) #header-nav.is-scrolled.menu-open:not(._) .logo-dark:not(._) {
+	display: block;
+}
+
+html:not(.dark) #header-nav.is-scrolled.menu-open:not(._) .logo-light:not(._) {
+	display: none;
+}
+
+html:not(.dark) #header-nav.is-scrolled.menu-open:not(._) .header-title:not(._),
+html:not(.dark) #header-nav.is-scrolled.menu-open:not(._) .menu-toggle:not(._) {
+	color: #f4f2ef;
+}
+
+html:not(.dark) #header-nav.is-scrolled.menu-open:not(._) .menu-toggle:not(._) {
+	border-color: rgba(244, 242, 239, 0.45);
+}
+
+/* Menú móvil: se despliega desde la cabecera al abrirse; se cierra sin animación. */
+@media (prefers-reduced-motion: no-preference) {
+	#mobile-menu:not([hidden]):not(._) { animation: menu-in 240ms var(--ease-out-expo); }
+}
+@media (prefers-reduced-motion: reduce) {
+	#mobile-menu:not([hidden]):not(._) { animation: menu-fade 150ms ease-out; }
+}
+@keyframes menu-in { from { clip-path: inset(0 0 100% 0); } }
+@keyframes menu-fade { from { opacity: 0; } }
+
+}

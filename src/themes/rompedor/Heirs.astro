@@ -1,0 +1,21 @@
+---
+/** Bloque "Herederos de" de La Cofradía: cada antecedente con su año perfilado. */
+import type { Locale } from "../../lib/i18n";
+import { getThemeTexts } from "./texts";
+
+interface Props {
+	locale: Locale;
+	/** Un párrafo por antecedente, en el orden de heirsYears. */
+	paragraphs: string[];
+}
+
+const { locale, paragraphs } = Astro.props;
+const t = getThemeTexts(locale);
+---
+
+<section class="r-panel" aria-labelledby="herederos">
+	<h2 id="herederos">{t.heirsTitle}</h2>
+	<ol class="r-heirs">
+		{paragraphs.map((text, index) => <li><span class="r-heirs-year">{t.heirsYears[index]}</span><p>{text}</p></li>)}
+	</ol>
+</section>

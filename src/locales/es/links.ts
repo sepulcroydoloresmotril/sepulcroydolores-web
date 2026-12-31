@@ -5,6 +5,7 @@ const spanishLinksTranslations = {
 		keywords: "enlaces, links, recursos, redes sociales, información, eventos, actividades, Cofradía del Santo Sepulcro y Nuestra Señora de los Dolores Motril",
 	},
 	title: "Enlaces",
+	eyebrow: "Accesos directos",
 	newBadge: "NUEVO",
 	items: [
 		{
