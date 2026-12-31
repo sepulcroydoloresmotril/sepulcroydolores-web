@@ -67,6 +67,10 @@ export default defineConfig({
       status: 301,
     },
   },
+  // Solo en desarrollo: permite abrir la web desde un túnel de Cloudflare (cloudflared).
+  server: {
+    allowedHosts: ['.trycloudflare.com'],
+  },
   integrations: [tailwind(), preact()],
   vite: {
     server: {
