@@ -2,6 +2,7 @@ import type { ComponentChildren } from "preact";
 import { useEffect, useRef, useState } from "preact/hooks";
 import { aCSV, DATAFONOS, euros, horaDe, jornadaDe, leerImporte, resumir } from "@/lib/bunuelada/nucleo";
 import { Acceso } from "./Acceso";
+import { CabeceraPapel } from "./CabeceraPapel";
 import { Dialogo } from "./Dialogo";
 import { nuevoId } from "./cliente";
 import { reducirFoto } from "./foto";
@@ -139,7 +140,7 @@ function Apuntes({ tipo, jornada, fecha, operar, children }: { tipo: keyof typeo
 		if (confirm(`¿Quitar ${t.quitar} "${nombre}"?`)) setError(await operar({ accion: "quitar-gasto", id }));
 	};
 	return (
-		<section class="panel">
+		<section class={`panel ${tipo === "gasto" ? "a-segunda" : ""}`}>
 			<h2>{t.titulo}</h2>
 			<table>
 				<tbody>
@@ -164,7 +165,7 @@ function Apuntes({ tipo, jornada, fecha, operar, children }: { tipo: keyof typeo
 					))}
 				</tbody>
 			</table>
-			{!lista.length && <p class="vacio-texto">{t.vacio}</p>}
+			{!lista.length && <p class={`vacio-texto ${tipo === "datafono" ? "no-imprimir" : ""}`}>{t.vacio}</p>}
 			{!jornada.cierre && (tipo === "gasto" || lista.length < DATAFONOS) && <form class="gasto-nuevo no-imprimir" onSubmit={(e) => { e.preventDefault(); void guardar(foto); }}>
 				<label>
 					{t.campo}
@@ -269,7 +270,7 @@ function CerrarJornada({ jornada, fecha, operar, diferencia, tarjeta, alCerrar }
 	);
 }
 
-export function Liquidacion({ jornada, fecha, operar, reabrir }: { jornada: Jornada; fecha: string; operar: Operar; reabrir: (codigo: string) => Promise<void> }) {
+export function Liquidacion({ jornada, fecha, operar, reabrir, detalle }: { detalle: string; jornada: Jornada; fecha: string; operar: Operar; reabrir: (codigo: string) => Promise<void> }) {
 	const [dialogo, setDialogo] = useState<"cerrar" | "reabrir" | null>(null);
 	const r = resumir(jornada.ventas, jornada.gastos, jornada.caja, jornada.datafonos);
 	const maxHora = Math.max(1, ...r.porHora.map((h) => h.importe));
@@ -282,6 +283,39 @@ export function Liquidacion({ jornada, fecha, operar, reabrir }: { jornada: Jorn
 		a.click();
 		setTimeout(() => URL.revokeObjectURL(url), 10_000);
 	};
+
+	// En papel, con movimiento va en dos páginas. La segunda se compone aparte: Safari no repite cabeceras.
+	const dosPaginas = jornada.ventas.length + jornada.gastos.length + jornada.datafonos.length > 0;
+	const formas = (
+		<section class="panel a-segunda">
+			<h2>Formas de pago y puestos</h2>
+			<table>
+				<tbody>
+					<tr><td>Efectivo</td><td class="num">{porcentaje(r.efectivo, r.total)}</td><td class="num">{euros(r.efectivo)}</td></tr>
+					<tr><td>Tarjeta</td><td class="num">{porcentaje(r.tarjeta, r.total)}</td><td class="num">{euros(r.tarjeta)}</td></tr>
+					{r.boteTarjeta > 0 && <tr><td>Bote con tarjeta</td><td /><td class="num">{euros(r.boteTarjeta)}</td></tr>}
+				</tbody>
+				<tbody>
+					{r.porPuesto.map((p) => (
+						<tr key={p.clave}><td>{p.clave}</td><td class="num">{p.tickets} {p.tickets === 1 ? "venta" : "ventas"}</td><td class="num">{euros(p.importe)}</td></tr>
+					))}
+				</tbody>
+			</table>
+		</section>
+	);
+	const resultado = (
+		<section class="panel resultado">
+			<h2>Resultado</h2>
+			<table>
+				<tbody>
+					<tr><td>Recaudación</td><td class="num">{euros(r.total)}</td></tr>
+					<tr><td>Bote</td><td class="num">+ {euros(r.bote)}</td></tr>
+					<tr><td>Gastos</td><td class="num">− {euros(r.gastos)}</td></tr>
+				</tbody>
+				<tfoot><tr><td>Beneficio</td><td class="num">{euros(r.neto)}</td></tr></tfoot>
+			</table>
+		</section>
+	);
 
 	return (
 		<>
@@ -319,7 +353,7 @@ export function Liquidacion({ jornada, fecha, operar, reabrir }: { jornada: Jorn
 				<div><dt>Hora de más venta</dt><dd>{r.horaPunta ? `${r.horaPunta.clave}:00` : "-"}</dd>{r.horaPunta && <small>{euros(r.horaPunta.importe)}</small>}</div>
 			</dl>
 
-			<div class="paneles">
+			<div class={`paneles ${dosPaginas ? "en-dos-paginas" : ""}`}>
 				<div class="columna">
 					<section class="panel">
 						<h2>Ventas por producto</h2>
@@ -359,41 +393,17 @@ export function Liquidacion({ jornada, fecha, operar, reabrir }: { jornada: Jorn
 						)}
 					</section>
 
-					<section class="panel">
-						<h2>Formas de pago y puestos</h2>
-						<table>
-							<tbody>
-								<tr><td>Efectivo</td><td class="num">{porcentaje(r.efectivo, r.total)}</td><td class="num">{euros(r.efectivo)}</td></tr>
-								<tr><td>Tarjeta</td><td class="num">{porcentaje(r.tarjeta, r.total)}</td><td class="num">{euros(r.tarjeta)}</td></tr>
-								{r.boteTarjeta > 0 && <tr><td>Bote con tarjeta</td><td /><td class="num">{euros(r.boteTarjeta)}</td></tr>}
-							</tbody>
-							<tbody>
-								{r.porPuesto.map((p) => (
-									<tr key={p.clave}><td>{p.clave}</td><td class="num">{p.tickets} {p.tickets === 1 ? "venta" : "ventas"}</td><td class="num">{euros(p.importe)}</td></tr>
-								))}
-							</tbody>
-						</table>
-					</section>
+					{formas}
 
 					{jornada.puestos.length > 0 && <Puestos jornada={jornada} fecha={fecha} operar={operar} />}
 
-					<section class="panel resultado">
-						<h2>Resultado</h2>
-						<table>
-							<tbody>
-								<tr><td>Recaudación</td><td class="num">{euros(r.total)}</td></tr>
-								<tr><td>Bote</td><td class="num">+ {euros(r.bote)}</td></tr>
-								<tr><td>Gastos</td><td class="num">− {euros(r.gastos)}</td></tr>
-							</tbody>
-							<tfoot><tr><td>Beneficio</td><td class="num">{euros(r.neto)}</td></tr></tfoot>
-						</table>
-					</section>
+					{resultado}
 				</div>
 
 				<div class="columna">
 					<section class="panel">
 						<h2>Arqueo de caja</h2>
-						<div class="arqueo-campos">
+						<div class="arqueo-campos no-imprimir">
 							<CampoImporte key={`f${fecha}`} etiqueta="Fondo inicial" fijo={Boolean(jornada.cierre)} valor={jornada.caja.fondo} vacio={false} guardar={(v) => operar({ accion: "fondo", fecha, importe: v ?? 0 })} />
 							<CampoImporte key={`c${fecha}`} etiqueta="Efectivo contado" fijo={Boolean(jornada.cierre)} valor={jornada.caja.contado} vacio guardar={(v) => operar({ accion: "contado", fecha, importe: v })} />
 						</div>
@@ -404,7 +414,7 @@ export function Liquidacion({ jornada, fecha, operar, reabrir }: { jornada: Jorn
 								{r.boteEfectivo > 0 && <tr><td>Bote en efectivo</td><td class="num">+ {euros(r.boteEfectivo)}</td></tr>}
 								<tr><td>Gastos en efectivo</td><td class="num">− {euros(r.gastos)}</td></tr>
 							</tbody>
-							<tfoot><tr><td>Debe haber en caja</td><td class="num">{euros(r.esperado)}</td></tr></tfoot>
+							<tfoot><tr><td>Debe haber en caja</td><td class="num">{euros(r.esperado)}</td></tr>{jornada.caja.contado !== null && <tr class="solo-papel"><td>Efectivo contado</td><td class="num">{euros(jornada.caja.contado)}</td></tr>}</tfoot>
 						</table>
 						<p class={`diferencia ${r.diferencia === null ? "" : r.diferencia === 0 ? "cuadra" : "descuadra"}`}>
 							{r.diferencia === null ? "Cuenta el efectivo para ver si cuadra." : r.diferencia === 0 ? "La caja cuadra." : r.diferencia > 0 ? `Sobran ${euros(r.diferencia)}` : `Faltan ${euros(-r.diferencia)}`}
@@ -437,6 +447,36 @@ export function Liquidacion({ jornada, fecha, operar, reabrir }: { jornada: Jorn
 					<Apuntes key={`g${fecha}`} tipo="gasto" jornada={jornada} fecha={fecha} operar={operar} />
 				</div>
 			</div>
+
+			{!dosPaginas && <div class="resultado-papel" aria-hidden="true">{resultado}</div>}
+			{dosPaginas && (
+				<div class="segunda-pagina" aria-hidden="true">
+					<CabeceraPapel titulo="Liquidación" detalle={detalle} />
+					<div class="paneles">
+						<div class="columna">
+							{formas}
+						</div>
+						<div class="columna">
+							<section class="panel">
+								<h2>Gastos en efectivo</h2>
+								{jornada.gastos.length ? (
+									<table>
+										<tbody>
+											{jornada.gastos.map((g) => (
+												<tr key={g.id}><td>{g.concepto}{!g.foto && <small class="sin-ticket">Sin ticket</small>}</td><td class="num">{euros(g.importe)}</td></tr>
+											))}
+										</tbody>
+										<tfoot><tr><td>Total</td><td class="num">{euros(r.gastos)}</td></tr></tfoot>
+									</table>
+								) : (
+									<p class="vacio-texto">Sin gastos anotados.</p>
+								)}
+							</section>
+						</div>
+					</div>
+					<div class="resultado-papel">{resultado}</div>
+				</div>
+			)}
 
 			{dialogo === "cerrar" && <CerrarJornada jornada={jornada} fecha={fecha} operar={operar} diferencia={r.diferencia} tarjeta={r.diferenciaTarjeta} alCerrar={() => setDialogo(null)} />}
 			{dialogo === "reabrir" && <Acceso rol="responsable" titulo="Reabrir jornada" enviar={reabrir} alEntrar={() => setDialogo(null)} alCerrar={() => setDialogo(null)} />}

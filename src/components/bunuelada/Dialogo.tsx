@@ -1,5 +1,5 @@
 import type { ComponentChildren } from "preact";
-import { useEffect, useRef } from "preact/hooks";
+import { useLayoutEffect, useRef } from "preact/hooks";
 
 interface Props {
 	titulo: string;
@@ -11,7 +11,8 @@ interface Props {
 /** Ventana modal nativa. Sin `alCerrar` no se puede descartar. */
 export function Dialogo({ titulo, clase = "", alCerrar, children }: Props) {
 	const ref = useRef<HTMLDialogElement>(null);
-	useEffect(() => {
+	// Se abre antes de pintar: con useEffect se vería un instante lo que hay detrás.
+	useLayoutEffect(() => {
 		const d = ref.current!;
 		d.showModal();
 		return () => d.close();
