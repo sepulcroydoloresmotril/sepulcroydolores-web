@@ -47,7 +47,6 @@ export function Acceso({ rol, inicio, titulo, enviar: operacion, alEntrar, alCer
 						type="password"
 						value={codigo}
 						onInput={(e) => setCodigo(e.currentTarget.value)}
-						inputMode={rol === "responsable" ? "numeric" : undefined}
 						autocomplete="current-password"
 						maxLength={100}
 						required
